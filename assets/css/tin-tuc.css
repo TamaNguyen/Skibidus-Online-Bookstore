@@ -1,0 +1,268 @@
+/* ==========================================================================
+   TIN TUC - TRANG TIN TỨC
+   Dùng lại .section / .tag / .btn / .breadcrumb (components.css) và khối
+   .newsletter + .confirm 2 bước (home.css) nên file này chỉ bổ sung: bài
+   viết đứng đầu trang (news-lead), lưới thẻ bài viết và danh sách bản tin
+   ngắn. Mở rộng bài bằng <details> thuần CSS — không dùng JavaScript.
+   Nạp sau home.css và trước compat.css.
+   ========================================================================== */
+
+/* --- Ảnh minh hoạ trong bài: khung ngang 16/10, khác khung dọc bìa sách */
+.news-photo {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	object-position: center;
+	background-color: var(--color-surface-alt);
+	border-radius: var(--radius-sm);
+}
+
+/* --- Bài viết đứng đầu trang -------------------------------------------- */
+.news-lead {
+	display: grid;
+	grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+	gap: 30px;
+	padding: 26px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-sm);
+}
+
+.news-lead__media {
+	position: relative;
+	align-self: start;
+}
+
+/* Nhãn chủ đề đặt đè lên góc trên trái ảnh */
+.news-lead__media .tag {
+	position: absolute;
+	top: 14px;
+	left: 14px;
+	z-index: 1;
+}
+
+.news-lead__media .news-photo {
+	box-shadow: var(--shadow-sm);
+}
+
+.news-lead__body {
+	display: grid;
+	align-content: center;
+	gap: 10px;
+}
+
+/* Dòng meta chung: ngày + chủ đề (+ thời lượng đọc ở bài đầu trang) */
+.news-lead__meta,
+.news-card__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 14px;
+	margin: 0;
+	font-size: .78rem;
+	color: var(--color-muted);
+}
+
+.news-lead__topic,
+.news-card__topic {
+	font-weight: 700;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--color-accent-dark);
+}
+
+.news-lead__title {
+	margin: 0;
+	/* Trình duyệt chưa hiểu clamp() sẽ dùng giá trị cố định này */
+	font-size: 1.6rem;
+	font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+}
+
+.news-lead__excerpt {
+	margin: 0;
+	max-width: 68ch;
+}
+
+.news-lead__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 6px;
+}
+
+/* --- Mở rộng bài viết: <details> thay cho trang chi tiết ----------------- */
+.news-lead__more summary,
+.news-card__more summary {
+	cursor: pointer;
+	font-size: .85rem;
+	font-weight: 600;
+	color: var(--color-accent-dark);
+}
+
+.news-lead__more summary::after,
+.news-card__more summary::after {
+	content: " +";
+}
+
+.news-lead__more[open] summary::after,
+.news-card__more[open] summary::after {
+	content: " \2212";
+}
+
+.news-lead__more summary:focus-visible,
+.news-card__more summary:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+.news-lead__more p,
+.news-card__more p {
+	margin-top: 8px;
+	font-size: .9rem;
+}
+
+/* --- Lưới thẻ bài viết --------------------------------------------------- */
+.news-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: 24px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.news-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	transition: transform var(--transition), border-color var(--transition),
+		box-shadow var(--transition);
+}
+
+.news-card:hover,
+.news-card:focus-within {
+	transform: translateY(-4px);
+	border-color: var(--color-accent);
+	box-shadow: var(--shadow-sm);
+}
+
+.news-card__media {
+	padding: 14px 14px 0;
+}
+
+.news-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 8px;
+	padding: 14px 16px 18px;
+}
+
+.news-card__title {
+	margin: 0;
+	font-size: 1.1rem;
+}
+
+.news-card__title a:hover,
+.news-card__title a:focus-visible {
+	color: var(--color-accent-dark);
+}
+
+.news-card__excerpt {
+	margin: 0;
+	font-size: .92rem;
+}
+
+/* Khối “Đọc tiếp” luôn nằm ở đáy thẻ, ngăn cách bằng nét đứt */
+.news-card__more {
+	margin-top: auto;
+	padding-top: 10px;
+	border-top: 1px dashed var(--color-border);
+}
+
+/* --- Bản tin ngắn: dòng ngày + nội dung ---------------------------------- */
+.brief-list {
+	margin: 0;
+	padding: 0;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	overflow: hidden;
+	list-style: none;
+}
+
+.brief-item {
+	display: grid;
+	grid-template-columns: 130px minmax(0, 1fr);
+	gap: 18px;
+	padding: 16px 22px;
+}
+
+.brief-item + .brief-item {
+	border-top: 1px solid var(--color-border);
+}
+
+.brief-item__date {
+	font-family: var(--font-heading);
+	font-size: .95rem;
+	font-weight: 700;
+	color: var(--color-accent-dark);
+}
+
+.brief-item__text {
+	margin: 0;
+	font-size: .95rem;
+}
+
+.brief-item__text a {
+	font-weight: 600;
+	color: var(--color-accent-dark);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.brief-item__text a:hover,
+.brief-item__text a:focus-visible {
+	color: var(--color-accent);
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+@media (max-width: 768px) {
+	/* Bài đầu trang: ảnh chuyển lên trên */
+	.news-lead {
+		grid-template-columns: 1fr;
+		gap: 20px;
+		padding: 20px;
+	}
+
+	.news-lead__media {
+		max-width: 460px;
+	}
+
+	/* Bản tin ngắn: cột ngày xuống thành dòng riêng */
+	.brief-item {
+		grid-template-columns: 1fr;
+		gap: 2px;
+	}
+}
+
+@media (max-width: 640px) {
+	.news-grid {
+		grid-template-columns: 1fr;
+		gap: 16px;
+	}
+
+	.news-lead {
+		padding: 16px;
+	}
+
+	.brief-item {
+		padding: 14px 16px;
+	}
+}
+

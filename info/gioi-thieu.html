@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<title>Giới thiệu - Nhà Sách Skibidus</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Giới thiệu Nhà Sách Skibidus: câu chuyện cửa hàng từ 2019, sứ mệnh, giá trị cốt lõi, chặng đường phát triển và những lý nên mua sách tại đây." name="description"/>
+<!-- Favicon: dùng chính ảnh logo của thương hiệu -->
+<link href="../assets/images/general/logo.webp" rel="icon" type="image/webp"/>
+<!-- CSS: reset -> base -> components -> layout -> trang -> compat -->
+<link href="../assets/css/reset.css" rel="stylesheet"/>
+<link href="../assets/css/base.css" rel="stylesheet"/>
+<link href="../assets/css/components.css" rel="stylesheet"/>
+<link href="../assets/css/layout.css" rel="stylesheet"/>
+<!-- Trang nội dung tĩnh: dùng chung stylesheet info.css -->
+<link href="../assets/css/info.css" rel="stylesheet"/>
+<link href="../assets/css/animations.css" rel="stylesheet"/>
+<link href="../assets/css/compat.css" rel="stylesheet"/>
+<link href="../assets/css/qol.css" rel="stylesheet"/>
+<!-- Mạng xã hội: khi ai chia sẻ link, Facebook/Zalo lấy các thẻ này -->
+<meta content="website" property="og:type"/>
+<meta content="Nhà Sách Skibidus" property="og:site_name"/>
+<meta content="Giới thiệu - Nhà Sách Skibidus" property="og:title"/>
+<meta content="Giới thiệu Nhà Sách Skibidus: câu chuyện cửa hàng từ 2019, sứ mệnh, giá trị cốt lõi, chặng đường phát triển và những lý nên mua sách tại đây." property="og:description"/>
+<meta content="https://nhasachskibidus.vn/assets/images/general/logo.webp" property="og:image"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#c8892b" name="theme-color"/>
+</head>
+<body>
+<!-- Cho phép người dùng bàn phím nhảy thẳng tới nội dung chính -->
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<!-- ==================== HEADER ==================== -->
+<header class="site-header">
+<div class="container site-header__inner">
+<a class="logo" href="../index.html">
+<span aria-hidden="true" class="logo__mark">
+<img alt="" decoding="async" height="96" src="../assets/images/general/logo.webp" width="96"/>
+</span>
+<span class="logo__text">Nhà Sách <strong>Skibidus</strong></span>
+</a>
+<input class="nav-toggle" id="nav-toggle" type="checkbox"/>
+<label class="nav-toggle__label" for="nav-toggle">
+<span class="visually-hidden">Mở / đóng menu</span>
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</label>
+<nav aria-label="Điều hướng chính" class="main-nav">
+<ul class="main-nav__list">
+<li><a class="main-nav__link" href="../index.html">Trang chủ</a></li>
+<li><a class="main-nav__link" href="../featured/noi-bat.html">Sách mới</a></li>
+<li><a class="main-nav__link" href="../categories/the-loai.html">Thể loại</a></li>
+<li><a class="main-nav__link" href="../info/khuyen-mai.html">Khuyến mãi</a></li>
+<li><a class="main-nav__link" href="../info/danh-gia.html">Đánh giá</a></li>
+<li><a class="main-nav__link" href="../info/contact.html">Liên hệ</a></li>
+</ul>
+</nav>
+<div class="header-actions">
+<form action="../search/search.html" class="search" method="get" role="search">
+<label class="visually-hidden" for="site-search">Tìm kiếm sách</label>
+<button aria-label="Tìm kiếm" class="search__icon" type="submit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+<input class="search__input" id="site-search" name="q" placeholder="Tên sách, tác giả..." type="search"/>
+</form>
+<a aria-label="Giỏ hàng — đăng nhập để mua sách" class="cart" href="#yeu-cau-dang-nhap">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2l2-8H6"></path><circle cx="9.5" cy="19" r="1.4"></circle><circle cx="16.5" cy="19" r="1.4"></circle></svg>
+<span aria-hidden="true" class="cart__count">4</span>
+</a>
+<a class="btn btn--outline btn--sm" href="../account/login.html">Đăng nhập</a>
+</div>
+</div>
+</header>
+<main id="main">
+<nav aria-label="Đường dẫn" class="breadcrumb">
+<div class="container">
+<ol class="breadcrumb__list">
+<li><a href="../index.html">Trang chủ</a></li>
+<li aria-current="page">Giới thiệu</li>
+</ol>
+</div>
+</nav>
+<section aria-labelledby="gioi-thieu" class="section">
+<div class="container">
+<div class="info-head">
+<p class="eyebrow">Về chúng tôi</p>
+<h1 class="info-head__title" id="gioi-thieu">Giới thiệu Nhà Sách Skibidus</h1>
+<p class="info-head__desc">Một nhà sách nhỏ ở Đường Sách từ năm 2019, nay giao sách tới 63 tỉnh thành — vẫn với một mục tiêu cũ: đưa sách hay tới tay người đọc.</p>
+</div>
+<div class="info-stats">
+<div class="info-stat">
+<p class="info-stat__value">8.000+</p>
+<p class="info-stat__label">đầu sách trên kệ</p>
+</div>
+<div class="info-stat">
+<p class="info-stat__value">10.000+</p>
+<p class="info-stat__label">khách hàng thân thiết</p>
+</div>
+<div class="info-stat">
+<p class="info-stat__value">4,7/5</p>
+<p class="info-stat__label">điểm đánh giá trung bình</p>
+</div>
+<div class="info-stat">
+<p class="info-stat__value">63</p>
+<p class="info-stat__label">tỉnh thành có giao hàng</p>
+</div>
+</div>
+<div class="article">
+<h2 id="chung-toi-la-ai">Chúng tôi là ai</h2>
+<p>Nhà Sách Skibidus mở cửa hàng đầu tiên năm 2019 tại số 123 Đường Sách, Phường Bến Thành — một gian hàng 40 mét vuông với hai giá sách và một ông chủ mê tiểu thuyết. Khách tới đọc sách nhiều hơn mua sách, và chúng tôi coi đó là một lời khen.</p>
+<p>Năm 2021, website ra đời để những bạn đọc ở xa không phải lên Sài Gòn mới mượn được một cuốn hay. Từ đó đến nay hơn 10.000 khách hàng đã đặt sách qua trang web này, và thứ Hai nào chúng tôi cũng gói hàng cho các tỉnh.</p>
+<h2 id="su-menh">Sứ mệnh</h2>
+<p>Chúng tôi muốn việc đọc sách trở nên dễ dàng và vui vẻ như việc mở một bộ phim: chọn nhanh, giá rõ ràng, giao tới nơi, và luôn có người tư vấn nếu bạn bối rối không biết bắt đầu từ đâu.</p>
+<h2 id="gia-tri">Giá trị cốt lõi</h2>
+<ul class="value-grid value-grid--balanced">
+<li class="value">
+<span aria-hidden="true" class="value__icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8.5 4.5 6 4.5H3.5v13H6c2.5 0 4.5.5 6 2 1.5-1.5 3.5-2 6-2h2.5v-13H18c-2.5 0-4.5.5-6 2Z"></path><path d="M12 6.5v13"></path></svg></span>
+<h3 class="value__title">Sách chính hãng</h3>
+<p class="value__desc">Toàn bộ đầu sách đều có tem bản quyền của nhà xuất bản, nói không với sách in lậu.</p>
+</li>
+<li class="value">
+<span aria-hidden="true" class="value__icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20.5 13.5 13.5 20.5a2 2 0 0 1-2.8 0L3.5 13.3V3.5h9.8l7.2 7.2a2 2 0 0 1 0 2.8Z"></path><circle cx="8" cy="8" r="1.3"></circle></svg></span>
+<h3 class="value__title">Giá minh bạch</h3>
+<p class="value__desc">Giá bìa, giá giảm và phần tiết kiệm đều hiển thị rõ trên từng thẻ sách.</p>
+</li>
+<li class="value">
+<span aria-hidden="true" class="value__icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M3 6.5h10.5v9H3z"></path><path d="M13.5 10h4l3 3v2.5h-7z"></path><circle cx="7" cy="18" r="1.8"></circle><circle cx="17.5" cy="18" r="1.8"></circle></svg></span>
+<h3 class="value__title">Giao nhanh</h3>
+<p class="value__desc">Miễn phí vận chuyển cho đơn từ 150.000đ, nội thành giao trong 1 – 2 ngày.</p>
+</li>
+<li class="value">
+<span aria-hidden="true" class="value__icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20 12.5a7 7 0 0 1-7 7H8l-4 2 .8-4.3A7 7 0 0 1 4 12.5a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7Z"></path><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"></path></svg></span>
+<h3 class="value__title">Lắng nghe bạn đọc</h3>
+<p class="value__desc">Mọi gợi ý và khiếu nại đều được nhân viên trả lời trong vòng 24 giờ.</p>
+</li>
+</ul>
+<h2 id="chanh-duong">Chặng đường</h2>
+<ul class="timeline">
+<li><span class="timeline__year">2019</span><p class="timeline__text">Cửa hàng đầu tiên mở tại Đường Sách, Bến Thành.</p></li>
+<li><span class="timeline__year">2021</span><p class="timeline__text">Website ra đời, bắt đầu giao sách toàn quốc.</p></li>
+<li><span class="timeline__year">2023</span><p class="timeline__text">Đón khách hàng thứ 10.000 và mở góc đọc ngoài trời trước cửa hàng.</p></li>
+<li><span class="timeline__year">2025</span><p class="timeline__text">Mở thêm hai chi nhánh tại Hà Nội và Đà Nẵng.</p></li>
+<li><span class="timeline__year">2026</span><p class="timeline__text">Ra mắt trang Sách nổi bật, bản tin hàng tuần và Tuần lễ đọc sách mùa thu.</p></li>
+</ul>
+<h2 id="vi-sao">Vì sao chọn chúng tôi</h2>
+<ul>
+<li>Ban biên tập đọc trước rồi mới giới thiệu — không chạy theo sách hot một cách mù quáng.</li>
+<li>Đổi trả trong 7 ngày, thủ tục chỉ mất một tin nhắn kèm mã đơn.</li>
+<li>Giỏ hàng và lịch sử mua được lưu ngay khi bạn đăng nhập, không cần cài thêm gì.</li>
+<li>Mọi câu hỏi đều trả lời trong 24 giờ làm việc, kể cả ngày lễ.</li>
+</ul>
+<div class="article__actions">
+<a class="btn btn--primary" href="../categories/the-loai.html">Khám phá danh mục</a>
+<a class="btn btn--outline" href="./contact.html">Liên hệ với chúng tôi</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer" id="contact">
+<div class="container site-footer__inner">
+<div class="site-footer__col site-footer__col--brand">
+<a class="logo logo--footer" href="../index.html#hero">
+<span aria-hidden="true" class="logo__mark">
+<img alt="" decoding="async" height="96" src="../assets/images/general/logo.webp" width="96"/>
+</span>
+<span class="logo__text">Nhà Sách <strong>Skibidus</strong></span>
+</a>
+<p class="site-footer__about">Nhà Sách Skibidus — nơi hội tụ tri thức và những trào lưu đọc sách bất tận. Sứ mệnh của chúng tôi là mang đến sách chất lượng, khơi gợi niềm vui khám phá mỗi ngày cho thế hệ trẻ.</p>
+<ul class="social">
+<li>
+<a aria-label="Facebook" class="social__link" href="./contact.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-2.8h-2.8V9.5c0-.9.3-1.5 1.5-1.5h1.5V5.5c-.3 0-1.3-.1-2.3-.1-2.3 0-3.7 1.3-3.7 3.8v2.1H8v2.8h2.5V21"></path></svg>
+</a>
+</li>
+<li>
+<a aria-label="Instagram" class="social__link" href="./contact.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect height="17" rx="5" width="17" x="3.5" y="3.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="16.8" cy="7.2" r="1"></circle></svg>
+</a>
+</li>
+<li>
+<a aria-label="YouTube" class="social__link" href="./contact.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect height="12" rx="4" width="18" x="3" y="6"></rect><path d="m11 9.6 4 2.4-4 2.4Z"></path></svg>
+</a>
+</li>
+</ul>
+</div>
+<nav aria-label="Liên kết về chúng tôi" class="site-footer__col">
+<h2 class="site-footer__title">Về chúng tôi</h2>
+<ul class="site-footer__links">
+<li><a href="../info/gioi-thieu.html">Giới thiệu</a></li>
+<li><a href="../info/tuyen-dung.html">Tuyển dụng</a></li>
+<li><a aria-current="page" href="../info/tin-tuc.html">Tin tức</a></li>
+<li><a href="../info/hop-tac.html">Hợp tác</a></li>
+</ul>
+</nav>
+<nav aria-label="Liên kết hỗ trợ" class="site-footer__col">
+<h2 class="site-footer__title">Hỗ trợ</h2>
+<ul class="site-footer__links">
+<li><a href="../info/chinh-sach-doi-tra.html">Chính sách đổi trả</a></li>
+<li><a href="../info/chinh-sach-van-chuyen.html">Chính sách vận chuyển</a></li>
+<li><a href="../info/contact.html#faq">Câu hỏi thường gặp</a></li>
+<li><a href="../info/bao-mat-thong-tin.html">Bảo mật thông tin</a></li>
+</ul>
+</nav>
+<div class="site-footer__col">
+<h2 class="site-footer__title">Liên hệ</h2>
+<address class="site-footer__contact">
+<span>123 Đường Sách, Phường Bến Thành, TP. Hồ Chí Minh</span>
+<a href="tel:+84901234567">0901 234 567</a>
+<a href="mailto:hotro@nhasachskibidus.vn">hotro@nhasachskibidus.vn</a>
+</address>
+<h3 class="site-footer__title site-footer__title--sm">Phương thức thanh toán</h3>
+<ul class="payments">
+<li class="payments__item">Visa</li>
+<li class="payments__item">Mastercard</li>
+<li class="payments__item">COD</li>
+</ul>
+</div>
+</div>
+<div class="site-footer__bottom">
+<div class="container site-footer__bottom-inner">
+<p class="site-footer__copy">© 2026 Nhà Sách Skibidus. Bảo lưu mọi quyền.</p>
+<ul class="legal">
+<li><a href="../info/dieu-khoan-su-dung.html">Điều khoản sử dụng</a></li>
+<li><a href="../info/bao-mat-thong-tin.html">Chính sách bảo mật</a></li>
+</ul>
+</div>
+</div>
+</footer>
+<!-- ==================== POP-UP YÊU CẦU ĐĂNG NHẬP ====================
+		     Khách chưa đăng nhập bấm giỏ hàng hoặc nút mua sách thì khối này
+		     hiện lên nhờ CSS :target — không cần JavaScript. -->
+<div aria-labelledby="login-required-title" aria-modal="true" class="login-required" id="yeu-cau-dang-nhap" role="dialog">
+<a aria-label="Đóng cửa sổ" class="login-required__scrim" href="#main"></a>
+<div class="login-required__card">
+<span aria-hidden="true" class="login-required__icon"><svg aria-hidden="true" fill="none" height="32" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" width="32"><rect height="9" rx="2" width="14" x="5" y="11"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
+<h2 class="login-required__title" id="login-required-title">Vui lòng đăng nhập</h2>
+<p class="login-required__text">Tính năng này dành cho thành viên. Đăng nhập hoặc tạo tài khoản miễn phí để mua sách, lưu giỏ hàng và theo dõi đơn hàng.</p>
+<div class="login-required__actions">
+<a class="btn btn--primary" href="../account/login.html">Đăng nhập</a>
+<a class="btn btn--outline" href="../account/register.html">Tạo tài khoản</a>
+<a class="btn btn--ghost" href="#main">Đóng</a>
+</div>
+</div>
+</div>
+</body>
+</html>

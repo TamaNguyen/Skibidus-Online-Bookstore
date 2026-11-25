@@ -1,0 +1,867 @@
+/* ==========================================================================
+   KHUYEN MAI - TRANG KHUYẾN MÃI
+   Hero tối màu + vé ưu đãi nổi bật, thanh lọc dính đầu trang (radio ẩn +
+   :checked), lưới thẻ khuyến mãi kiểu vé xé, danh sách ưu đãi đã kết thúc,
+   các bước dùng mã và khối FAQ / phản hồi.
+   Không dùng JavaScript. Nạp sau contact.css và trước compat.css.
+   ========================================================================== */
+
+/* --- Đường dẫn: nền tối để liền mạch với hero ------------------------- */
+.km-page .breadcrumb {
+	background-color: var(--color-ink);
+	border-bottom-color: rgba(255, 255, 255, .12);
+}
+
+.km-page .breadcrumb__list {
+	color: rgba(255, 255, 255, .55);
+}
+
+.km-page .breadcrumb__list a {
+	color: rgba(255, 255, 255, .82);
+}
+
+.km-page .breadcrumb__list a:hover,
+.km-page .breadcrumb__list a:focus-visible {
+	color: #e5b977;
+}
+
+.km-page .breadcrumb__list li + li::before {
+	color: rgba(255, 255, 255, .28);
+}
+
+.km-page .breadcrumb__list [aria-current="page"] {
+	color: #fff;
+}
+
+/* ==========================================================================
+   1. HERO: lời chào + vé ưu đãi nổi bật
+   ========================================================================== */
+.km-hero {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	padding-block: 76px 84px;
+	background-color: var(--color-ink);
+	background-image:
+		radial-gradient(circle at 12% 14%, rgba(200, 137, 43, .4), transparent 52%),
+		radial-gradient(circle at 90% 88%, rgba(209, 73, 91, .22), transparent 48%);
+	color: #fff;
+}
+
+/* Lớp chấm mờ tạo chất liệu giấy in, thuần trang trí */
+.km-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image: radial-gradient(rgba(255, 255, 255, .16) 1px, transparent 1px);
+	background-size: 22px 22px;
+	opacity: .35;
+	pointer-events: none;
+}
+
+.km-hero__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+	align-items: center;
+	gap: 56px;
+}
+
+.km-hero__title {
+	margin-bottom: 18px;
+	font-size: 2.6rem;
+	font-size: clamp(2.15rem, 4.8vw, 3.5rem);
+	line-height: 1.12;
+	color: #fff;
+	letter-spacing: -.02em;
+}
+
+.km-hero__desc {
+	max-width: 50ch;
+	font-size: 1.02rem;
+	line-height: 1.7;
+	color: rgba(255, 255, 255, .76);
+}
+
+.km-hero .eyebrow {
+	color: #e5b977;
+}
+
+.km-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 28px;
+}
+
+.km-hero__facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px 36px;
+	margin-top: 40px;
+	padding-top: 24px;
+	border-top: 1px solid rgba(255, 255, 255, .16);
+}
+
+.km-hero__facts li {
+	display: grid;
+	gap: 2px;
+}
+
+.km-hero__facts strong {
+	font-family: var(--font-heading);
+	font-size: 1.65rem;
+	font-weight: 700;
+	line-height: 1.1;
+	color: var(--color-accent);
+}
+
+.km-hero__facts span {
+	font-size: .8rem;
+	color: rgba(255, 255, 255, .6);
+}
+
+/* --- Vé ưu đãi nổi bật -------------------------------------------------- */
+.km-ticket {
+	position: relative;
+	display: grid;
+	justify-items: start;
+	gap: 10px;
+	padding: 34px 32px 30px;
+	background-color: var(--color-bg);
+	background-image:
+		radial-gradient(circle at 100% 0, var(--color-accent-soft), transparent 46%),
+		radial-gradient(circle at 0 100%, #f8ead3, transparent 42%);
+	color: var(--color-text);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-lg);
+}
+
+/* Hai lỗ bấm vé ở hai bên, cắt vào nền tối */
+.km-ticket::before,
+.km-ticket::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	width: 26px;
+	height: 26px;
+	margin-top: -13px;
+	background-color: var(--color-ink);
+	border-radius: 50%;
+}
+
+.km-ticket::before {
+	left: -13px;
+}
+
+.km-ticket::after {
+	right: -13px;
+}
+
+.km-ticket__label {
+	font-size: .74rem;
+	font-weight: 700;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	color: var(--color-accent-dark);
+}
+
+.km-ticket__value {
+	font-family: var(--font-heading);
+	font-size: 3.6rem;
+	font-size: clamp(3rem, 7vw, 4.6rem);
+	font-weight: 700;
+	line-height: .92;
+	color: var(--color-ink);
+}
+
+.km-ticket__value span {
+	font-size: .44em;
+	color: var(--color-sale);
+}
+
+.km-ticket__title {
+	margin-top: 2px;
+	font-size: 1.3rem;
+	color: var(--color-ink);
+}
+
+.km-ticket__desc {
+	font-size: .92rem;
+	line-height: 1.6;
+	color: var(--color-text);
+}
+
+.km-ticket__code {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	width: 100%;
+	margin-top: 6px;
+	padding: 11px 16px;
+	background-color: rgba(255, 255, 255, .68);
+	border: 1px dashed var(--color-accent);
+	border-radius: var(--radius-sm);
+	font-size: .9rem;
+	color: var(--color-accent-dark);
+}
+
+.km-ticket__code strong {
+	letter-spacing: .14em;
+	color: var(--color-ink);
+}
+
+.km-ticket .btn {
+	width: 100%;
+	margin-top: 6px;
+}
+
+.km-ticket__meta {
+	font-size: .78rem;
+	color: var(--color-muted);
+}
+
+.km-ticket .notice {
+	width: 100%;
+	margin: 2px 0 0;
+}
+
+/* ==========================================================================
+   2. DANH SÁCH ƯU ĐÃI
+   ========================================================================== */
+.km-deals {
+	--notch: var(--color-bg);
+	background-color: var(--color-bg);
+}
+
+/* Tiêu đề section kiểu biên tập: chữ bên trái, ghi chú bên phải */
+.km-head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 24px;
+	margin-bottom: 28px;
+}
+
+.km-head .section__title {
+	margin-bottom: 8px;
+}
+
+.km-head .section__desc {
+	max-width: 56ch;
+}
+
+.km-head__note {
+	flex: 0 0 auto;
+	padding: 10px 14px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	font-size: .78rem;
+	line-height: 1.5;
+	text-align: right;
+	color: var(--color-muted);
+}
+
+/* --- Khối lọc: radio ẩn đứng trước để dùng ~ --------------------------- */
+.promo-panel {
+	position: relative;
+	display: grid;
+	gap: 22px;
+}
+
+/* Radio ẩn nhưng vẫn focus được bằng bàn phím */
+.promo-anchor {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	margin: -1px;
+	padding: 0;
+	border: 0;
+	opacity: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* --- Thanh lọc dính đầu trang ------------------------------------------ */
+.km-toolbar {
+	position: sticky;
+	top: 88px;
+	z-index: 20;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 20px;
+	padding: 12px 16px;
+	background-color: rgba(255, 253, 248, .94);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-pill);
+	box-shadow: var(--shadow-sm);
+}
+
+.promo-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.promo-filters__label {
+	margin-right: 4px;
+	font-size: .78rem;
+	font-weight: 700;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+.promo-chip {
+	display: inline-block;
+	padding: 6px 13px;
+	background-color: transparent;
+	border: 1px solid transparent;
+	border-radius: var(--radius-pill);
+	font-size: .82rem;
+	font-weight: 600;
+	color: var(--color-text);
+	cursor: pointer;
+	user-select: none;
+	transition: color var(--transition), border-color var(--transition),
+		background-color var(--transition);
+}
+
+.promo-chip:hover {
+	background-color: var(--color-accent-soft);
+	border-color: var(--color-accent);
+	color: var(--color-accent-dark);
+}
+
+/* Radio đang tích → chip tương ứng nổi bật */
+#km-loc-tat-ca:checked ~ .km-toolbar .promo-filters label[for="km-loc-tat-ca"],
+#km-loc-giam-gia:checked ~ .km-toolbar .promo-filters label[for="km-loc-giam-gia"],
+#km-loc-van-chuyen:checked ~ .km-toolbar .promo-filters label[for="km-loc-van-chuyen"],
+#km-loc-thanh-vien:checked ~ .km-toolbar .promo-filters label[for="km-loc-thanh-vien"],
+#km-loc-combo:checked ~ .km-toolbar .promo-filters label[for="km-loc-combo"] {
+	background-color: var(--color-ink);
+	border-color: var(--color-ink);
+	color: #fff;
+}
+
+/* Viền tập trung cho bàn phím */
+#km-loc-tat-ca:focus-visible ~ .km-toolbar .promo-filters label[for="km-loc-tat-ca"],
+#km-loc-giam-gia:focus-visible ~ .km-toolbar .promo-filters label[for="km-loc-giam-gia"],
+#km-loc-van-chuyen:focus-visible ~ .km-toolbar .promo-filters label[for="km-loc-van-chuyen"],
+#km-loc-thanh-vien:focus-visible ~ .km-toolbar .promo-filters label[for="km-loc-thanh-vien"],
+#km-loc-combo:focus-visible ~ .km-toolbar .promo-filters label[for="km-loc-combo"] {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+/* --- Dòng đếm: đổi câu chữ theo bộ lọc đang chọn ---------------------- */
+.promo-count {
+	font-size: .82rem;
+	color: var(--color-muted);
+	white-space: nowrap;
+}
+
+.promo-count [data-count] {
+	display: none;
+}
+
+.promo-count [data-count="all"] {
+	display: inline;
+}
+
+#km-loc-giam-gia:checked ~ .km-toolbar .promo-count [data-count],
+#km-loc-van-chuyen:checked ~ .km-toolbar .promo-count [data-count],
+#km-loc-thanh-vien:checked ~ .km-toolbar .promo-count [data-count],
+#km-loc-combo:checked ~ .km-toolbar .promo-count [data-count] {
+	display: none;
+}
+
+#km-loc-giam-gia:checked ~ .km-toolbar .promo-count [data-count="giam-gia"],
+#km-loc-van-chuyen:checked ~ .km-toolbar .promo-count [data-count="van-chuyen"],
+#km-loc-thanh-vien:checked ~ .km-toolbar .promo-count [data-count="thanh-vien"],
+#km-loc-combo:checked ~ .km-toolbar .promo-count [data-count="combo"] {
+	display: inline;
+}
+
+/* --- Lọc thẻ: ẩn hết, rồi hiện lại đúng data-type ---------------------- */
+#km-loc-giam-gia:checked ~ .promo-grids .promo-card { display: none; }
+#km-loc-giam-gia:checked ~ .promo-grids .promo-card[data-type="giam-gia"] { display: grid; }
+#km-loc-van-chuyen:checked ~ .promo-grids .promo-card { display: none; }
+#km-loc-van-chuyen:checked ~ .promo-grids .promo-card[data-type="van-chuyen"] { display: grid; }
+#km-loc-thanh-vien:checked ~ .promo-grids .promo-card { display: none; }
+#km-loc-thanh-vien:checked ~ .promo-grids .promo-card[data-type="thanh-vien"] { display: grid; }
+#km-loc-combo:checked ~ .promo-grids .promo-card { display: none; }
+#km-loc-combo:checked ~ .promo-grids .promo-card[data-type="combo"] { display: grid; }
+
+/* --- Lưới thẻ khuyến mãi ----------------------------------------------- */
+.promo-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	gap: 24px;
+}
+
+.promo-card {
+	--card-pad: 24px;
+	position: relative;
+	display: grid;
+	gap: 12px;
+	align-content: start;
+	padding: var(--card-pad);
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-sm);
+	transition: transform var(--transition), border-color var(--transition),
+		box-shadow var(--transition);
+}
+
+.promo-card:hover,
+.promo-card:focus-within {
+	transform: translateY(-5px);
+	border-color: var(--color-accent);
+	box-shadow: var(--shadow);
+}
+
+/* Hàng đầu: con số ưu đãi bên trái, trạng thái bên phải */
+.promo-card__head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.promo-card__value {
+	font-family: var(--font-heading);
+	font-size: 2.15rem;
+	font-weight: 700;
+	line-height: 1;
+	color: var(--color-sale);
+	letter-spacing: -.02em;
+}
+
+.promo-card__value--text {
+	font-size: 1.4rem;
+	line-height: 1.15;
+	color: var(--color-ink);
+}
+
+.promo-card__status {
+	flex: 0 0 auto;
+	padding: 3px 10px;
+	background-color: var(--color-surface-alt);
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-pill);
+	font-size: .7rem;
+	font-weight: 700;
+	letter-spacing: .02em;
+	color: var(--color-muted);
+}
+
+.promo-card__status--ending {
+	background-color: var(--color-accent-soft);
+	border-color: var(--color-accent);
+	color: var(--color-accent-dark);
+}
+
+.promo-card__title {
+	font-size: 1.16rem;
+	line-height: 1.3;
+}
+
+.promo-card__desc {
+	font-size: .9rem;
+	line-height: 1.6;
+	color: var(--color-text);
+}
+
+/* Vé mã giảm giá: viền nét đứt + hai lỗ bấm ở mép thẻ */
+.promo-card__code {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin: 2px 0;
+	padding: 11px 14px;
+	background-color: var(--color-accent-soft);
+	border: 1px dashed var(--color-accent);
+	border-radius: var(--radius-sm);
+	font-size: .9rem;
+	color: var(--color-accent-dark);
+}
+
+.promo-card__code::before,
+.promo-card__code::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	width: 22px;
+	height: 22px;
+	margin-top: -11px;
+	background-color: var(--notch, var(--color-bg));
+	border-radius: 50%;
+}
+
+.promo-card__code::before {
+	left: calc(-1 * var(--card-pad) - 11px);
+}
+
+.promo-card__code::after {
+	right: calc(-1 * var(--card-pad) - 11px);
+}
+
+.promo-card__code strong {
+	letter-spacing: .12em;
+	color: var(--color-ink);
+}
+
+.promo-card__period {
+	font-size: .78rem;
+	color: var(--color-muted);
+}
+
+/* Điều kiện: chi tiết xếp gọn bằng <details> */
+.promo-card__terms {
+	padding-top: 10px;
+	border-top: 1px solid var(--color-border);
+}
+
+.promo-card__terms summary {
+	cursor: pointer;
+	font-size: .85rem;
+	font-weight: 700;
+	color: var(--color-ink);
+}
+
+.promo-card__terms summary::after {
+	content: " +";
+	color: var(--color-accent-dark);
+}
+
+.promo-card__terms[open] summary::after {
+	content: " \2212";
+}
+
+.promo-card__terms summary:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.promo-card__terms ul {
+	display: grid;
+	gap: 6px;
+	margin-top: 8px;
+	padding-left: 18px;
+	list-style: disc;
+	font-size: .84rem;
+	line-height: 1.5;
+	color: var(--color-text);
+}
+
+.promo-card__terms li::marker {
+	color: var(--color-accent);
+}
+
+/* Hàng nút + thông báo riêng của từng thẻ */
+.promo-card__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 2px;
+}
+
+.promo-card .notice {
+	margin: 0;
+	font-size: .83rem;
+}
+
+/* ==========================================================================
+   3. ƯU ĐÃI ĐÃ KẾT THÚC
+   ========================================================================== */
+.km-archive {
+	display: grid;
+	gap: 12px;
+}
+
+.km-archive__item {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	align-items: center;
+	gap: 18px 26px;
+	padding: 18px 24px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	opacity: .78;
+}
+
+.km-archive__body {
+	display: grid;
+	justify-items: start;
+	gap: 6px;
+}
+
+.km-archive__title {
+	font-size: 1.05rem;
+	color: var(--color-ink);
+}
+
+.km-archive__desc {
+	font-size: .85rem;
+	color: var(--color-muted);
+}
+
+.km-archive__period {
+	font-size: .8rem;
+	white-space: nowrap;
+	color: var(--color-muted);
+}
+
+.km-archive__badge {
+	padding: 4px 12px;
+	background-color: var(--color-surface-alt);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-pill);
+	font-size: .72rem;
+	font-weight: 700;
+	white-space: nowrap;
+	color: var(--color-muted);
+}
+
+/* ==========================================================================
+   4. CÁCH DÙNG MÃ: 4 BƯỚC
+   ========================================================================== */
+.km-steps {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
+	counter-reset: km-step;
+}
+
+.km-steps__item {
+	position: relative;
+	padding-top: 54px;
+	counter-increment: km-step;
+}
+
+/* Số thứ tự trong vòng tròn vàng */
+.km-steps__item::before {
+	content: counter(km-step);
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	background-color: var(--color-accent);
+	border-radius: 50%;
+	font-family: var(--font-heading);
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: #fff;
+}
+
+/* Đường nối giữa các bước */
+.km-steps__item::after {
+	content: "";
+	position: absolute;
+	top: 20px;
+	left: 52px;
+	right: -20px;
+	height: 1px;
+	background-color: var(--color-border-strong);
+}
+
+.km-steps__item:last-child::after {
+	display: none;
+}
+
+.km-steps__title {
+	margin-bottom: 6px;
+	font-size: 1.02rem;
+}
+
+.km-steps__desc {
+	font-size: .87rem;
+	line-height: 1.6;
+	color: var(--color-text);
+}
+
+/* ==========================================================================
+   5. KHỐI HAI CỘT: FAQ & PHẢN HỒI
+   ========================================================================== */
+.km-split {
+	display: grid;
+	grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+	align-items: start;
+	gap: 48px;
+}
+
+.km-split__head .section__title {
+	margin-bottom: 12px;
+}
+
+.km-split__head .section__desc {
+	font-size: .95rem;
+	line-height: 1.7;
+}
+
+/* Khối FAQ dùng chung .faq (contact.css) nhưng bỏ giới hạn bề rộng */
+.promo-faq {
+	max-width: none;
+	margin: 0;
+}
+
+/* Khối biểu mẫu phản hồi */
+.km-split .contact-block {
+	margin: 0;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1000px) {
+	.km-hero__grid {
+		gap: 40px;
+	}
+
+	.km-ticket {
+		padding: 30px 26px 26px;
+	}
+}
+
+@media (max-width: 900px) {
+	.km-hero {
+		padding-block: 60px 68px;
+	}
+
+	.km-hero__grid {
+		grid-template-columns: 1fr;
+		gap: 40px;
+	}
+
+	.km-hero__copy {
+		max-width: 640px;
+	}
+
+	.km-ticket {
+		max-width: 520px;
+	}
+
+	.km-head {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 14px;
+	}
+
+	.km-head__note {
+		text-align: left;
+	}
+
+	.km-toolbar {
+		position: static;
+		border-radius: var(--radius);
+	}
+
+	.promo-count {
+		white-space: normal;
+	}
+
+	.km-steps {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 28px 20px;
+	}
+
+	.km-steps__item::after {
+		display: none;
+	}
+
+	.km-split {
+		grid-template-columns: 1fr;
+		gap: 28px;
+	}
+}
+
+@media (max-width: 640px) {
+	.km-hero {
+		padding-block: 48px 56px;
+	}
+
+	.km-hero__title {
+		font-size: 2.05rem;
+	}
+
+	.km-hero__actions .btn {
+		width: 100%;
+	}
+
+	.km-hero__facts {
+		gap: 16px 28px;
+	}
+
+	.km-ticket::before,
+	.km-ticket::after {
+		display: none;
+	}
+
+	.promo-grid {
+		grid-template-columns: 1fr;
+		gap: 18px;
+	}
+
+	.promo-card {
+		--card-pad: 20px;
+		padding: 20px 18px;
+	}
+
+	.promo-card__code {
+		flex-wrap: wrap;
+	}
+
+	.km-archive__item {
+		grid-template-columns: 1fr;
+		gap: 10px;
+		padding: 18px;
+	}
+
+	.km-archive__badge {
+		justify-self: start;
+	}
+
+	.km-steps {
+		grid-template-columns: 1fr;
+	}
+
+	.km-split {
+		gap: 22px;
+	}
+
+	.km-split .contact-block {
+		padding: 20px 18px;
+	}
+}
+
+/* Tôn trọng cài đặt giảm chuyển động của người dùng */
+@media (prefers-reduced-motion: reduce) {
+	.promo-chip,
+	.promo-card {
+		transition: none;
+	}
+
+	.promo-card:hover,
+	.promo-card:focus-within {
+		transform: none;
+	}
+}

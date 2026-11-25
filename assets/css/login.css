@@ -1,0 +1,757 @@
+/* ==========================================================================
+   LOGIN - TRANG ĐĂNG NHẬP
+   Thẻ đăng nhập, ô nhập liệu và các quy tắc responsive của trang này.
+   ========================================================================== */
+.login-section {
+	min-height: 100vh;
+	min-height: 100dvh;
+	display: grid;
+	place-items: center;
+	padding-block: 40px;
+	background:
+		radial-gradient(900px circle at 50% 16%, var(--color-accent-soft) 0%, transparent 52%),
+		var(--color-bg);	
+}
+
+.login-card {
+	width: 100%;
+	max-width: 360px;
+	/* Card nằm trong .container rộng tới 1200px nên cần tự căn giữa,
+	   nếu không sẽ bị dồn về mép trái như một form bị lệch */
+	margin-inline: auto;
+	padding: 36px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-lg);
+}
+
+/* Biến thể rộng hơn cho biểu mẫu chính (đăng ký) — form không còn bị bó hẹp */
+.login-card--wide {
+	max-width: 520px;
+}
+
+/* --- Biến thể hai cột cho trang đăng nhập ---
+   Cột trái: hình + quyền lợi (chỉ trang trí, aria-hidden).
+   Cột phải: biểu mẫu thật. Ở màn hình hẹp thì ẩn cột trang trí. */
+.login-card--split {
+	max-width: 920px;
+	padding: 0;
+	overflow: hidden;
+	display: grid;
+	grid-template-columns: 1fr;
+}
+
+.login__promo {
+	position: relative;
+	min-height: 240px;
+	display: none;
+	overflow: hidden;
+	background-color: #241a10;
+}
+
+.login__promo-img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	opacity: .55;
+}
+
+/* Lớp gradient để chữ trắng nổi trên nền ảnh */
+.login__promo::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(180deg, rgb(20 14 8 / .15), rgb(20 14 8 / .85));
+}
+
+.login__promo-body {
+	position: relative;
+	z-index: 1;
+	align-self: end;
+	padding: 36px;
+	color: #fff;
+}
+
+.login__promo-kicker {
+	margin: 0 0 8px;
+	font-size: .75rem;
+	font-weight: 700;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: var(--color-accent-soft);
+}
+
+.login__promo-quote {
+	margin: 0 0 18px;
+	font-family: var(--font-heading);
+	font-size: 1.4rem;
+	line-height: 1.35;
+}
+
+.login__perks {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	gap: 8px;
+	font-size: .9rem;
+}
+
+.login__perks li {
+	padding-left: 22px;
+	position: relative;
+}
+
+.login__perks li::before {
+	content: "✓";
+	position: absolute;
+	left: 0;
+	color: var(--color-accent-soft);
+	font-weight: 700;
+}
+
+.login__panel {
+	padding: 36px;
+}
+
+@media (min-width: 760px) {
+	.login-card--split {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.login__promo {
+		display: block;
+	}
+}
+
+.login__brand {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	margin-bottom: 22px;
+}
+
+.login__brand .logo__text {
+	font-family: var(--font-heading);
+	font-weight: 700;
+	font-size: 1.3rem;
+}
+
+.login__title {
+	margin: 0 0 6px;
+	font-size: 1.7rem;
+	text-align: center;
+}
+
+.login__subtitle {
+	margin: 0 0 26px;
+	font-size: .95rem;
+	text-align: center;
+	color: var(--color-muted);
+}
+
+.login-form__field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 20px;
+}
+
+.login-form__field:last-of-type {
+	margin-bottom: 0;
+}
+
+.login-form__label {
+	font-size: .8rem;
+	font-weight: 600;
+	color: var(--color-ink);
+}
+
+.login-form__input {
+	padding: 12px 16px;
+	background-color: var(--color-bg);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	font-size: .95rem;
+	color: var(--color-text);
+	transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.login-form__input:focus {
+	outline: none;
+	border-color: var(--color-accent);
+	box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.login-form__input[type="password"] {
+	font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+.login-form {
+	display: block;
+}
+
+.login-form__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 26px;
+	font-size: .9rem;
+}
+
+.login-form__check {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+	color: var(--color-text);
+}
+
+/* Hai nút cuối form xếp dọc, có khoảng cách rõ ràng */
+.login-form__cta {
+	display: grid;
+	gap: 12px;
+}
+
+.login-form__link {
+	color: var(--color-accent-dark);
+}
+
+.login-form__link:hover {
+	text-decoration: underline;
+}
+
+/* --- Kiểm tra dữ liệu nhập bằng HTML + CSS thuần (không cần JavaScript) ---
+   Chỉ báo khi người dùng đã nhập gì đó, tránh viền đỏ ngay khi mở trang */
+.login-form__input:not(:placeholder-shown):invalid {
+	border-color: var(--color-sale);
+	box-shadow: 0 0 0 3px rgba(179, 38, 30, .12);
+}
+
+.login-form__input:not(:placeholder-shown):valid {
+	border-color: var(--color-success, #3f9c5a);
+	box-shadow: 0 0 0 3px rgba(63, 156, 90, .14);
+}
+
+/* Lời nhắc lỗi nằm ngay sau ô nhập nên chỉ cần bộ chọn liền kề */
+.login-form__error {
+	display: none;
+	font-size: .8rem;
+	color: var(--color-sale);
+}
+
+.login-form__input:not(:placeholder-shown):invalid + .login-form__error {
+	display: block;
+}
+
+/* Thông báo của hai nút cuối trang: mặc định ẩn, chỉ hiện khi liên kết nhảy
+   tới #id của nó — tương tác hoàn toàn bằng CSS :target */
+.login__notice {
+	margin-top: 16px;
+}
+
+/* Lối vào trang quản trị */
+.login__hint {
+	margin-top: 18px;
+	padding-top: 16px;
+	border-top: 1px solid var(--color-border);
+	text-align: center;
+	font-size: .85rem;
+	color: var(--color-muted);
+}
+
+.login__hint a {
+	font-weight: 700;
+	color: var(--color-accent-dark);
+	text-decoration: underline;
+}
+
+.login-card--register {
+	max-width: 980px;
+}
+
+.login-section--register {
+	place-items: center;
+}
+
+.login-section > .container {
+	min-width: 0;
+}
+
+.register__panel {
+	padding: 40px;
+}
+
+.register__panel .login__brand {
+	justify-content: flex-start;
+	margin-bottom: 18px;
+}
+
+.register__panel .login__title,
+.register__panel .login__subtitle {
+	text-align: left;
+}
+
+.register__panel .login__title {
+	font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2rem);
+}
+
+.register__kicker {
+	margin-bottom: 8px;
+	color: var(--color-ink);
+}
+
+.register-fieldset {
+	min-width: 0;
+	margin: 0 0 24px;
+	padding: 0;
+	border: 0;
+}
+
+.register-fieldset legend {
+	margin-bottom: 14px;
+	padding: 0;
+	font-family: var(--font-heading);
+	font-size: 1.05rem;
+	font-weight: 700;
+	color: var(--color-ink);
+}
+
+.register-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 0 16px;
+}
+
+.login-form__field--full {
+	grid-column: 1 / -1;
+}
+
+.register-password-hint {
+	margin-top: 2px;
+	padding: 12px 16px;
+	border: 1px dashed var(--color-border-strong);
+	border-radius: var(--radius-sm);
+	background-color: var(--color-accent-soft);
+	font-size: .84rem;
+	line-height: 1.55;
+	color: var(--color-accent-dark);
+}
+
+.register-password-hint p {
+	margin: 0;
+}
+
+.register-password-hint ul {
+	display: grid;
+	gap: 3px;
+	margin: 6px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.register-password-hint li {
+	position: relative;
+	padding-left: 16px;
+}
+
+.register-password-hint li::before {
+	content: "•";
+	position: absolute;
+	left: 2px;
+	font-weight: 700;
+}
+
+.register-terms {
+	align-items: flex-start;
+	margin-bottom: 22px;
+	font-size: .875rem;
+}
+
+.register-terms .login-form__check {
+	align-items: flex-start;
+	line-height: 1.5;
+}
+
+/* Trang tường đăng nhập: giữ chân trang ở đáy khi nội dung ngắn */
+body.login-wall-page {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+body.login-wall-page > main {
+	flex: 1 0 auto;
+}
+
+.register-terms input {
+	margin-top: 3px;
+	flex: none;
+}
+
+.register__panel .login__hint {
+	text-align: left;
+}
+
+@media (max-width: 640px) {
+	.login-card {
+		padding: 28px;
+	}
+
+	.register__panel {
+		padding: 28px;
+	}
+}
+
+/* ==========================================================================
+   ĐĂNG NHẬP QUẢN TRỊ - CỔNG NỘI BỘ
+   Trang admin/login.html dùng thẻ hai cột: cột trái giới thiệu không gian vận hành,
+   cột phải là biểu mẫu thật. Khác hẳn trang đăng nhập của khách hàng để người
+   dùng nhận ra ngay mình đang ở khu vực nội bộ.
+   ========================================================================== */
+.admin-body--login {
+	background:
+		radial-gradient(900px circle at 8% 0%, #f5e8d2 0%, transparent 55%),
+		radial-gradient(760px circle at 100% 100%, #f7f0e3 0%, transparent 52%),
+		var(--color-bg);
+}
+
+.admin-login {
+	display: grid;
+	place-items: center;
+	min-height: 100vh;
+	min-height: 100dvh;
+	padding-block: 44px;
+}
+
+.admin-login__inner {
+	width: 100%;
+	max-width: 1040px;
+}
+
+.admin-login__card {
+	display: grid;
+	grid-template-columns: minmax(0, .92fr) minmax(0, 1fr);
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: 26px;
+	box-shadow: var(--shadow-lg);
+	overflow: hidden;
+}
+
+/* --- Cột trái: nhận diện thương hiệu trên nền tối --- */
+.admin-login__aside {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	isolation: isolate;
+	padding: 42px 40px;
+	color: #f4ecdd;
+	background:
+		radial-gradient(120% 90% at 100% 0%, rgba(200, 137, 43, .42) 0%, transparent 60%),
+		linear-gradient(155deg, #2a231a 0%, #17140f 62%, #100e0a 100%);
+}
+
+/* Chữ S mờ cỡ lớn ở góc: điểm nhấn trang trí, không ảnh hưởng nội dung */
+.admin-login__aside::before {
+	content: "S";
+	position: absolute;
+	right: -26px;
+	bottom: -118px;
+	z-index: -1;
+	font-family: var(--font-heading);
+	font-size: 27rem;
+	line-height: 1;
+	color: rgba(255, 255, 255, .045);
+	pointer-events: none;
+}
+
+.admin-login__brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 38px;
+}
+
+.admin-login__mark {
+	display: grid;
+	place-items: center;
+	flex: 0 0 auto;
+	width: 52px;
+	height: 52px;
+	overflow: hidden;
+	background-color: var(--color-accent-soft);
+	border-radius: 15px;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, .12);
+}
+
+.admin-login__mark img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.admin-login__wordmark {
+	display: grid;
+	font-family: var(--font-heading);
+	font-size: 1.4rem;
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -.01em;
+	color: #fff;
+}
+
+.admin-login__wordmark span {
+	margin-top: 4px;
+	font-family: var(--font-body);
+	font-size: .66rem;
+	font-weight: 700;
+	letter-spacing: .22em;
+	text-transform: uppercase;
+	color: #c8a875;
+}
+
+.admin-login__kicker {
+	margin: 0 0 10px;
+	font-size: .72rem;
+	font-weight: 700;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	color: #e2b978;
+}
+
+.admin-login__lead {
+	margin: 0 0 14px;
+	font-family: var(--font-heading);
+	font-size: clamp(1.7rem, 2.6vw, 2.25rem);
+	font-weight: 700;
+	line-height: 1.18;
+	letter-spacing: -.02em;
+	color: #fff;
+}
+
+.admin-login__text {
+	max-width: 34ch;
+	margin: 0 0 28px;
+	font-size: .9rem;
+	line-height: 1.7;
+	color: rgba(255, 253, 248, .66);
+}
+
+.admin-login__perks {
+	display: grid;
+	gap: 14px;
+	margin: 0 0 30px;
+	padding: 0;
+	list-style: none;
+}
+
+.admin-login__perks li {
+	display: grid;
+	grid-template-columns: 24px minmax(0, 1fr);
+	gap: 10px;
+	align-items: start;
+	font-size: .86rem;
+	line-height: 1.55;
+	color: rgba(255, 253, 248, .78);
+}
+
+.admin-login__perks li > span:first-child {
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	background-color: rgba(200, 137, 43, .22);
+	border-radius: 50%;
+	font-size: .72rem;
+	font-weight: 700;
+	color: #f0c680;
+}
+
+.admin-login__perks strong {
+	display: block;
+	color: #fff;
+}
+
+.admin-login__aside-foot {
+	margin: auto 0 0;
+	padding-top: 22px;
+	border-top: 1px solid rgba(255, 255, 255, .12);
+	font-size: .74rem;
+	line-height: 1.7;
+	color: rgba(255, 253, 248, .45);
+}
+
+/* --- Cột phải: biểu mẫu đăng nhập --- */
+.admin-login__panel {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 44px 44px 38px;
+}
+
+.admin-login__eyebrow {
+	margin: 0 0 8px;
+	font-size: .7rem;
+	font-weight: 700;
+	letter-spacing: .18em;
+	text-transform: uppercase;
+	color: var(--color-accent-dark);
+}
+
+.admin-login__title {
+	margin: 0 0 8px;
+	text-align: left;
+	font-size: clamp(1.6rem, 2.4vw, 2rem);
+}
+
+.admin-login__subtitle {
+	margin: 0 0 26px;
+	text-align: left;
+	font-size: .9rem;
+	line-height: 1.65;
+	color: var(--color-muted);
+}
+
+.admin-login__form .login-form__label {
+	font-size: .72rem;
+	font-weight: 700;
+	letter-spacing: .09em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+.admin-login__form .login-form__input {
+	padding: 12px 15px;
+	background-color: var(--color-bg);
+	border-color: var(--color-border-strong);
+	border-radius: 12px;
+}
+
+.admin-login__form .login-form__input:hover {
+	border-color: var(--color-accent);
+}
+
+.admin-login__form .login-form__row {
+	margin-bottom: 22px;
+	font-size: .85rem;
+}
+
+.admin-login__form .login-form__cta .btn {
+	padding-block: 14px;
+}
+
+/* Đường chia giữa nút đăng nhập và lối về cửa hàng */
+.admin-login__divider {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 20px 0;
+	font-size: .7rem;
+	font-weight: 700;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+.admin-login__divider::before,
+.admin-login__divider::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background-color: var(--color-border);
+}
+
+.admin-login__hint {
+	margin: 20px 0 0;
+	padding-top: 16px;
+	border-top: 1px dashed var(--color-border);
+	font-size: .76rem;
+	line-height: 1.65;
+	color: var(--color-muted);
+}
+
+.admin-login__hint strong {
+	color: var(--color-text);
+}
+
+.admin-login__legal {
+	margin: 18px 0 0;
+	text-align: center;
+	font-size: .72rem;
+	letter-spacing: .04em;
+	color: var(--color-muted);
+}
+
+/* --- Màn hình vừa: xếp dọc, cột giới thiệu thu gọn thành băng đầu thẻ --- */
+@media (max-width: 900px) {
+	.admin-login__card {
+		grid-template-columns: 1fr;
+		border-radius: 22px;
+	}
+
+	.admin-login__aside {
+		padding: 30px 30px 26px;
+	}
+
+	.admin-login__brand {
+		margin-bottom: 22px;
+	}
+
+	.admin-login__lead {
+		margin-bottom: 8px;
+		font-size: 1.6rem;
+	}
+
+	.admin-login__text,
+	.admin-login__perks,
+	.admin-login__aside-foot {
+		display: none;
+	}
+
+	.admin-login__panel {
+		padding: 34px 30px 30px;
+	}
+}
+
+@media (max-width: 560px) {
+	.admin-login {
+		padding-block: 24px;
+	}
+
+	.admin-login__inner {
+		padding-inline: 16px;
+	}
+
+	.admin-login__panel {
+		padding: 28px 22px 24px;
+	}
+
+	.admin-login__form .login-form__row {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 10px;
+	}
+}
+
+/* --- Tôn trọng cài đặt giảm chuyển động của người dùng --- */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition-duration: .01ms !important;
+		animation-duration: .01ms !important;
+	}
+}
+
+

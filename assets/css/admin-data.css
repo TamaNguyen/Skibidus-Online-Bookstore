@@ -1,0 +1,1589 @@
+/* ==========================================================================
+   ADMIN - BẢNG & DANH SÁCH
+   Danh sách sách, bảng dữ liệu, chi tiết đơn hàng, bộ lọc, công tắc và phân trang.
+   ========================================================================== */
+/* --- Danh sách sách sắp hết hàng --- */
+.stock-list {
+	display: grid;
+	gap: 18px;
+}
+
+.stock-item {
+	display: grid;
+	grid-template-columns: 44px minmax(0, 1fr);
+	gap: 12px;
+	align-items: center;
+}
+
+.stock-item__thumb {
+	width: 44px;
+	height: 58px;
+	object-fit: cover;
+	border-radius: 5px;
+	box-shadow: var(--shadow-sm);
+}
+
+.stock-item__title {
+	font-size: .875rem;
+	font-weight: 700;
+	color: var(--color-ink);
+}
+
+.stock-item__meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-top: 3px;
+	font-size: .78rem;
+	color: var(--color-muted);
+}
+
+/* Thanh tỉ lệ tồn kho: mỗi mục có chiều rộng riêng, không cần JavaScript */
+.stock-bar {
+	height: 6px;
+	margin-top: 8px;
+	background-color: var(--color-surface-alt);
+	border-radius: var(--radius-pill);
+}
+
+.stock-bar::before {
+	content: "";
+	display: block;
+	height: 100%;
+	width: 20%;
+	background-color: var(--color-accent);
+	border-radius: inherit;
+}
+
+.stock-item:nth-child(1) .stock-bar::before {
+	width: 12%;
+}
+
+.stock-item:nth-child(2) .stock-bar::before {
+	width: 22%;
+}
+
+.stock-item:nth-child(3) .stock-bar::before {
+	width: 30%;
+}
+
+.stock-item:nth-child(4) .stock-bar::before {
+	width: 40%;
+}
+
+/* Mức tồn kho thấp nhất được tô đỏ để cảnh báo */
+.stock-bar--low::before {
+	background-color: var(--color-sale);
+}
+
+/* --- Bảng dữ liệu --- */
+.table-wrap {
+	overflow-x: auto;
+	/* Thanh cuộn mảnh, cùng tông với viền để không phá vẻ gọn của bảng */
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-border-strong) transparent;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+}
+
+.table-wrap::-webkit-scrollbar {
+	height: 10px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb {
+	background-color: var(--color-border-strong);
+	border: 3px solid var(--color-surface);
+	border-radius: var(--radius-pill);
+}
+
+.admin-table {
+	width: 100%;
+	min-width: 0;
+	border-collapse: collapse;
+	table-layout: fixed;
+	font-size: .9rem;
+}
+
+/* Bố cục: cột đầu rộng hơn một chút cho tên sách / tên khách,
+   các cột còn lại chia tự nhiên theo nội dung */
+.admin-table th:first-child {
+	width: 26%;
+}
+
+.admin-table th {
+	padding: 12px 12px;
+	background-color: var(--color-surface-alt);
+	border-bottom: 1px solid var(--color-border);
+	text-align: left;
+	font-size: .72rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+	white-space: nowrap;
+}
+
+.admin-table td {
+	padding: 12px 12px;
+	border-bottom: 1px solid var(--color-border);
+	vertical-align: middle;
+	/* Chuỗi dài không có khoảng trắng (email, mã đơn...) không xuống dòng
+	   được sẽ tràn khỏi ô và đè lên cột bên cạnh — cho phép ngắt từ khi cần */
+	overflow-wrap: break-word;
+}
+
+.admin-table tbody tr:last-child td {
+	border-bottom: 1px solid var(--color-border);
+}
+
+/* Rê chuột vào dòng để dễ dò theo hàng ngang */
+.admin-table tbody tr:hover td {
+	background-color: var(--color-accent-soft);
+}
+
+.admin-table__strong {
+	font-weight: 700;
+	white-space: nowrap;
+	color: var(--color-ink);
+}
+
+/* Mã đơn trong bảng "Đơn hàng gần đây" dẫn tới trang chi tiết đơn. Giữ
+   kiểu chữ đậm sẵn có của ô, chỉ tô màu liên kết và gạch chân mảnh để
+   người dùng biết bấm được. */
+.table-wrap--don-gan-day .admin-table__strong a {
+	color: var(--color-accent-dark);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+.table-wrap--don-gan-day .admin-table__strong a:hover,
+.table-wrap--don-gan-day .admin-table__strong a:focus-visible {
+	text-decoration-thickness: 2px;
+}
+
+.admin-table__muted {
+	color: var(--color-muted);
+}
+
+/* Số tiền dùng chữ số đều nhau nên các cột thẳng hàng */
+.admin-table__num {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	white-space: nowrap;
+	color: var(--color-ink);
+}
+
+/* Cụm thao tác trong ô cuối bảng: các nút nằm cùng một hàng, canh phải,
+   không xuống dòng — tránh cảnh "hai nút rơi lệch nhau" trong ô hẹp. */
+.admin-table__actions {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 2px;
+}
+
+.admin-table__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 30px;
+	padding: 4px 9px;
+	border-radius: 7px;
+	font-size: .8rem;
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--color-accent-dark);
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color var(--transition), color var(--transition);
+}
+
+.admin-table__link:hover,
+.admin-table__link:focus-visible {
+	background-color: var(--color-accent-soft);
+	text-decoration: none;
+}
+
+.admin-table__link--danger {
+	color: #a82c3c;
+}
+
+.admin-table__link--danger:hover,
+.admin-table__link--danger:focus-visible {
+	background-color: #fdeaed;
+}
+
+/* Ô hiển thị bìa + tên sách */
+.cell-book {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	/* min-width: 0 để khối co vừa ô bảng (bảng dùng table-layout: fixed);
+	   nếu đặt min-width cứng, tên sách dài sẽ tràn đè sang cột bên cạnh */
+	min-width: 0;
+}
+
+.cell-book img {
+	flex: 0 0 auto;
+	width: 36px;
+	height: 48px;
+	object-fit: cover;
+	border-radius: 4px;
+	box-shadow: var(--shadow-sm);
+}
+
+/* Khối chữ bên trong flex: cho phép co lại để tên sách xuống dòng
+   thay vì tràn ra ngoài ô */
+.cell-book > div {
+	min-width: 0;
+}
+
+.cell-book__title {
+	font-weight: 700;
+	color: var(--color-ink);
+	/* Từ quá dài vẫn ngắt được, không phá vỡ hàng bảng */
+	overflow-wrap: break-word;
+}
+
+.cell-book__meta {
+	font-size: .78rem;
+	color: var(--color-muted);
+}
+
+/* --- Hàng chi tiết đơn hàng: mặc định ẩn, chỉ hiện khi bấm "Chi tiết" --- */
+.order-detail-row {
+	display: none;
+}
+
+.order-detail-row:target {
+	display: table-row;
+}
+
+.order-detail-row td {
+	background-color: var(--color-surface-alt);
+}
+
+.order-detail {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 18px;
+	padding-block: 4px;
+	font-size: .875rem;
+}
+
+.order-detail__item {
+	display: grid;
+	gap: 3px;
+	align-content: start;
+}
+
+.order-detail dt {
+	font-size: .72rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+.order-detail dd {
+	color: var(--color-text);
+}
+
+.order-detail dd + dt {
+	margin-top: 6px;
+}
+
+/* --- Trạng thái đơn hàng & hạng khách hàng --- */
+.tag--done {
+	background-color: #e4f3e8;
+	color: #2f7a48;
+}
+
+.tag--ship {
+	background-color: #e6eefc;
+	color: #2c5aa0;
+}
+
+.tag--wait {
+	background-color: var(--color-accent-soft);
+	color: var(--color-accent-dark);
+}
+
+.tag--cancel {
+	background-color: #fdeaed;
+	color: #a82c3c;
+}
+
+.tag--vip {
+	background-color: var(--color-ink);
+	color: #fff;
+}
+
+.tag--muted {
+	background-color: var(--color-surface-alt);
+	color: var(--color-muted);
+}
+
+/* --- Hạng thành viên ---
+   Nhãn hạng có một chấm màu và bề rộng tối thiểu cố định để cột Hạng thẳng
+   hàng ở mọi bảng, không bị co giãn theo nội dung của cột bên cạnh. */
+.member-rank {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 86px;
+	padding: 4px 10px 4px 8px;
+	border: 1px solid transparent;
+	border-radius: var(--radius-pill);
+	font-size: .68rem;
+	font-weight: 800;
+	letter-spacing: .04em;
+	line-height: 1.2;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.member-rank::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background-color: currentColor;
+	opacity: .8;
+}
+
+.member-rank--kim-cuong {
+	background: linear-gradient(135deg, #202833, #37424f);
+	border-color: rgb(255 255 255 / .16);
+	color: #d9ecff;
+}
+
+.member-rank--vang {
+	background: linear-gradient(135deg, #fdf4e2, #f6e5c1);
+	border-color: #e7cf9f;
+	color: #8a5a14;
+}
+
+.member-rank--bac {
+	background: linear-gradient(135deg, #f4f6f8, #e6eaee);
+	border-color: #d4dae0;
+	color: #5c6773;
+}
+
+.member-rank--dong {
+	background: linear-gradient(135deg, #fbefe7, #f1ddcd);
+	border-color: #e4c7b1;
+	color: #8a5330;
+}
+
+/* --- Thanh lọc dữ liệu --- */
+.filter-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: 12px;
+	margin-bottom: 20px;
+	padding: 18px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+}
+
+/* Các ô lọc co giãn đều; nút Lọc luôn nằm cuối hàng thay vì rơi
+   xuống một hàng riêng chỉ vì thiếu đúng một cột. */
+.filter-bar .field {
+	flex: 1 1 132px;
+	min-width: 0;
+}
+
+/* Chữ trong thanh lọc nhỏ hơn một nhịp để nhãn dài không bị cắt đuôi
+   khi nhiều ô cùng nằm trên một hàng. */
+.filter-bar .field__input,
+.filter-bar .field__select {
+	font-size: .85rem;
+}
+
+.filter-bar .btn {
+	flex: 0 0 auto;
+	margin-left: auto;
+	/* Cùng chiều cao với ô nhập để hàng lọc có một đường đáy thẳng */
+	min-height: 44px;
+	padding-inline: 22px;
+}
+
+/* --- Trường nhập liệu dùng chung --- */
+.field {
+	display: grid;
+	gap: 6px;
+	/* align-content: start giữ nội dung sát đầu ô lưới — nếu không,
+	   hint dài (vd "Chỉ gồm chữ số và dấu cách...") bị đẩy xuống
+	   và đè lên cột bên cạnh trong .field-grid 2 cột */
+	align-content: start;
+	min-width: 0;
+}
+
+.field--full {
+	grid-column: 1 / -1;
+}
+
+.field__label {
+	/* Hien tai cac nhan bao quan truc tiep dieu khien (khong con la dong rieng
+	   cua .field) nen chinh no phai la grid de van giu khoang cach 6px. */
+	display: grid;
+	gap: 6px;
+	font-size: .8rem;
+	font-weight: 700;
+	color: var(--color-muted);
+}
+
+.field__input,
+.field__select,
+.field__textarea {
+	width: 100%;
+	padding: 10px 14px;
+	background-color: var(--color-bg);
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-sm);
+	font: inherit;
+	/* font: inherit se ke thua font-weight 700 cua nhan — dieu khien van phai regular */
+	font-weight: 400;
+	font-size: .9rem;
+	color: var(--color-ink);
+}
+
+.field__textarea {
+	min-height: 104px;
+	resize: vertical;
+}
+
+.field__input:focus,
+.field__select:focus,
+.field__textarea:focus {
+	outline: none;
+	border-color: var(--color-accent);
+	box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+/* Trường bị khóa (đơn đã thanh toán, tổng tiền tự tính...) phải trông khác
+   trường nhập được, nếu không người dùng sẽ tưởng vẫn sửa được */
+.field__input:disabled,
+.field__select:disabled,
+.field__textarea:disabled {
+	background-color: var(--color-surface-alt);
+	border-color: var(--color-border);
+	color: var(--color-muted);
+	cursor: not-allowed;
+	opacity: 1;
+}
+
+.field__radio:disabled {
+	cursor: not-allowed;
+	opacity: .65;
+}
+
+.field__hint {
+	font-size: .78rem;
+	color: var(--color-muted);
+}
+
+/* Số tiền: dùng chữ số đều bề rộng để các dấu chấm hàng nghìn thẳng cột.
+   Việc chèn dấu chấm do người nhập làm theo định dạng gợi ý — HTML/CSS
+   không tự định dạng lại giá trị đang gõ nếu không có JavaScript. */
+.field__input--money {
+	font-variant-numeric: tabular-nums;
+	letter-spacing: .02em;
+}
+
+/* Nút chọn (radio) dùng màu nhấn của thương hiệu */
+.field__radio {
+	width: 18px;
+	height: 18px;
+	accent-color: var(--color-accent);
+}
+
+.field__radio-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-size: .9rem;
+	color: var(--color-text);
+	cursor: pointer;
+}
+
+.field__options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 18px;
+}
+
+.field-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 18px;
+}
+
+/* Cho ô nhập trong lưới 2 cột co nhỏ được khi nội dung dài (tránh hint đè vào cột bên cạnh) */
+.field-grid .field {
+	min-width: 0;
+}
+
+.form-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-top: 24px;
+	padding-top: 18px;
+	border-top: 1px dashed var(--color-border);
+}
+
+/* Thanh lưu ở cuối các trang biểu mẫu: tách thành một khối riêng để nút
+   không bị lẫn vào panel cuối và dễ thấy khi kéo xuống. */
+.admin-view--sua-sach .form-actions,
+.admin-view--sua-khach-hang .form-actions,
+.admin-view--sua-don .form-actions {
+	justify-content: flex-end;
+	padding: 16px 18px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-top: 1px dashed var(--color-border);
+	border-radius: var(--radius);
+	box-shadow: 0 1px 2px rgba(29, 27, 22, .04);
+}
+
+/* Cột xem trước bên phải của trang sửa: bám theo màn hình khi cuộn */
+.admin-editor__aside {
+	align-self: start;
+}
+
+@media (min-width: 1025px) {
+	.admin-editor__aside {
+		position: sticky;
+		top: 88px;
+	}
+}
+
+/* Ảnh bìa hiện tại trong trang sửa sách */
+.cover-preview {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 18px;
+	padding: 12px;
+	background-color: var(--color-surface-alt);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+}
+
+.cover-preview img {
+	width: 54px;
+	height: 76px;
+	object-fit: cover;
+	border-radius: 5px;
+	box-shadow: var(--shadow-sm);
+}
+
+.cover-preview strong {
+	display: block;
+	font-size: .9rem;
+	color: var(--color-ink);
+}
+
+.cover-preview span {
+	display: block;
+	margin-top: 2px;
+	font-size: .78rem;
+	color: var(--color-muted);
+}
+
+.cover-preview--person img {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+}
+
+/* --- Công tắc bật / tắt: checkbox ẩn + thanh trượt tự vẽ bằng CSS --- */
+.switch-list {
+	display: grid;
+	gap: 16px;
+}
+
+.switch {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-size: .9rem;
+	cursor: pointer;
+}
+
+.switch__input {
+	position: absolute;
+	width: 44px;
+	height: 24px;
+	margin: 0;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.switch__track {
+	position: relative;
+	flex: 0 0 auto;
+	width: 44px;
+	height: 24px;
+	background-color: var(--color-border-strong);
+	border-radius: var(--radius-pill);
+	transition: background-color var(--transition);
+}
+
+.switch__track::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 18px;
+	height: 18px;
+	background-color: #fff;
+	border-radius: 50%;
+	box-shadow: 0 1px 3px rgba(29, 27, 22, .3);
+	transition: transform var(--transition);
+}
+
+.switch__input:checked + .switch__track {
+	background-color: var(--color-accent);
+}
+
+.switch__input:checked + .switch__track::after {
+	transform: translateX(20px);
+}
+
+.switch__input:focus-visible + .switch__track {
+	box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.switch__text {
+	color: var(--color-text);
+}
+
+/* --- Phân trang --- */
+.pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	/* Mọi bảng dài đều căn giữa cụm phân trang; dòng thông tin chiếm trọn
+	   một hàng phía trên để các nút luôn cân đối ở giữa khung. */
+	justify-content: center;
+	gap: 8px;
+	margin-top: 20px;
+	border-top: 1px solid var(--color-border);
+	padding-bottom: 14px;
+}
+
+.pagination__info {
+	flex: 1 1 100%;
+	margin: 0 0 2px;
+	font-size: .82rem;
+	text-align: center;
+	color: var(--color-muted);
+}
+
+.pagination__link {
+	display: grid;
+	place-items: center;
+	min-width: 38px;
+	height: 38px;
+	padding-inline: 12px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	font-size: .85rem;
+	font-weight: 600;
+	color: var(--color-text);
+}
+
+.pagination__link:hover,
+.pagination__link:focus-visible {
+	border-color: var(--color-accent);
+	color: var(--color-accent-dark);
+}
+
+/* Dấu "…" khi danh sách trang bị rút gọn (vd 1 2 3 … 26) */
+.pagination__gap {
+	display: grid;
+	place-items: center;
+	min-width: 22px;
+	height: 38px;
+	color: var(--color-muted);
+	font-weight: 700;
+	letter-spacing: .08em;
+}
+
+.pagination__link[aria-current="page"] {
+	background-color: var(--color-ink);
+	border-color: var(--color-ink);
+	color: #fff;
+}
+
+/* --- Chân trang quản trị --- */
+.admin-footer {
+	padding: 22px 28px;
+	border-top: 1px solid var(--color-border);
+	font-size: .82rem;
+	color: var(--color-muted);
+}
+
+/* --- Responsive cho trang quản trị --- */
+@media (max-width: 1180px) {
+	.metric-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+	}
+
+	.admin-grid {
+		/* minmax(0, 1fr) thay vì 1fr: cột ngầm định 1fr lấy min-content của
+		   panel, mà panel chứa bảng rộng nên cả trang bị tràn ngang trên điện thoại */
+		grid-template-columns: minmax(0, 1fr);
+		gap: 18px;
+	}
+
+	.order-detail {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 1080px) {
+	.admin {
+		grid-template-columns: 1fr;
+	}
+
+	/* Cột điều hướng trượt vào từ bên trái, mở bằng nút hamburger (chỉ CSS) */
+	.admin-sidebar {
+		position: fixed;
+		/* inset() mới hơn Safari 14.1: ghi rõ từng cạnh cho trình duyệt cũ */
+		top: 0;
+		right: auto;
+		bottom: 0;
+		left: 0;
+		z-index: 50;
+		display: none;
+		width: 272px;
+		height: auto;
+		box-shadow: var(--shadow-lg);
+	}
+
+	.admin-toggle:checked ~ .admin .admin-sidebar {
+		display: flex;
+	}
+
+	.admin-toggle:checked ~ .admin .admin-scrim {
+		display: block;
+	}
+
+	.admin-burger {
+		display: grid;
+	}
+}
+
+@media (max-width: 640px) {
+	.admin-topbar {
+		gap: 10px;
+		padding-inline: 16px;
+	}
+
+	.admin-topbar__search {
+		max-width: none;
+	}
+
+	/* Màn hình nhỏ chỉ giữ ảnh đại diện cho gọn */
+	.admin-user__info {
+		display: none;
+	}
+
+	.admin-content {
+		padding: 20px 16px;
+	}
+
+	.metric-grid,
+	.field-grid,
+	.order-detail {
+		grid-template-columns: 1fr;
+		gap: 14px;
+	}
+
+	/* Thẻ số liệu gọn lại cho vừa màn hình nhỏ */
+	.metric {
+		padding: 16px;
+	}
+
+	/* Hai nút “Xem gian sách / Xuất báo cáo” xếp chồng full-width
+	   để không tràn ngang ở 360px */
+	.admin-head__actions {
+		flex: 1 1 100%;
+	}
+
+	.admin-head__actions .btn {
+		flex: 1 1 auto;
+	}
+
+	.chart__bars {
+		height: 150px;
+		gap: 8px;
+		padding-top: 22px;
+	}
+
+	/* Cột hẹp nên chữ số nhỏ lại, vẫn đủ đọc “14,6” */
+	.chart__value {
+		font-size: .62rem;
+	}
+
+	.chart__labels {
+		gap: 8px;
+		font-size: .72rem;
+	}
+
+	.panel {
+		padding: 18px;
+	}
+
+	/* Bảng đơn hàng gần đây cuộn ngang mượt trên cảm ứng
+	   thay vì bóp chữ khi hẹp */
+	.table-wrap {
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.admin-footer {
+		padding: 18px 16px;
+	}
+}
+
+/* ==========================================================================
+   MỞ RỘNG CHO CÁC YÊU CẦU MỚI
+   ========================================================================== */
+
+/* --- Trạng thái đơn hàng chỉ được cập nhật xuôi ---
+   Trạng thái hiện tại và trạng thái chưa tới đều mang disabled nên
+   người dùng không thể chọn, kể cả khi rê chuột hay dùng bàn phím. */
+.status-flow {
+	display: grid;
+	gap: 8px;
+	margin: 0;
+	padding: 14px 16px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+	background-color: var(--color-bg);
+}
+
+.status-flow__item {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 8px 10px;
+	border: 1px solid transparent;
+	border-radius: var(--radius-sm);
+	font-size: .9rem;
+	color: var(--color-text);
+	cursor: pointer;
+}
+
+.status-flow__item:hover {
+	background-color: var(--color-accent-soft);
+}
+
+.status-flow__item strong {
+	color: var(--color-ink);
+}
+
+/* Trạng thái hiện tại: tô nhấn để thấy ngay đơn đang ở bước nào */
+.status-flow__item--current {
+	background-color: var(--color-accent-soft);
+	border-color: var(--color-accent);
+}
+
+/* Trạng thái bị khoá: mờ đi và không bấm được */
+.status-flow__item--locked,
+.status-flow__item--locked strong {
+	opacity: .55;
+	cursor: not-allowed;
+}
+
+.status-flow__item--locked:hover {
+	background-color: transparent;
+}
+
+/* --- Liên kết xoá trong bảng dữ liệu --- */
+.admin-table__link--danger {
+	color: #a82c3c;
+}
+
+.admin-table__link--danger:hover,
+.admin-table__link--danger:focus-visible {
+	color: var(--color-sale);
+	text-decoration: underline;
+}
+
+/* --- Khung xem trước ảnh bìa ở trang thêm sách --- */
+.cover-preview {
+	display: grid;
+	gap: 8px;
+	justify-items: center;
+	padding: 16px;
+	background-color: var(--color-bg);
+	border: 1px dashed var(--color-border-strong);
+	border-radius: var(--radius-sm);
+}
+
+.cover-preview img {
+	width: 140px;
+	height: auto;
+	border: 1px solid var(--color-border);
+	border-radius: 6px;
+	box-shadow: var(--shadow-sm);
+}
+
+.cover-preview__caption {
+	margin: 0;
+	font-size: .78rem;
+	text-align: center;
+	color: var(--color-muted);
+}
+
+/* --- Cột đầu bảng đơn hàng gần đây dính mép trái khi cuộn ngang trên
+   điện thoại: giữ được tên khách trong khi xem số tiền ở cột phải --- */
+.admin-view--tong-quan .admin-table thead th:first-child,
+.admin-view--tong-quan .admin-table tbody td:first-child {
+	position: -webkit-sticky;
+	position: sticky;
+	left: 0;
+	z-index: 1;
+	background-color: var(--color-surface);
+}
+
+.admin-view--tong-quan .admin-table thead th:first-child {
+	background-color: var(--color-surface-alt);
+}
+
+@media (max-width: 640px) {
+	.admin-view--tong-quan .admin-table {
+		min-width: 560px;
+	}
+}
+
+/* --- Thống kê khách hàng mua nhiều nhất --- */
+.stats-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	gap: 12px;
+	padding-bottom: 12px;
+	width: 100%;
+}
+
+.stats-bar .field {
+	flex: 1 1 50%;
+	max-width: 100%;
+}
+
+/* Đẩy nút sang mép phải của panel: nếu không nút sẽ nằm ngay sau hai ô
+   ngày và cả hàng bị dồn về bên trái, trong khi tiêu đề và bảng bên dưới
+   đều trải hết chiều rộng khung. */
+.stats-bar .btn {
+	padding: 15px 18px;   /* 48px = cùng chiều cao 2 ô date (top + bottom
+                           trùng khớp; nút .btn--sm 37px cũ sẽ lọt thừa 11px
+                           ở trên và trôi xuống). */
+	margin-inline-start: auto;
+}
+
+
+/* ==========================================================================
+   TOP KHÁCH HÀNG - dạng thẻ, khác với bảng thống kê phía trên
+   ========================================================================== */
+.top-customers {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 16px;
+	margin-top: 16px;
+}
+.top-customer__card {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 16px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+}
+.top-customer__rank {
+	font-size: .7rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+.top-customer__avatar-name {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.top-customer__avatar-name .admin-user__avatar {
+	width: 44px;
+	height: 44px;
+	min-width: 44px;
+	min-height: 44px;
+	font-size: 1.1rem;
+}
+.top-customer__name {
+	font-size: .9rem;
+	font-weight: 700;
+	color: var(--color-ink);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	min-width: 0;
+}
+.top-customer__stats {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+.top-customer__stat {
+	display: flex;
+	justify-content: space-between;
+	font-size: .8rem;
+	color: var(--color-text);
+}
+.top-customer__stat .stat__value {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	color: var(--color-ink);
+}
+.top-customer__tag {
+	margin-top: auto;
+	display: inline-block;
+	padding: 4px 8px;
+	font-size: .7rem;
+	font-weight: 700;
+	border-radius: var(--radius-pill);
+	background-color: var(--color-accent-soft);
+	color: var(--color-accent-dark);
+}
+@media (max-width: 640px) {
+	.top-customers {
+		grid-template-columns: 1fr;
+	}
+}
+/* ==================== PHÂN BỔ CỘT THEO TỪNG BẢNG ====================
+   Bảng dùng table-layout: fixed nên nếu không khai tỉ lệ, các cột sẽ chia
+   đều và để lại khoảng trống khổng lồ giữa cột ngắn với cột dài (ví dụ
+   Khách hàng ↔ Email). Khai tỉ lệ theo từng bảng cho gọn gàng. */
+.admin-table {
+	min-width: 720px;
+}
+
+/* Đơn hàng: Mã đơn · Khách hàng · Ngày đặt · Sản phẩm · Tổng tiền · Trạng thái · Thao tác */
+.table-wrap--don-hang .admin-table th:nth-child(1) { width: 12%; }
+.table-wrap--don-hang .admin-table th:nth-child(2) { width: 20%; }
+.table-wrap--don-hang .admin-table th:nth-child(3) { width: 12%; }
+.table-wrap--don-hang .admin-table th:nth-child(4) { width: 11%; }
+.table-wrap--don-hang .admin-table th:nth-child(5) { width: 13%; }
+.table-wrap--don-hang .admin-table th:nth-child(6) { width: 14%; }
+.table-wrap--don-hang .admin-table th:nth-child(7) { width: 18%; }
+
+/* Kho sách: Sách · Thể loại · Giá bán · Tồn kho · Trạng thái · Thao tác */
+.table-wrap--kho-sach .admin-table th:nth-child(1) { width: 34%; }
+.table-wrap--kho-sach .admin-table th:nth-child(2) { width: 15%; }
+.table-wrap--kho-sach .admin-table th:nth-child(3) { width: 12%; }
+.table-wrap--kho-sach .admin-table th:nth-child(4) { width: 11%; }
+.table-wrap--kho-sach .admin-table th:nth-child(5) { width: 13%; }
+.table-wrap--kho-sach .admin-table th:nth-child(6) { width: 15%; }
+
+/* Khách hàng: 7 cột — lối vào lịch sử mua gộp vào cụm thao tác để bảng
+   không phải ép thêm một cột hẹp và các nhãn không bị ngắt dòng. */
+.table-wrap--khach-hang .admin-table {
+	min-width: 1040px;
+}
+
+.table-wrap--khach-hang .admin-table th {
+	white-space: nowrap;
+}
+
+/* Email dài: chữ nhỏ hơn một nhịp để vừa một dòng, không ngắt giữa tên miền */
+.table-wrap--khach-hang .admin-table td:nth-child(2) {
+	font-size: .85rem;
+}
+
+.table-wrap--khach-hang .admin-table th:nth-child(1) { width: 18%; }
+.table-wrap--khach-hang .admin-table th:nth-child(2) { width: 19%; }
+.table-wrap--khach-hang .admin-table th:nth-child(3) { width: 7%; }
+.table-wrap--khach-hang .admin-table th:nth-child(4) { width: 11%; }
+.table-wrap--khach-hang .admin-table th:nth-child(5) { width: 10%; }
+.table-wrap--khach-hang .admin-table th:nth-child(6) { width: 12%; }
+.table-wrap--khach-hang .admin-table th:nth-child(7) { width: 23%; }
+
+/* Hạng và trạng thái luôn nằm trên một dòng, không bị ngắt giữa nhãn */
+.table-wrap--khach-hang .member-rank,
+.table-wrap--khach-hang .tag {
+	white-space: nowrap;
+}
+
+/* Đơn hàng gần đây (Tổng quan): Mã đơn · Khách hàng · Ngày · Trạng thái · Tổng tiền */
+.table-wrap--don-gan-day .admin-table th:nth-child(1) { width: 18%; }
+.table-wrap--don-gan-day .admin-table th:nth-child(2) { width: 26%; }
+.table-wrap--don-gan-day .admin-table th:nth-child(3) { width: 16%; }
+.table-wrap--don-gan-day .admin-table th:nth-child(4) { width: 20%; }
+.table-wrap--don-gan-day .admin-table th:nth-child(5) { width: 20%; }
+
+/* Ngày dd/mm/yyyy không được ngắt dòng giữa chừng khi bảng cuộn ngang */
+.table-wrap--don-gan-day .admin-table td:nth-child(3) {
+	white-space: nowrap;
+}
+
+/* Top 5 khách mua: # · Khách hàng · Số đơn · Tổng chi · Hạng · Thao tác */
+.table-wrap--top5 .admin-table th:nth-child(1) { width: 6%; }
+.table-wrap--top5 .admin-table th:nth-child(2) { width: 28%; }
+.table-wrap--top5 .admin-table th:nth-child(3) { width: 11%; }
+.table-wrap--top5 .admin-table th:nth-child(4) { width: 16%; }
+.table-wrap--top5 .admin-table th:nth-child(5) { width: 14%; }
+.table-wrap--top5 .admin-table th:nth-child(6) { width: 25%; }
+
+/* Cột "Thao tác" ở các bảng có nút: tiêu đề canh phải cho thẳng với cụm
+   nút, và ô nội dung không xuống dòng để các nút không rơi lệch hàng. */
+.table-wrap--don-hang .admin-table th:last-child,
+.table-wrap--kho-sach .admin-table th:last-child,
+.table-wrap--khach-hang .admin-table th:last-child,
+.table-wrap--top5 .admin-table th:last-child {
+	text-align: right;
+}
+
+.table-wrap--don-hang .admin-table td:last-child,
+.table-wrap--kho-sach .admin-table td:last-child,
+.table-wrap--khach-hang .admin-table td:last-child,
+.table-wrap--top5 .admin-table td:last-child {
+	white-space: nowrap;
+}
+
+/* Sách trong đơn (tạo / sửa / chi tiết đơn): bảng nằm trong cột trái hẹp
+   nên không dùng min-width 720px chung — nếu không cột "Số lượng" bị đẩy
+   ra ngoài khung và người dùng phải cuộn ngang mới thấy ô nhập.
+   4 cột: Tựa sách · Tồn kho · Đơn giá · Số lượng */
+.admin-view--tao-don .admin-table,
+.admin-view--sua-don .admin-table,
+.admin-view--chi-tiet-don .admin-table {
+	min-width: 0;
+}
+
+.admin-view--tao-don .admin-table th:nth-child(1),
+.admin-view--sua-don .admin-table th:nth-child(1),
+.admin-view--chi-tiet-don .admin-table th:nth-child(1) {
+	width: 46%;
+}
+
+.admin-view--tao-don .admin-table th:nth-child(2),
+.admin-view--sua-don .admin-table th:nth-child(2),
+.admin-view--chi-tiet-don .admin-table th:nth-child(2) {
+	width: 15%;
+}
+
+.admin-view--tao-don .admin-table th:nth-child(3),
+.admin-view--sua-don .admin-table th:nth-child(3),
+.admin-view--chi-tiet-don .admin-table th:nth-child(3) {
+	width: 18%;
+}
+
+.admin-view--tao-don .admin-table th:nth-child(4),
+.admin-view--sua-don .admin-table th:nth-child(4),
+.admin-view--chi-tiet-don .admin-table th:nth-child(4) {
+	width: 21%;
+}
+
+/* Ô số lượng co theo cột thay vì cố định 92px */
+.admin-view--tao-don .order-qty,
+.admin-view--sua-don .order-qty,
+.admin-view--chi-tiet-don .order-qty {
+	width: 100%;
+	max-width: 100px;
+	padding-inline: 10px;
+}
+
+/* Nhập kho và Gửi ưu đãi cũng đặt bảng trong cột trái hẹp: bỏ min-width
+   720px chung, nếu không cột cuối bị đẩy ra ngoài khung và phải cuộn ngang
+   mới thấy ô nhập / ô chọn gửi. */
+.admin-view--nhap-kho .admin-table,
+.admin-view--gui-uu-dai .admin-table {
+	min-width: 0;
+}
+
+/* Nhập kho: Tựa sách · Tồn hiện tại · Giá nhập · Số lượng nhập */
+.admin-view--nhap-kho .admin-table th:nth-child(1) { width: 44%; }
+.admin-view--nhap-kho .admin-table th:nth-child(2) { width: 22%; }
+.admin-view--nhap-kho .admin-table th:nth-child(3) { width: 15%; }
+.admin-view--nhap-kho .admin-table th:nth-child(4) { width: 19%; }
+
+.admin-view--nhap-kho .order-qty {
+	width: 100%;
+	max-width: 100px;
+	padding-inline: 10px;
+}
+
+/* Gửi ưu đãi: Khách hàng · Hạng · Tổng chi tiêu · Gửi
+   Cột Hạng rộng hơn để nhãn "Kim cương" không đè lên cột Tổng chi tiêu. */
+.admin-view--gui-uu-dai .admin-table th:nth-child(1) { width: 36%; }
+.admin-view--gui-uu-dai .admin-table th:nth-child(2) { width: 24%; }
+.admin-view--gui-uu-dai .admin-table th:nth-child(3) { width: 26%; }
+.admin-view--gui-uu-dai .admin-table th:nth-child(4) { width: 14%; }
+
+/* Cột "Gửi" chỉ chứa ô chọn: canh giữa cho thẳng với tiêu đề. */
+.admin-view--gui-uu-dai .admin-table th:last-child,
+.admin-view--gui-uu-dai .admin-table td:last-child {
+	text-align: center;
+}
+
+/* Hai bảng trên nằm trong cột trái hẹp, tiêu đề dài sẽ bị cắt nếu giữ
+   nowrap; cho phép xuống dòng khi cột không đủ chỗ. */
+.admin-view--nhap-kho .admin-table th,
+.admin-view--gui-uu-dai .admin-table th {
+	white-space: normal;
+	line-height: 1.35;
+}
+
+/* Màn hình vừa (≤1366px): cột trái quá hẹp cho bảng 4 cột nên nhãn hạng
+   đè lên số tiền / tiêu đề bị cắt. Xếp panel thành một cột sớm hơn lưới
+   chung để bảng giữ đủ bề rộng. */
+@media (max-width: 1366px) {
+	.admin-view--nhap-kho .admin-grid,
+	.admin-view--gui-uu-dai .admin-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Màn hình hẹp: bảng sách trong đơn vẫn đủ 4 cột, thu gọn đệm và ảnh bìa
+   thay vì để cột "Số lượng" rơi ra ngoài khung */
+@media (max-width: 640px) {
+	.admin-view--tao-don .admin-table,
+	.admin-view--sua-don .admin-table,
+	.admin-view--chi-tiet-don .admin-table {
+		min-width: 0;
+	}
+
+	.admin-view--tao-don .admin-table th,
+	.admin-view--tao-don .admin-table td,
+	.admin-view--sua-don .admin-table th,
+	.admin-view--sua-don .admin-table td,
+	.admin-view--chi-tiet-don .admin-table th,
+	.admin-view--chi-tiet-don .admin-table td {
+		padding-inline: 6px;
+	}
+
+	/* Cột hẹp: cho tiêu đề xuống dòng thay vì tràn sang cột bên cạnh */
+	.admin-view--tao-don .admin-table th,
+	.admin-view--sua-don .admin-table th,
+	.admin-view--chi-tiet-don .admin-table th {
+		white-space: normal;
+		font-size: .64rem;
+		letter-spacing: .03em;
+	}
+
+	.admin-view--tao-don .admin-table td:nth-child(2),
+	.admin-view--sua-don .admin-table td:nth-child(2),
+	.admin-view--chi-tiet-don .admin-table td:nth-child(2) {
+		white-space: nowrap;
+		font-size: .75rem;
+	}
+
+	.admin-view--tao-don .admin-table th:nth-child(1),
+	.admin-view--sua-don .admin-table th:nth-child(1),
+	.admin-view--chi-tiet-don .admin-table th:nth-child(1) {
+		width: 40%;
+	}
+
+	.admin-view--tao-don .admin-table th:nth-child(2),
+	.admin-view--sua-don .admin-table th:nth-child(2),
+	.admin-view--chi-tiet-don .admin-table th:nth-child(2) {
+		width: 17%;
+	}
+
+	.admin-view--tao-don .admin-table th:nth-child(3),
+	.admin-view--sua-don .admin-table th:nth-child(3),
+	.admin-view--chi-tiet-don .admin-table th:nth-child(3) {
+		width: 20%;
+	}
+
+	.admin-view--tao-don .admin-table th:nth-child(4),
+	.admin-view--sua-don .admin-table th:nth-child(4),
+	.admin-view--chi-tiet-don .admin-table th:nth-child(4) {
+		width: 23%;
+	}
+
+	.admin-view--tao-don .admin-table .cell-book,
+	.admin-view--sua-don .admin-table .cell-book,
+	.admin-view--chi-tiet-don .admin-table .cell-book {
+		gap: 8px;
+	}
+
+	.admin-view--tao-don .admin-table .cell-book img,
+	.admin-view--sua-don .admin-table .cell-book img,
+	.admin-view--chi-tiet-don .admin-table .cell-book img {
+		width: 30px;
+		height: 40px;
+	}
+
+	.admin-view--tao-don .admin-table__num,
+	.admin-view--sua-don .admin-table__num,
+	.admin-view--chi-tiet-don .admin-table__num {
+		font-size: .82rem;
+	}
+}
+
+/* Khách đang xem trên trang Lịch sử mua hàng (một khách duy nhất) */
+.customer-brief {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 16px;
+	padding: 4px 2px 2px;
+}
+
+.customer-brief__id {
+	display: grid;
+	flex: 1 1 220px;
+	gap: 3px;
+	min-width: 0;
+}
+
+.customer-brief__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 8px;
+	font-size: .82rem;
+	color: var(--color-muted);
+}
+
+.customer-brief__meta > span + span::before {
+	content: "·";
+	margin-right: 8px;
+	color: var(--color-border-strong);
+}
+
+.customer-brief__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: flex-end;
+	margin: 0 0 0 auto;
+}
+
+.customer-brief__stats {
+	display: flex;
+	margin: 0;
+	gap: 12px;
+}
+
+.customer-brief__stats > div {
+	padding: 8px 14px;
+	background-color: var(--color-surface-alt);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+}
+
+.customer-brief__stats dt {
+	font-size: .72rem;
+	font-weight: 700;
+	letter-spacing: .05em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+.customer-brief__stats dd {
+	margin: 2px 0 0;
+	font-family: var(--font-heading);
+	font-weight: 700;
+	color: var(--color-ink);
+}
+
+.customer-brief__actions {
+	flex: 1 1 100%;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	padding-top: 8px;
+	border-top: 1px dashed var(--color-border);
+}
+
+/* Trang sửa / chi tiết đơn: giữ 2 cột cho phần nơi nhận xuống tới tablet,
+   tránh cả khối bị xếp dọc khi cột nội dung vẫn còn đủ rộng. */
+@media (min-width: 641px) {
+	.admin-view--sua-don .field-grid,
+	.admin-view--chi-tiet-don .field-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.customer-brief {
+		align-items: flex-start;
+	}
+
+	.customer-brief__tags {
+		margin-left: 0;
+		justify-content: flex-start;
+	}
+}
+
+/* Bảng lịch sử của MỘT khách: 6 cột, rộng rãi để sách trong đơn không bị bóp */
+.table-wrap--lich-su-khach .admin-table {
+	min-width: 1080px;
+}
+
+.table-wrap--lich-su-khach .admin-table th {
+	white-space: normal;
+}
+
+.table-wrap--lich-su-khach .admin-table th:nth-child(1) { width: 13%; }
+.table-wrap--lich-su-khach .admin-table th:nth-child(2) { width: 13%; }
+.table-wrap--lich-su-khach .admin-table th:nth-child(3) { width: 28%; }
+.table-wrap--lich-su-khach .admin-table th:nth-child(4) { width: 13%; }
+.table-wrap--lich-su-khach .admin-table th:nth-child(5) { width: 15%; }
+.table-wrap--lich-su-khach .admin-table th:nth-child(6) { width: 18%; }
+
+/* Trang lịch sử mua hàng của khách: Khách hàng · Mã đơn · Ngày · Sách · Tổng · Trạng thái */
+.table-wrap--lich-su .admin-table th:nth-child(1) { width: 20%; }
+.table-wrap--lich-su .admin-table th:nth-child(2) { width: 14%; }
+.table-wrap--lich-su .admin-table th:nth-child(3) { width: 13%; }
+.table-wrap--lich-su .admin-table th:nth-child(4) { width: 25%; }
+.table-wrap--lich-su .admin-table th:nth-child(5) { width: 13%; }
+.table-wrap--lich-su .admin-table th:nth-child(6) { width: 15%; }
+
+/* ==========================================================================
+   BẢNG & BỘ LỌC - LỚP HOÀN THIỆN GIAO DIỆN 2026
+   Chỉ tinh chỉnh nhịp thở, màu nền và trạng thái; tỉ lệ cột và hành vi
+   cuộn ngang phía trên giữ nguyên.
+   ========================================================================== */
+
+/* --- Bảng dữ liệu --- */
+.table-wrap {
+	border-radius: var(--radius);
+	box-shadow: 0 1px 2px rgba(29, 27, 22, .04);
+}
+
+.admin-table th {
+	padding: 14px;
+	background-color: #faf6ee;
+	letter-spacing: .1em;
+	color: #8a8072;
+}
+
+.admin-table td {
+	padding: 14px;
+}
+
+.admin-table tbody tr {
+	transition: background-color var(--transition);
+}
+
+.admin-table tbody tr:hover td {
+	background-color: #fdf8ee;
+}
+
+/* Ô đầu bảng Tổng quan dính mép trái: tô cùng màu hover để không lệch tông */
+.admin-view--tong-quan .admin-table tbody tr:hover td:first-child {
+	background-color: #fdf8ee;
+}
+
+.admin-table__link {
+	font-size: .8rem;
+	letter-spacing: .01em;
+}
+
+/* Bìa sách trong ô bảng: bo góc mềm hơn, viền mảnh cho tách khỏi nền */
+.cell-book img {
+	border: 1px solid var(--color-border);
+	box-shadow: 0 2px 5px rgba(29, 27, 22, .1);
+}
+
+/* Nhãn trạng thái: chữ nhỏ, đều và đậm hơn một chút */
+.tag {
+	padding: 4px 10px;
+	font-size: .67rem;
+	letter-spacing: .05em;
+}
+
+/* --- Thanh lọc --- */
+.filter-bar {
+	gap: 14px;
+	margin-bottom: 22px;
+	padding: 18px;
+	border-radius: var(--radius);
+	box-shadow: 0 1px 2px rgba(29, 27, 22, .04);
+}
+
+.filter-bar .field__label {
+	font-size: .7rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+.filter-bar .field__input,
+.filter-bar .field__select {
+	background-color: var(--color-surface);
+}
+
+/* --- Phân trang --- */
+.pagination {
+	border-top-color: var(--color-border);
+}
+
+.pagination__link {
+	border-radius: 10px;
+	transition: background-color var(--transition), border-color var(--transition),
+		color var(--transition);
+}
+
+.pagination__link[aria-current="page"] {
+	background-color: var(--color-accent);
+	border-color: var(--color-accent);
+	color: #fff;
+}
+
+/* --- Hàng chi tiết đơn: nền và khoảng đệm rõ hơn --- */
+.order-detail-row td {
+	background-color: #fbf7ef;
+}
+
+.order-detail {
+	padding-block: 10px;
+}
+
+/* --- Chân trang --- */
+.admin-footer {
+	padding: 20px 32px;
+	border-top-color: var(--color-border);
+	font-size: .78rem;
+}
+
+@media (max-width: 640px) {
+	.filter-bar {
+		padding: 16px;
+	}
+
+	.admin-table th,
+	.admin-table td {
+		padding-inline: 10px;
+	}
+
+	.admin-footer {
+		padding: 16px;
+	}
+}
+
+@media (max-width: 340px) {
+	.admin-view--tao-don .admin-table,
+	.admin-view--sua-don .admin-table,
+	.admin-view--chi-tiet-don .admin-table {
+		min-width: 340px;
+	}
+}

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<title>Tìm kiếm nâng cao - Nhà Sách Skibidus</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Tìm kiếm nâng cao tại Nhà Sách Skibidus: tìm theo tên sách, thể loại và khoảng giá — kết quả hiện ngay dưới dạng danh sách sách." name="description"/>
+<!-- Favicon: dùng chính ảnh logo của thương hiệu -->
+<link href="../assets/images/general/logo.webp" rel="icon" type="image/webp"/>
+<!-- CSS: reset -> base -> components -> layout -> trang -> compat -->
+<link href="../assets/css/reset.css" rel="stylesheet"/>
+<link href="../assets/css/base.css" rel="stylesheet"/>
+<link href="../assets/css/components.css" rel="stylesheet"/>
+<link href="../assets/css/layout.css" rel="stylesheet"/>
+<link href="../assets/css/search.css" rel="stylesheet"/>
+<link href="../assets/css/animations.css" rel="stylesheet"/>
+<link href="../assets/css/compat.css" rel="stylesheet"/>
+<link href="../assets/css/qol.css" rel="stylesheet"/>
+<!-- Mạng xã hội: khi ai chia sẻ link, Facebook/Zalo lấy các thẻ này -->
+<meta content="website" property="og:type"/>
+<meta content="Nhà Sách Skibidus" property="og:site_name"/>
+<meta content="Tìm kiếm nâng cao - Nhà Sách Skibidus" property="og:title"/>
+<meta content="Tìm kiếm nâng cao: theo tên sách, thể loại và khoảng giá." property="og:description"/>
+<meta content="https://nhasachskibidus.vn/assets/images/general/logo.webp" property="og:image"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#c8892b" name="theme-color"/>
+</head>
+<body class="search-page">
+<!-- Cho phép người dùng bàn phím nhảy thẳng tới nội dung chính -->
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<!-- ==================== HEADER ==================== -->
+<header class="site-header">
+<div class="container site-header__inner">
+<a class="logo" href="../index.html">
+<span aria-hidden="true" class="logo__mark">
+<img alt="" decoding="async" height="96" src="../assets/images/general/logo.webp" width="96"/>
+</span>
+<span class="logo__text">Nhà Sách <strong>Skibidus</strong></span>
+</a>
+<input class="nav-toggle" id="nav-toggle" type="checkbox"/>
+<label class="nav-toggle__label" for="nav-toggle">
+<span class="visually-hidden">Mở / đóng menu</span>
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</label>
+<nav aria-label="Điều hướng chính" class="main-nav">
+<ul class="main-nav__list">
+<li><a class="main-nav__link" href="../index.html">Trang chủ</a></li>
+<li><a class="main-nav__link" href="../featured/noi-bat.html">Sách mới</a></li>
+<li><a class="main-nav__link" href="../categories/the-loai.html">Thể loại</a></li>
+<li><a class="main-nav__link" href="../info/khuyen-mai.html">Khuyến mãi</a></li>
+<li><a class="main-nav__link" href="../info/danh-gia.html">Đánh giá</a></li>
+<li><a class="main-nav__link" href="../info/contact.html">Liên hệ</a></li>
+</ul>
+</nav>
+<div class="header-actions">
+<form action="./search.html" class="search" method="get" role="search">
+<label class="visually-hidden" for="site-search">Tìm kiếm sách</label>
+<button aria-label="Tìm kiếm" class="search__icon" type="submit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+<input class="search__input" id="site-search" name="q" placeholder="Tên sách, tác giả..." type="search"/>
+</form>
+<a aria-label="Giỏ hàng — đăng nhập để mua sách" class="cart" href="#yeu-cau-dang-nhap">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2l2-8H6"></path><circle cx="9.5" cy="19" r="1.4"></circle><circle cx="16.5" cy="19" r="1.4"></circle></svg>
+<span aria-hidden="true" class="cart__count">4</span>
+</a>
+<a class="btn btn--outline btn--sm" href="../account/login.html">Đăng nhập</a>
+</div>
+</div>
+</header>
+<main id="main">
+<!-- Thông báo chung: hiện bằng CSS :target, không cần JavaScript -->
+<div class="container">
+<p class="notice" id="khong-tim-thay" tabindex="-1">Không tìm thấy sách phù hợp với điều kiện bạn chọn. Hãy thử <strong>bỏ bớt điều kiện</strong>, đổi từ khoá ngắn hơn hoặc <a href="../categories/the-loai.html">duyệt sách theo thể loại</a>.</p>
+<p class="notice notice--success" id="tim-kiem-xong" tabindex="-1">Đã cập nhật kết quả tìm kiếm theo điều kiện bạn chọn.</p>
+<p class="notice" id="chua-san-hang" tabindex="-1">Trang này đang được xây dựng.</p>
+</div>
+<!-- Đường dẫn tới trang đang xem -->
+<nav aria-label="Đường dẫn" class="breadcrumb">
+<div class="container">
+<ol class="breadcrumb__list">
+<li><a href="../index.html">Trang chủ</a></li>
+<li aria-current="page">Tìm kiếm</li>
+</ol>
+</div>
+</nav>
+<!-- ==================== TÌM KIẾM NÂNG CAO ==================== -->
+<section aria-labelledby="search-title" class="search-hero search-hero--revamp">
+<div class="container">
+<div class="search-hero__intro">
+<p class="eyebrow">Tìm kiếm nâng cao · 8.000+ đầu sách</p>
+<h1 class="search-hero__title" id="search-title">Tìm cuốn sách <em>dành cho bạn</em></h1>
+<p class="search-hero__desc">Lọc theo từ khoá, thể loại và khoảng giá. Kết quả hiện ngay khi bạn chọn điều kiện — không cần tải lại trang.</p>
+</div>
+</div>
+</section>
+<!-- ==================== KẾT QUẢ TÌM KIẾM ==================== -->
+<section aria-labelledby="results-title" class="search-results" id="ket-qua">
+<div class="container">
+<div class="search-layout">
+<aside aria-label="Tìm kiếm nâng cao" class="search-sidebar">
+<form action="#ket-qua" aria-labelledby="search-panel-title" class="search-panel search-panel--sidebar" method="get">
+<div class="search-panel__head">
+<span aria-hidden="true" class="search-panel__badge">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>
+</span>
+<div class="search-panel__heading">
+<p class="search-panel__title" id="search-panel-title">Tìm kiếm nâng cao</p>
+<p class="search-panel__subtitle">Tinh chỉnh để tìm đúng cuốn sách</p>
+</div>
+</div>
+<div class="search-panel__grid">
+<label class="search-panel__field search-panel__field--wide">
+<span class="search-panel__label"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>Từ khoá</span>
+<input class="search__input" name="q" placeholder="Tên sách, tác giả..." type="search" value="kỹ năng sống"/>
+</label>
+<label class="search-panel__field">
+<span class="search-panel__label"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h5.4a2 2 0 0 1 1.4.6l7.1 7.1a2 2 0 0 1 0 2.8l-4.9 4.9a2 2 0 0 1-2.8 0L4.6 12.3a2 2 0 0 1-.6-1.4z"></path><circle cx="8.2" cy="8.2" r="1.2"></circle></svg>Loại sách</span>
+<select class="search__input" name="the-loai">
+<option value="">Tất cả thể loại</option>
+<option value="van-hoc">Văn học</option>
+<option value="kinh-te">Kinh tế</option>
+<option selected="" value="ky-nang-song">Kỹ năng sống</option>
+<option value="thieu-nhi">Thiếu nhi</option>
+<option value="ngoai-ngu">Ngoại ngữ</option>
+<option value="cong-nghe">Công nghệ</option>
+<option value="khoa-hoc">Khoa học</option>
+<option value="tam-linh">Tâm linh</option>
+<option value="nuoi-day-con">Nuôi dạy con</option>
+</select>
+</label>
+<div class="search-panel__field search-panel__field--price">
+<span class="search-panel__label"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 4v16M8 7h6.5a2.5 2.5 0 0 1 0 5H9.5a2.5 2.5 0 0 0 0 5H16"></path></svg>Khoảng giá <em>(đ)</em></span>
+<span class="search-panel__range">
+<input class="search__input" inputmode="numeric" min="0" name="gia-tu" placeholder="Từ" type="number"/>
+<span aria-hidden="true" class="search-panel__range-sep">–</span>
+<input class="search__input" inputmode="numeric" min="0" name="gia-den" placeholder="Đến" type="number"/>
+</span>
+</div>
+</div>
+<div class="search-panel__active">
+<span class="search-panel__active-label">Đang áp dụng</span>
+<div class="search-panel__active-tags">
+<span class="search-panel__tag">Kỹ năng sống</span>
+</div>
+<a class="search-panel__reset" href="./search.html">Xoá tất cả</a>
+</div>
+<div class="search-panel__actions">
+<button class="btn btn--primary" type="submit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4 4"></path></svg>Tìm kiếm</button>
+<a class="search-panel__lookup" href="#khong-tim-thay">Xem trạng thái không có kết quả? <span aria-hidden="true">→</span></a>
+</div>
+</form>
+</aside>
+<div class="search-results__main">
+<div class="search-results__head">
+<div>
+<p class="eyebrow">Kết quả tìm kiếm</p>
+<h2 class="search-results__title" id="results-title">5 cuốn sách phù hợp</h2>
+<p class="results__count">Tìm thấy <strong>5 kết quả</strong> cho từ khoá <strong>“kỹ năng sống”</strong> · loại <strong>Kỹ năng sống</strong>.</p>
+</div>
+<div aria-label="Điều kiện đang áp dụng" class="search-results__pills">
+<span class="search-results__pill">Kỹ năng sống</span>
+</div>
+</div>
+<ul class="result-list">
+<li class="result">
+<span aria-hidden="true" class="result__media">
+<span class="tag tag--sale">-25%</span>
+<img alt="" class="result__cover" decoding="async" height="2004" loading="lazy" src="../assets/images/books/optimized/book1.jpg.webp" width="1352"/>
+</span>
+<div class="result__body">
+<div class="result__topline">
+<p class="result__category">Kỹ năng sống</p>
+<span class="result__badge">Bán chạy</span>
+</div>
+<h3 class="result__title"><a href="../books/dac-nhan-tam.html">Đắc Nhân Tâm</a></h3>
+<p class="result__author">Tác giả: <mark>Dale Carnegie</mark></p>
+<p class="result__desc">Cuốn sách kinh điển về nghệ thuật giao tiếp, dạy bạn cách xây dựng quan hệ tốt đẹp bằng sự chân thành — khớp với từ khoá <mark>kỹ năng sống</mark>.</p>
+<p class="result__meta">
+<span class="stars">★★★★★</span>
+<span>4,9 (2.845 đánh giá)</span>
+<span aria-hidden="true">•</span>
+<span>Bìa mềm</span>
+<span aria-hidden="true">•</span>
+<span class="result__stock">Còn hàng</span>
+</p>
+<p class="result__foot">
+<span class="price price--sale">89.000đ</span>
+<span class="price price--old">120.000đ</span>
+<span class="result__actions">
+<a class="btn btn--primary btn--sm" href="#yeu-cau-dang-nhap">Thêm vào giỏ</a>
+<a class="btn btn--outline btn--sm" href="../books/dac-nhan-tam.html">Chi tiết</a>
+</span>
+</p>
+</div>
+</li>
+<li class="result">
+<span aria-hidden="true" class="result__media">
+<span class="tag tag--sale">-20%</span>
+<img alt="" class="result__cover" decoding="async" height="600" loading="lazy" src="../assets/images/books/optimized/book6.jpeg.webp" width="600"/>
+</span>
+<div class="result__body">
+<div class="result__topline">
+<p class="result__category">Kỹ năng sống</p>
+<span class="result__badge">Mới</span>
+</div>
+<h3 class="result__title"><a href="../books/atomic-habits-thay-doi-ti-hon-hieu-qua-bat-ngo.html">Atomic Habits: Thay Đổi Tí Hon, Hiệu Quả Bất Ngờ</a></h3>
+<p class="result__author">Tác giả: <mark>James Clear</mark></p>
+<p class="result__desc">Xây dựng thói quen nhỏ để cải thiện <mark>kỹ năng sống</mark> và hiệu suất cá nhân: tập trung, lên lịch, bố trí môi trường và phản hồi.</p>
+<p class="result__meta">
+<span class="stars">★★★★★</span>
+<span>4,7 (5.120 đánh giá)</span>
+<span aria-hidden="true">•</span>
+<span>Bìa cứng</span>
+<span aria-hidden="true">•</span>
+<span class="result__stock">Còn hàng</span>
+</p>
+<p class="result__foot">
+<span class="price price--sale">151.200đ</span>
+<span class="price price--old">189.000đ</span>
+<span class="result__actions">
+<a class="btn btn--primary btn--sm" href="#yeu-cau-dang-nhap">Thêm vào giỏ</a>
+<a class="btn btn--outline btn--sm" href="../books/atomic-habits-thay-doi-ti-hon-hieu-qua-bat-ngo.html">Chi tiết</a>
+</span>
+</p>
+</div>
+</li>
+<li class="result">
+<span aria-hidden="true" class="result__media">
+<span class="tag tag--sale">-20%</span>
+<img alt="" class="result__cover" decoding="async" height="500" loading="lazy" src="../assets/images/books/optimized/book17.jpg.webp" width="306"/>
+</span>
+<div class="result__body">
+<div class="result__topline">
+<p class="result__category">Kỹ năng sống</p>
+<span class="result__badge">Kinh điển</span>
+</div>
+<h3 class="result__title"><a href="../books/nghi-giau-lam-giau.html">Nghĩ Giàu &amp; Làm Giàu</a></h3>
+<p class="result__author">Tác giả: <mark>Napoleon Hill</mark></p>
+<p class="result__desc">13 nguyên tắc thành công được đúc kết từ hàng chục năm nghiên cứu — nằm trong nhóm <mark>kỹ năng sống</mark> bán chạy của cửa hàng.</p>
+<p class="result__meta">
+<span class="stars">★★★★★</span>
+<span>4,6 (1.980 đánh giá)</span>
+<span aria-hidden="true">•</span>
+<span>Bìa mềm</span>
+<span aria-hidden="true">•</span>
+<span class="result__stock">Còn hàng</span>
+</p>
+<p class="result__foot">
+<span class="price price--sale">96.000đ</span>
+<span class="price price--old">120.000đ</span>
+<span class="result__actions">
+<a class="btn btn--primary btn--sm" href="#yeu-cau-dang-nhap">Thêm vào giỏ</a>
+<a class="btn btn--outline btn--sm" href="../books/nghi-giau-lam-giau.html">Chi tiết</a>
+</span>
+</p>
+</div>
+</li>
+</ul><nav aria-label="Phân trang kết quả tìm kiếm" class="catalog-pagination"><span aria-disabled="true" class="catalog-pagination__link catalog-pagination__link--arrow is-disabled">← Trước</span><span aria-current="page" class="catalog-pagination__link is-active">1</span><a class="catalog-pagination__link" href="search-2.html">2</a><a class="catalog-pagination__link catalog-pagination__link--arrow" href="search-2.html" rel="next">Sau →</a></nav>
+<p class="search-tips">Muốn xem thêm? <a href="../categories/the-loai.html">Duyệt toàn bộ theo thể loại</a> hoặc đổi điều kiện tìm kiếm ở bộ lọc bên cạnh.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer" id="contact">
+<div class="container site-footer__inner">
+<div class="site-footer__col site-footer__col--brand">
+<a class="logo logo--footer" href="../index.html#hero">
+<span aria-hidden="true" class="logo__mark">
+<img alt="" decoding="async" height="96" src="../assets/images/general/logo.webp" width="96"/>
+</span>
+<span class="logo__text">Nhà Sách <strong>Skibidus</strong></span>
+</a>
+<p class="site-footer__about">Nhà Sách Skibidus — nơi hội tụ tri thức và những trào lưu đọc sách bất tận. Sứ mệnh của chúng tôi là mang đến sách chất lượng, khơi gợi niềm vui khám phá mỗi ngày cho thế hệ trẻ.</p>
+<ul class="social">
+<li>
+<a aria-label="Facebook" class="social__link" href="#chua-san-hang">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-2.8h-2.8V9.5c0-.9.3-1.5 1.5-1.5h1.5V5.5c-.3 0-1.3-.1-2.3-.1-2.3 0-3.7 1.3-3.7 3.8v2.1H8v2.8h2.5V21"></path></svg>
+</a>
+</li>
+<li>
+<a aria-label="Instagram" class="social__link" href="#chua-san-hang">
+<svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect height="17" rx="5" width="17" x="3.5" y="3.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="16.8" cy="7.2" r="1"></circle></svg>
+</a>
+</li>
+<li>
+<a aria-label="YouTube" class="social__link" href="#chua-san-hang">
+<svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect height="12" rx="4" width="18" x="3" y="6"></rect><path d="m11 9.6 4 2.4-4 2.4Z"></path></svg>
+</a>
+</li>
+</ul>
+</div>
+<nav aria-label="Liên kết về chúng tôi" class="site-footer__col">
+<h2 class="site-footer__title">Về chúng tôi</h2>
+<ul class="site-footer__links">
+<li><a href="../info/gioi-thieu.html">Giới thiệu</a></li>
+<li><a href="../info/tuyen-dung.html">Tuyển dụng</a></li>
+<li><a href="../info/tin-tuc.html">Tin tức</a></li>
+<li><a href="../info/hop-tac.html">Hợp tác</a></li>
+</ul>
+</nav>
+<nav aria-label="Liên kết hỗ trợ" class="site-footer__col">
+<h2 class="site-footer__title">Hỗ trợ</h2>
+<ul class="site-footer__links">
+<li><a href="../info/chinh-sach-doi-tra.html">Chính sách đổi trả</a></li>
+<li><a href="../info/chinh-sach-van-chuyen.html">Chính sách vận chuyển</a></li>
+<li><a href="../info/contact.html#faq">Câu hỏi thường gặp</a></li>
+<li><a href="../info/bao-mat-thong-tin.html">Bảo mật thông tin</a></li>
+</ul>
+</nav>
+<div class="site-footer__col">
+<h2 class="site-footer__title">Liên hệ</h2>
+<address class="site-footer__contact">
+<span>123 Đường Sách, Phường Bến Thành, TP. Hồ Chí Minh</span>
+<a href="tel:+84901234567">0901 234 567</a>
+<a href="mailto:hotro@nhasachskibidus.vn">hotro@nhasachskibidus.vn</a>
+</address>
+<h3 class="site-footer__title site-footer__title--sm">Phương thức thanh toán</h3>
+<ul class="payments">
+<li class="payments__item">Visa</li>
+<li class="payments__item">Mastercard</li>
+<li class="payments__item">COD</li>
+</ul>
+</div>
+</div>
+<div class="site-footer__bottom">
+<div class="container site-footer__bottom-inner">
+<p class="site-footer__copy">© 2026 Nhà Sách Skibidus. Bảo lưu mọi quyền.</p>
+<ul class="legal">
+<li><a href="../info/dieu-khoan-su-dung.html">Điều khoản sử dụng</a></li>
+<li><a href="../info/bao-mat-thong-tin.html">Chính sách bảo mật</a></li>
+</ul>
+</div>
+</div>
+</footer>
+<!-- ==================== POP-UP YÊU CẦU ĐĂNG NHẬP ====================
+			     Khách chưa đăng nhập bấm giỏ hàng hoặc nút mua sách thì khối này
+			     hiện lên nhờ CSS :target — không cần JavaScript. -->
+<div aria-labelledby="login-required-title" aria-modal="true" class="login-required" id="yeu-cau-dang-nhap" role="dialog">
+<a aria-label="Đóng cửa sổ" class="login-required__scrim" href="#main"></a>
+<div class="login-required__card">
+<span aria-hidden="true" class="login-required__icon"><svg aria-hidden="true" fill="none" height="32" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" width="32"><rect height="9" rx="2" width="14" x="5" y="11"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
+<h2 class="login-required__title" id="login-required-title">Vui lòng đăng nhập</h2>
+<p class="login-required__text">Tính năng này dành cho thành viên. Đăng nhập hoặc tạo tài khoản miễn phí để mua sách, lưu giỏ hàng và theo dõi đơn hàng.</p>
+<div class="login-required__actions">
+<a class="btn btn--primary" href="../account/login.html">Đăng nhập</a>
+<a class="btn btn--outline" href="../account/register.html">Tạo tài khoản</a>
+<a class="btn btn--ghost" href="#main">Đóng</a>
+</div>
+</div>
+</div>
+<script defer="" src="../assets/js/format-number.js"></script>
+</body>
+</html>

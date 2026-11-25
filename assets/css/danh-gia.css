@@ -1,0 +1,1251 @@
+/* ==========================================================================
+   DANH GIA - TRANG ĐÁNH GIÁ KHÁCH HÀNG
+   Điểm tổng kết + phân bố sao, bộ lọc theo số sao (radio ẩn + :checked,
+   để vẫn kết hợp được với phân trang :target), danh sách 2 trang, biểu mẫu
+   chấm sao và câu hỏi thường gặp. Không dùng JavaScript.
+   Nạp sau contact.css và trước compat.css.
+   ========================================================================== */
+
+/* --- Đường dẫn (breadcrumb): khai báo dùng chung ở components.css --- */
+
+/* --- Điểm tổng kết ---------------------------------------------- */
+.rating-summary {
+	display: grid;
+	grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+	padding: 26px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-sm);
+}
+
+.rating-score {
+	display: grid;
+	justify-items: center;
+	gap: 6px;
+	padding: 20px 18px;
+	text-align: center;
+	background-color: var(--color-surface-alt);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-sm);
+}
+
+.rating-score__value {
+	font-family: var(--font-heading);
+	font-size: clamp(2.6rem, 6vw, 3.6rem);
+	font-weight: 700;
+	line-height: 1;
+	color: var(--color-ink);
+}
+
+.rating-score__stars {
+	font-size: 1.15rem;
+	letter-spacing: .1em;
+}
+
+.rating-score__total {
+	margin: 0;
+	font-size: .88rem;
+	color: var(--color-muted);
+}
+
+.rating-score__recommend {
+	margin-top: 4px;
+	padding: 6px 14px;
+	background-color: var(--color-accent-soft);
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-pill);
+	font-size: .82rem;
+	font-weight: 600;
+	color: var(--color-accent-dark);
+}
+
+/* --- Phân bố điểm: 5 dòng, thanh lấp theo tỉ lệ (biến --fill) --- */
+.rating-dist {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	align-content: center;
+}
+
+.rating-row {
+	display: grid;
+	grid-template-columns: 46px minmax(0, 1fr) 82px;
+	gap: 12px;
+	align-items: center;
+	font-size: .85rem;
+}
+
+.rating-row__label {
+	color: var(--color-text);
+}
+
+.rating-row__count {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	color: var(--color-muted);
+}
+
+.rating-track {
+	height: 10px;
+	background-color: var(--color-surface-alt);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-pill);
+	overflow: hidden;
+}
+
+.rating-fill {
+	display: block;
+	height: 100%;
+	/* --fill đặt inline trên từng dòng, ví dụ style="--fill: 72%" */
+	width: var(--fill, 0%);
+	background-color: var(--color-accent);
+	border-radius: inherit;
+}
+
+.rating-row--top .rating-fill {
+	background-color: var(--color-accent-dark);
+}
+
+/* --- Khối danh sách: nút lọc radio đứng trước để dùng ~ (anh em chung) --- */
+.reviews-panel {
+	position: relative;
+	display: grid;
+	gap: 18px;
+}
+
+/* Radio ẩn nhưng vẫn focus được bằng bàn phím */
+.review-anchor {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	margin: -1px;
+	padding: 0;
+	border: 0;
+	opacity: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* --- Thanh lọc theo số sao --- */
+.review-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.review-filters__label {
+	font-size: .85rem;
+	font-weight: 600;
+	color: var(--color-ink);
+}
+
+.review-chip {
+	display: inline-block;
+	padding: 6px 14px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-pill);
+	font-size: .82rem;
+	font-weight: 600;
+	color: var(--color-text);
+	cursor: pointer;
+	user-select: none;
+	transition: color var(--transition), border-color var(--transition),
+		background-color var(--transition);
+}
+
+.review-chip:hover {
+	background-color: var(--color-accent-soft);
+	border-color: var(--color-accent);
+	color: var(--color-accent-dark);
+}
+
+/* Radio đang được tích → chip tương ứng nổi bật (tự loại trừ nên
+   không cần viết rule hạ cấp cho các chip khác) */
+#loc-tat-ca:checked ~ .review-filters label[for="loc-tat-ca"],
+#loc-5-sao:checked ~ .review-filters label[for="loc-5-sao"],
+#loc-4-sao:checked ~ .review-filters label[for="loc-4-sao"],
+#loc-3-sao:checked ~ .review-filters label[for="loc-3-sao"],
+#loc-2-sao:checked ~ .review-filters label[for="loc-2-sao"],
+#loc-1-sao:checked ~ .review-filters label[for="loc-1-sao"] {
+	background-color: var(--color-ink);
+	border-color: var(--color-ink);
+	color: #fff;
+}
+
+/* Viền tập trung cho bàn phím: chỉ chip của radio đang focus hiện viền */
+#loc-tat-ca:focus-visible ~ .review-filters label[for="loc-tat-ca"],
+#loc-5-sao:focus-visible ~ .review-filters label[for="loc-5-sao"],
+#loc-4-sao:focus-visible ~ .review-filters label[for="loc-4-sao"],
+#loc-3-sao:focus-visible ~ .review-filters label[for="loc-3-sao"],
+#loc-2-sao:focus-visible ~ .review-filters label[for="loc-2-sao"],
+#loc-1-sao:focus-visible ~ .review-filters label[for="loc-1-sao"] {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+/* --- Dòng đếm: đổi câu chữ theo bộ lọc đang chọn --- */
+.review-count {
+	margin: 0;
+	font-size: .85rem;
+	color: var(--color-muted);
+}
+
+.review-count [data-count] {
+	display: none;
+}
+
+.review-count [data-count="all"] {
+	display: inline;
+}
+
+#loc-5-sao:checked ~ .review-count [data-count],
+#loc-4-sao:checked ~ .review-count [data-count],
+#loc-3-sao:checked ~ .review-count [data-count],
+#loc-2-sao:checked ~ .review-count [data-count],
+#loc-1-sao:checked ~ .review-count [data-count] {
+	display: none;
+}
+
+#loc-5-sao:checked ~ .review-count [data-count="5"],
+#loc-4-sao:checked ~ .review-count [data-count="4"],
+#loc-3-sao:checked ~ .review-count [data-count="3"],
+#loc-2-sao:checked ~ .review-count [data-count="2"],
+#loc-1-sao:checked ~ .review-count [data-count="1"] {
+	display: inline;
+}
+
+/* --- Lọc thẻ: ẩn hết, rồi hiện lại đúng data-stars --- */
+#loc-5-sao:checked ~ .review-grid .review { display: none; }
+#loc-5-sao:checked ~ .review-grid .review[data-stars="5"] { display: grid; }
+#loc-4-sao:checked ~ .review-grid .review { display: none; }
+#loc-4-sao:checked ~ .review-grid .review[data-stars="4"] { display: grid; }
+#loc-3-sao:checked ~ .review-grid .review { display: none; }
+#loc-3-sao:checked ~ .review-grid .review[data-stars="3"] { display: grid; }
+#loc-2-sao:checked ~ .review-grid .review { display: none; }
+#loc-2-sao:checked ~ .review-grid .review[data-stars="2"] { display: grid; }
+#loc-1-sao:checked ~ .review-grid .review { display: none; }
+#loc-1-sao:checked ~ .review-grid .review[data-stars="1"] { display: grid; }
+
+/* --- Thẻ đánh giá: mở rộng cho bản danh sách đầy đủ ---------------- */
+.review-grid--full {
+	grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+}
+
+/* Hàng trên: sao bên trái, nhãn "Đã mua hàng" bên phải */
+.review__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin: 0;
+}
+
+.review__badge {
+	flex: 0 0 auto;
+	padding: 2px 10px;
+	background-color: var(--color-accent-soft);
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-pill);
+	font-size: .72rem;
+	font-weight: 700;
+	letter-spacing: .02em;
+	color: var(--color-accent-dark);
+}
+
+/* Dòng liên kết tới cuốn sách được đánh giá */
+.review__book {
+	margin: 0;
+	font-size: .85rem;
+	color: var(--color-muted);
+}
+
+.review__book a {
+	font-weight: 600;
+	color: var(--color-accent-dark);
+}
+
+.review__book a:hover,
+.review__book a:focus-visible {
+	text-decoration: underline;
+}
+
+/* Chân thẻ: số hữu ích bên trái, ngày bên phải */
+.review__foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+	font-size: .78rem;
+	color: var(--color-muted);
+}
+
+.review__date {
+	flex: 0 0 auto;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+/* --- Phân trang: trang 2 ẩn mặc định, #trang-2:target mới hiện --- */
+.review-grid--page-2 {
+	display: none;
+}
+
+#trang-2:target ~ .review-grid--page-1 {
+	display: none;
+}
+
+#trang-2:target ~ .review-grid--page-2 {
+	display: grid;
+}
+
+#trang-1:target ~ .review-grid--page-2 {
+	display: none;
+}
+
+/* Trang đang xem: tô đậm số thứ tự tương ứng */
+a.pagination__page[href="#trang-1"] {
+	background-color: var(--color-accent);
+	border-color: var(--color-accent);
+	color: #fff;
+}
+
+#trang-2:target ~ .pagination a.pagination__page[href="#trang-1"] {
+	background-color: transparent;
+	border-color: var(--color-border-strong);
+	color: var(--color-text);
+}
+
+#trang-2:target ~ .pagination a.pagination__page[href="#trang-2"] {
+	background-color: var(--color-accent);
+	border-color: var(--color-accent);
+	color: #fff;
+}
+
+/* Nút Trước: tắt khi đang ở trang 1, bật khi ở trang 2 */
+.pagination .pagination__link--prev {
+	color: var(--color-muted);
+	background-color: var(--color-surface-alt);
+	border-color: var(--color-border);
+	pointer-events: none;
+}
+
+#trang-2:target ~ .pagination .pagination__link--prev {
+	color: inherit;
+	background-color: var(--color-surface);
+	border-color: var(--color-border-strong);
+	pointer-events: auto;
+}
+
+/* Nút Sau: ngược lại với Trước */
+#trang-2:target ~ .pagination .pagination__link--next {
+	color: var(--color-muted);
+	background-color: var(--color-surface-alt);
+	border-color: var(--color-border);
+	pointer-events: none;
+}
+
+/* --- Biểu mẫu chấm sao (radio thuần CSS) -------------------------- */
+.review-form {
+	gap: 18px;
+}
+
+.review-form__legend {
+	margin: 0 0 4px;
+	font-family: var(--font-heading);
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: var(--color-ink);
+}
+
+/* fieldset ẩn mọi viền mặc định của trình duyệt */
+.star-picker {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.star-picker__hint {
+	margin: 0 0 8px;
+	font-size: .85rem;
+	color: var(--color-muted);
+}
+
+/* 5 radio xếp row-reverse: ô 5 nằm cuối DOM nhưng hiển thị ngoài cùng bên
+   phải, nên :checked ~ label tô vàng đúng các sao bên trái (điểm đã chọn) */
+.star-picker__stars {
+	display: flex;
+	flex-direction: row-reverse;
+	justify-content: flex-end;
+	gap: 4px;
+}
+
+.star-picker__stars input {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	margin: -1px;
+	padding: 0;
+	border: 0;
+	opacity: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.star-picker__stars label {
+	font-size: 1.75rem;
+	line-height: 1;
+	color: var(--color-border-strong);
+	cursor: pointer;
+	transition: color var(--transition);
+}
+
+.star-picker__stars input:checked ~ label {
+	color: #e2a72e;
+}
+
+.star-picker__stars input:hover ~ label {
+	color: #e2a72e;
+}
+
+.star-picker__stars input:focus-visible + label {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+/* --- Câu hỏi thường gặp: dùng lại .faq (contact.css) --- */
+.review-faq {
+	margin-top: 8px;
+}
+
+/* --- Responsive ---------------------------------------------------- */
+@media (max-width: 1080px) {
+	.rating-summary {
+		grid-template-columns: 1fr;
+	}
+
+	.rating-score {
+		justify-items: start;
+		text-align: left;
+	}
+}
+
+@media (max-width: 640px) {
+	.rating-summary {
+		padding: 20px;
+	}
+
+	.rating-row {
+		grid-template-columns: 40px minmax(0, 1fr) 66px;
+		gap: 8px;
+		font-size: .8rem;
+	}
+
+	/* Thanh lọc cuộn ngang thay vì bóp chữ */
+	.review-filters {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		padding-bottom: 4px;
+	}
+
+	.review-filters__label {
+		flex: 0 0 auto;
+	}
+
+	.review-chip {
+		flex: 0 0 auto;
+	}
+
+	.review-grid--full {
+		grid-template-columns: 1fr;
+	}
+
+	.review__top {
+		flex-wrap: wrap;
+	}
+
+	.star-picker__stars label {
+		font-size: 1.5rem;
+	}
+}
+
+/* Tôn trọng cài đặt giảm chuyển động của người dùng */
+@media (prefers-reduced-motion: reduce) {
+	.review-chip,
+	.star-picker__stars label {
+		transition: none;
+	}
+}
+
+
+
+
+/* ==========================================================================
+   GIAO DIEN DANH GIA 2026
+   ========================================================================== */
+
+.review-page .breadcrumb {
+	background-color: var(--color-ink);
+	border-bottom-color: rgba(255, 255, 255, .12);
+}
+
+.review-page .breadcrumb__list {
+	color: rgba(255, 255, 255, .55);
+}
+
+.review-page .breadcrumb__list a {
+	color: rgba(255, 255, 255, .82);
+}
+
+.review-page .breadcrumb__list a:hover,
+.review-page .breadcrumb__list a:focus-visible {
+	color: #e5b977;
+}
+
+.review-page .breadcrumb__list li + li::before {
+	color: rgba(255, 255, 255, .28);
+}
+
+.review-page .breadcrumb__list [aria-current="page"] {
+	color: #fff;
+}
+
+/* --- Hero ---------------------------------------------------------------- */
+.rv-hero {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	padding-block: 64px 88px;
+	background-color: var(--color-ink);
+	background-image:
+		radial-gradient(circle at 8% 6%, rgba(200, 137, 43, .34), transparent 46%),
+		radial-gradient(circle at 92% 96%, rgba(209, 73, 91, .18), transparent 44%);
+	color: #fff;
+}
+
+.rv-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image: radial-gradient(rgba(255, 255, 255, .15) 1px, transparent 1px);
+	background-size: 22px 22px;
+	opacity: .3;
+	pointer-events: none;
+}
+
+.rv-hero__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+	align-items: center;
+	gap: 56px;
+}
+
+.rv-hero .eyebrow {
+	color: #e5b977;
+}
+
+.rv-hero__title {
+	max-width: 14ch;
+	margin-bottom: 18px;
+	font-size: clamp(2.2rem, 4.6vw, 3.35rem);
+	line-height: 1.08;
+	letter-spacing: -.02em;
+	color: #fff;
+}
+
+.rv-hero__desc {
+	max-width: 48ch;
+	font-size: 1rem;
+	line-height: 1.7;
+	color: rgba(255, 255, 255, .72);
+}
+
+.rv-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 26px;
+}
+
+.rv-hero__facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px 34px;
+	margin-top: 36px;
+	padding-top: 22px;
+	border-top: 1px solid rgba(255, 255, 255, .15);
+}
+
+.rv-hero__facts li {
+	display: grid;
+	gap: 2px;
+}
+
+.rv-hero__facts strong {
+	font-family: var(--font-heading);
+	font-size: 1.5rem;
+	line-height: 1.1;
+	color: var(--color-accent);
+}
+
+.rv-hero__facts span {
+	font-size: .78rem;
+	color: rgba(255, 255, 255, .58);
+}
+
+/* --- The diem tong ket --------------------------------------------------- */
+.rv-scorecard {
+	position: relative;
+	display: grid;
+	gap: 4px;
+	padding: 30px 30px 26px;
+	background-color: var(--color-bg);
+	background-image:
+		radial-gradient(circle at 100% 0, var(--color-accent-soft), transparent 44%),
+		radial-gradient(circle at 0 100%, #f8ead3, transparent 40%);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-lg);
+	color: var(--color-text);
+}
+
+.rv-scorecard__top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.rv-scorecard__label {
+	margin: 0;
+	font-size: .72rem;
+	font-weight: 700;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	color: var(--color-accent-dark);
+}
+
+.rv-scorecard__seal {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 11px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-pill);
+	font-size: .7rem;
+	font-weight: 700;
+	color: var(--color-text);
+}
+
+.rv-scorecard__seal::before {
+	content: "";
+	width: 6px;
+	height: 6px;
+	background-color: var(--color-success);
+	border-radius: 50%;
+}
+
+.rv-scorecard__score {
+	margin: 8px 0 0;
+	font-family: var(--font-heading);
+	font-size: 4.1rem;
+	font-weight: 700;
+	line-height: .95;
+	letter-spacing: -.03em;
+	color: var(--color-ink);
+}
+
+.rv-scorecard__score span {
+	margin-left: 4px;
+	font-size: 1.1rem;
+	font-weight: 400;
+	letter-spacing: 0;
+	color: var(--color-muted);
+}
+
+.rv-scorecard__stars {
+	margin: 0;
+	font-size: 1.25rem;
+	letter-spacing: .12em;
+}
+
+.rv-scorecard__total {
+	margin: 2px 0 0;
+	font-size: .85rem;
+	color: var(--color-muted);
+}
+
+.rv-dist {
+	display: grid;
+	gap: 8px;
+	margin: 20px 0 0;
+	padding-top: 18px;
+	border-top: 1px solid var(--color-border);
+}
+
+.rv-dist__row {
+	display: grid;
+	grid-template-columns: 42px minmax(0, 1fr) 56px;
+	align-items: center;
+	gap: 10px;
+	font-size: .78rem;
+}
+
+.rv-dist__row dt {
+	color: var(--color-text);
+}
+
+.rv-dist__row dd {
+	margin: 0;
+}
+
+.rv-dist__track {
+	height: 8px;
+	background-color: var(--color-surface-alt);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-pill);
+	overflow: hidden;
+}
+
+.rv-dist__track span {
+	display: block;
+	width: var(--fill, 0%);
+	height: 100%;
+	background-color: var(--color-accent);
+	border-radius: inherit;
+}
+
+.rv-dist__row:first-child .rv-dist__track span {
+	background-color: var(--color-accent-dark);
+}
+
+.rv-dist__count {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	color: var(--color-muted);
+}
+
+.rv-scorecard__note {
+	margin: 18px 0 0;
+	padding-top: 16px;
+	border-top: 1px dashed var(--color-border);
+	font-size: .82rem;
+	line-height: 1.55;
+	color: var(--color-muted);
+}
+
+.rv-scorecard__note strong {
+	color: var(--color-accent-dark);
+}
+
+/* --- Danh sach danh gia -------------------------------------------------- */
+.rv-reviews__head {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 32px;
+	margin-bottom: 26px;
+}
+
+.rv-reviews__intro {
+	max-width: 620px;
+}
+
+.rv-reviews__intro .section__title {
+	margin-bottom: 10px;
+}
+
+.rv-reviews__meta {
+	flex: 0 0 auto;
+	margin: 0;
+	text-align: right;
+	font-size: .8rem;
+	line-height: 1.55;
+	color: var(--color-muted);
+}
+
+.rv-reviews__meta strong {
+	font-family: var(--font-heading);
+	font-size: 1.5rem;
+	color: var(--color-ink);
+}
+
+.rv-reviews .reviews-panel {
+	gap: 14px;
+}
+
+.rv-reviews .review-filters {
+	position: sticky;
+	top: 92px;
+	z-index: 6;
+	display: flex;
+	width: fit-content;
+	max-width: 100%;
+	padding: 8px 10px 8px 16px;
+	background-color: rgba(255, 253, 248, .93);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-pill);
+	box-shadow: var(--shadow-sm);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+
+.rv-reviews .review-filters__label {
+	margin-right: 4px;
+	font-size: .8rem;
+	color: var(--color-muted);
+}
+
+.rv-reviews .review-chip {
+	padding: 7px 14px;
+	background-color: transparent;
+	border-color: transparent;
+}
+
+.rv-reviews .review-chip:hover {
+	background-color: var(--color-accent-soft);
+}
+
+.rv-reviews .review-count {
+	margin: 0 2px;
+	font-size: .82rem;
+}
+
+.rv-reviews .review-grid--full {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.review-page .review {
+	position: relative;
+	gap: 12px;
+	padding: 24px;
+	border-radius: var(--radius);
+	transition: transform var(--transition), box-shadow var(--transition),
+		border-color var(--transition);
+}
+
+.review-page .review::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto;
+	height: 3px;
+	background-image: linear-gradient(90deg, var(--color-accent), #e2b978);
+	opacity: 0;
+	transition: opacity var(--transition);
+}
+
+.review-page .review:hover {
+	border-color: var(--color-border-strong);
+	box-shadow: var(--shadow);
+	transform: translateY(-3px);
+}
+
+.review-page .review:hover::before {
+	opacity: 1;
+}
+
+.review-page .review__top {
+	margin-bottom: 2px;
+}
+
+.review-page .stars {
+	font-size: .92rem;
+	letter-spacing: .06em;
+}
+
+.review-page .review__badge {
+	padding: 3px 10px;
+	font-size: .67rem;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+
+.review-page .review__quote {
+	font-size: .94rem;
+	line-height: 1.65;
+	color: var(--color-text);
+}
+
+.review-page .review__book {
+	font-size: .8rem;
+}
+
+.review-page .review__foot {
+	font-size: .75rem;
+}
+
+.review-page .review__author {
+	padding-top: 14px;
+}
+
+.review-page .review__avatar {
+	width: 44px;
+	height: 44px;
+	border: 2px solid var(--color-surface);
+	border-radius: 50%;
+	box-shadow: 0 0 0 1px var(--color-border);
+	object-fit: cover;
+}
+
+.review-page .review__name {
+	font-size: .9rem;
+}
+
+.review-page .review__role {
+	font-size: .76rem;
+}
+
+/* --- Khoi viet danh gia -------------------------------------------------- */
+.rv-write {
+	display: grid;
+	grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+	align-items: start;
+	gap: 44px;
+}
+
+.rv-write__aside {
+	position: sticky;
+	top: 100px;
+	isolation: isolate;
+	overflow: hidden;
+	padding: 34px 32px;
+	background-color: var(--color-ink);
+	background-image:
+		radial-gradient(circle at 100% 0, rgba(200, 137, 43, .32), transparent 48%),
+		radial-gradient(circle at 0 100%, rgba(209, 73, 91, .16), transparent 42%);
+	border-radius: var(--radius-lg);
+	color: #fff;
+}
+
+.rv-write__aside .eyebrow {
+	color: #e5b977;
+}
+
+.rv-write__title {
+	margin-bottom: 12px;
+	font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+	line-height: 1.16;
+	color: #fff;
+}
+
+.rv-write__desc {
+	font-size: .92rem;
+	line-height: 1.7;
+	color: rgba(255, 255, 255, .7);
+}
+
+.rv-steps {
+	display: grid;
+	gap: 18px;
+	margin: 28px 0;
+	padding: 22px 0 0;
+	border-top: 1px solid rgba(255, 255, 255, .14);
+	list-style: none;
+}
+
+.rv-steps li {
+	display: grid;
+	grid-template-columns: 38px minmax(0, 1fr);
+	column-gap: 12px;
+	row-gap: 2px;
+}
+
+.rv-steps span {
+	grid-row: span 2;
+	font-family: var(--font-heading);
+	font-size: 1.3rem;
+	line-height: 1.2;
+	color: var(--color-accent);
+}
+
+.rv-steps strong {
+	font-size: .9rem;
+	color: #fff;
+}
+
+.rv-steps p {
+	grid-column: 2;
+	margin: 0;
+	font-size: .8rem;
+	line-height: 1.5;
+	color: rgba(255, 255, 255, .55);
+}
+
+.rv-write__note {
+	margin: 0;
+	padding-top: 18px;
+	border-top: 1px solid rgba(255, 255, 255, .14);
+	font-size: .78rem;
+	line-height: 1.6;
+	color: rgba(255, 255, 255, .5);
+}
+
+.rv-formcard {
+	padding: 22px;
+	background-color: var(--color-surface-alt);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+}
+
+.rv-formcard .contact-block {
+	margin: 0;
+	padding: 26px;
+	background-color: var(--color-surface);
+	border: 0;
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-sm);
+}
+
+.rv-formcard .review-form {
+	gap: 20px;
+}
+
+.rv-formcard .review-form__legend {
+	font-size: 1.35rem;
+}
+
+.rv-formcard .star-picker__stars {
+	gap: 6px;
+}
+
+.rv-formcard .star-picker__stars label {
+	font-size: 2.3rem;
+}
+
+.rv-formcard .contact-input,
+.rv-formcard .contact-select,
+.rv-formcard .contact-textarea {
+	background-color: var(--color-bg);
+	border-color: var(--color-border);
+}
+
+.rv-formcard .contact-textarea {
+	min-height: 150px;
+}
+
+.rv-formcard .contact-actions {
+	padding-top: 4px;
+}
+
+/* --- FAQ ---------------------------------------------------------------- */
+.rv-faq {
+	display: grid;
+	grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+	align-items: start;
+	gap: 56px;
+}
+
+.rv-faq__head {
+	position: sticky;
+	top: 100px;
+}
+
+.rv-faq__head .section__title {
+	margin-bottom: 10px;
+}
+
+.rv-faq__more {
+	margin-top: 18px;
+	font-size: .88rem;
+	color: var(--color-muted);
+}
+
+.rv-faq__more a {
+	font-weight: 600;
+	color: var(--color-accent-dark);
+}
+
+.rv-faq .faq {
+	max-width: none;
+	margin: 0;
+	gap: 10px;
+}
+
+.rv-faq .faq__item {
+	padding: 0;
+	overflow: hidden;
+	background-color: var(--color-surface);
+	border-radius: var(--radius);
+}
+
+.rv-faq .faq__item summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 18px 20px;
+	font-family: var(--font-heading);
+	font-size: 1rem;
+	list-style: none;
+}
+
+.rv-faq .faq__item summary::-webkit-details-marker {
+	display: none;
+}
+
+.rv-faq .faq__item summary::after {
+	content: "+";
+	flex: 0 0 auto;
+	font-family: var(--font-heading);
+	font-size: 1.35rem;
+	line-height: 1;
+	color: var(--color-accent-dark);
+}
+
+.rv-faq .faq__item[open] summary {
+	color: var(--color-accent-dark);
+}
+
+.rv-faq .faq__item[open] summary::after {
+	content: "\2212";
+}
+
+.rv-faq .faq__answer {
+	margin: 0;
+	padding: 0 20px 20px;
+	font-size: .9rem;
+	line-height: 1.65;
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+@media (max-width: 1024px) {
+	.rv-reviews .review-grid--full {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 980px) {
+	.rv-hero {
+		padding-block: 52px 68px;
+	}
+
+	.rv-hero__inner {
+		grid-template-columns: 1fr;
+		gap: 36px;
+	}
+
+	.rv-hero__title {
+		max-width: 18ch;
+	}
+
+	.rv-scorecard {
+		max-width: 560px;
+	}
+
+	.rv-write,
+	.rv-faq {
+		grid-template-columns: 1fr;
+		gap: 30px;
+	}
+
+	.rv-write__aside,
+	.rv-faq__head {
+		position: static;
+	}
+}
+
+@media (max-width: 720px) {
+	.rv-reviews__head {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+	}
+
+	.rv-reviews__meta {
+		text-align: left;
+	}
+
+	.rv-reviews .review-grid--full {
+		grid-template-columns: 1fr;
+	}
+
+	.rv-hero {
+		padding-block: 40px 56px;
+	}
+
+	.rv-hero__facts {
+		gap: 14px 24px;
+	}
+
+	.rv-scorecard {
+		padding: 24px;
+	}
+
+	.rv-write__aside {
+		padding: 26px 22px;
+	}
+
+	.rv-formcard {
+		padding: 12px;
+	}
+
+	.rv-formcard .contact-block {
+		padding: 20px;
+	}
+
+	.rv-faq .faq__item summary {
+		padding: 16px;
+		font-size: .95rem;
+	}
+
+	.rv-faq .faq__answer {
+		padding: 0 16px 16px;
+	}
+}
+
+@media (max-width: 640px) {
+	.rv-reviews .review-filters {
+		position: static;
+		width: 100%;
+		padding: 8px;
+		border-radius: 16px;
+	}
+
+	.rv-reviews .review-filters__label {
+		padding-left: 6px;
+	}
+
+	.rv-scorecard__score {
+		font-size: 3.2rem;
+	}
+
+	.review-page .review {
+		padding: 20px;
+	}
+
+	.rv-formcard .star-picker__stars label {
+		font-size: 2rem;
+	}
+
+	.rv-hero__actions .btn {
+		flex: 1 1 auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.review-page .review,
+	.review-page .review::before {
+		transition: none;
+	}
+}
+
+@media (max-width: 980px) {
+	.rv-scorecard {
+		max-width: none;
+	}
+}
+
+.review-page .notice:focus {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}

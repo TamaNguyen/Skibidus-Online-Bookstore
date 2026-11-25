@@ -1,0 +1,517 @@
+/* ==========================================================================
+   INFO - CÁC TRANG NỘI DUNG TĨNH
+   Dùng chung cho 6 trang: giới thiệu, tuyển dụng, hợp tác, chính sách đổi
+   trả, chính sách vận chuyển, bảo mật thông tin.
+   Bố cục long-form: đầu trang CĂN TRÁI theo cột đọc (.info-head, không
+   dùng .section__head căn giữa của trang chủ), mục lục đánh số (.toc) và
+   khối chữ dài (.article) với h2 gắn thanh nhấn bên trái. Các khối phụ —
+   dải số liệu, thẻ giá trị, dòng thời gian, các bước, thẻ tuyển dụng,
+   bảng chính sách, khung ghi chú — đều bám cùng cột 780px.
+   Không dùng JavaScript. Nạp sau layout.css và trước compat.css.
+   ========================================================================== */
+
+/* --- Đầu trang: căn trái theo cột đọc ------------------------------------ */
+.info-head {
+	max-width: 780px;
+	margin: 0 auto 34px;
+}
+
+.info-head__title {
+	position: relative;
+	margin-bottom: 16px;
+	padding-bottom: 14px;
+	/* Trình duyệt chưa hiểu clamp() sẽ dùng giá trị cố định này */
+	font-size: 1.9rem;
+	font-size: clamp(1.55rem, 3vw, 2.15rem);
+}
+
+/* Thanh nhấn vàng ngắn dưới tiêu đề, thẳng hàng mép trái chữ */
+.info-head__title::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 64px;
+	height: 3px;
+	background-color: var(--color-accent);
+	border-radius: var(--radius-pill);
+}
+
+.info-head__desc {
+	max-width: 64ch;
+	color: var(--color-muted);
+}
+
+/* --- Mục lục: danh sách đánh số ------------------------------------------ */
+.toc {
+	max-width: 780px;
+	margin: 0 auto 30px;
+	padding: 20px 24px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-left: 3px solid var(--color-accent);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow-sm);
+}
+
+.toc__title {
+	margin-bottom: 10px;
+	font-size: .74rem;
+	font-weight: 700;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+.toc__list {
+	counter-reset: toc;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+	gap: 8px 18px;
+	padding: 0;
+	list-style: none;
+}
+
+.toc__list li {
+	counter-increment: toc;
+}
+
+.toc__list a {
+	display: inline-flex;
+	gap: 8px;
+	font-size: .92rem;
+	font-weight: 600;
+	color: var(--color-accent-dark);
+}
+
+.toc__list a::before {
+	content: counter(toc, decimal-leading-zero);
+	font-family: var(--font-heading);
+	font-weight: 700;
+	color: var(--color-accent);
+}
+
+.toc__list a:hover,
+.toc__list a:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* --- Khối chữ dài: cột đọc 780px ---------------------------------------- */
+/* Các rule dùng dấu > hoặc :not([class]) để KHÔNG đè lên các khối phụ
+   nằm bên trong .article (value, timeline, step, job, callout, nút .btn) */
+.article {
+	max-width: 780px;
+	margin-inline: auto;
+}
+
+/* h2 trong bài: thanh nhấn trái thay vì tiêu đề căn giữa */
+.article > h2 {
+	margin: 34px 0 12px;
+	padding-left: 14px;
+	border-left: 3px solid var(--color-accent);
+	/* Trình duyệt chưa hiểu clamp() sẽ dùng giá trị cố định này */
+	font-size: 1.28rem;
+	font-size: clamp(1.15rem, 2vw, 1.35rem);
+}
+
+.article > h2:first-child {
+	margin-top: 0;
+}
+
+.article > h3 {
+	margin: 22px 0 8px;
+	font-size: 1.05rem;
+}
+
+.article > p {
+	margin-bottom: 14px;
+}
+
+.article > p:last-child {
+	margin-bottom: 0;
+}
+
+/* reset.css tắt list-style của mọi danh sách; chỉ khôi phục cho các danh
+   sách thuần văn bản (những thẻ có class là khối riêng, không đánh số) */
+.article > ul:not([class]),
+.article > ol:not([class]) {
+	margin: 0 0 14px;
+	padding-left: 22px;
+}
+
+.article > ul:not([class]) {
+	list-style: disc;
+}
+
+.article > ol:not([class]) {
+	list-style: decimal;
+}
+
+.article > ul:not([class]) > li,
+.article > ol:not([class]) > li {
+	margin-bottom: 7px;
+}
+
+.article > ul:not([class]) > li::marker,
+.article > ol:not([class]) > li::marker {
+	color: var(--color-accent);
+}
+
+.article strong {
+	color: var(--color-ink);
+}
+
+/* Liên kết trong văn bản (không áp cho nút .btn) */
+.article p a:not(.btn),
+.article li a:not(.btn) {
+	color: var(--color-accent-dark);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.article p a:not(.btn):hover,
+.article p a:not(.btn):focus-visible,
+.article li a:not(.btn):hover,
+.article li a:not(.btn):focus-visible {
+	color: var(--color-accent);
+}
+
+/* Nút ở cuối bài viết */
+.article__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 28px;
+}
+
+/* --- Dải số liệu nhanh (trang giới thiệu) -------------------------------- */
+.info-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 14px;
+	max-width: 780px;
+	margin: 0 auto 30px;
+}
+
+.info-stat {
+	display: grid;
+	gap: 2px;
+	padding: 16px 18px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	text-align: center;
+	box-shadow: var(--shadow-sm);
+}
+
+.info-stat__value {
+	font-family: var(--font-heading);
+	font-size: 1.55rem;
+	font-weight: 700;
+	color: var(--color-ink);
+}
+
+.info-stat__label {
+	font-size: .82rem;
+	color: var(--color-muted);
+}
+
+/* --- Thẻ giá trị / điểm nổi bật ------------------------------------------ */
+.value-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+	gap: 16px;
+	margin: 0 0 26px;
+	padding: 0;
+	list-style: none;
+}
+
+.value-grid--balanced {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 640px) {
+	.value-grid--balanced {
+		grid-template-columns: 1fr;
+	}
+}
+
+.value {
+	height: 100%;
+	padding: 20px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	transition: transform var(--transition), border-color var(--transition),
+		box-shadow var(--transition);
+}
+
+.value:hover {
+	transform: translateY(-3px);
+	border-color: var(--color-accent);
+	box-shadow: var(--shadow-sm);
+}
+
+.value__icon {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin-bottom: 4px;
+	background-color: var(--color-accent-soft);
+	border: 1px solid var(--color-border-strong);
+	border-radius: 12px;
+	color: var(--color-accent-dark);
+}
+
+.value__icon svg {
+	width: 22px;
+	height: 22px;
+}
+
+.value__title {
+	margin: 10px 0 4px;
+	font-size: 1.05rem;
+}
+
+.value__desc {
+	margin: 0;
+	font-size: .88rem;
+	line-height: 1.55;
+	color: var(--color-muted);
+}
+
+/* --- Dòng thời gian: năm dạng viên thuốc -------------------------------- */
+.timeline {
+	margin: 0 0 26px;
+	padding: 0;
+	list-style: none;
+}
+
+.timeline li {
+	display: grid;
+	grid-template-columns: 96px minmax(0, 1fr);
+	gap: 16px;
+	margin-bottom: 14px;
+}
+
+.timeline__year {
+	align-self: start;
+	display: inline-block;
+	padding: 2px 12px;
+	background-color: var(--color-accent-soft);
+	border-radius: var(--radius-pill);
+	font-family: var(--font-heading);
+	font-size: .92rem;
+	font-weight: 700;
+	color: var(--color-accent-dark);
+	text-align: center;
+}
+
+.timeline__text {
+	margin: 0;
+	font-size: .95rem;
+}
+
+/* --- Các bước quy trình: số trong tròn ---------------------------------- */
+.step-list {
+	counter-reset: step;
+	margin: 0 0 26px;
+	padding: 0;
+	list-style: none;
+}
+
+.step {
+	counter-increment: step;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 14px;
+	margin-bottom: 12px;
+	padding: 16px 18px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+}
+
+.step::before {
+	content: counter(step);
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	background-color: var(--color-accent-soft);
+	border-radius: 50%;
+	font-family: var(--font-heading);
+	font-weight: 700;
+	color: var(--color-accent-dark);
+}
+
+.step__title {
+	margin: 0 0 2px;
+	font-size: .98rem;
+}
+
+.step__text {
+	margin: 0;
+	font-size: .9rem;
+	line-height: 1.55;
+	color: var(--color-muted);
+}
+
+/* --- Thẻ vị trí tuyển dụng ----------------------------------------------- */
+.job-list {
+	margin: 0 0 26px;
+	padding: 0;
+	list-style: none;
+}
+
+.job {
+	display: grid;
+	gap: 10px;
+	margin-bottom: 14px;
+	padding: 20px 22px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	transition: transform var(--transition), border-color var(--transition),
+		box-shadow var(--transition);
+}
+
+.job:hover,
+.job:focus-within {
+	transform: translateY(-3px);
+	border-color: var(--color-accent);
+	box-shadow: var(--shadow-sm);
+}
+
+.job__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.job__title {
+	margin: 0;
+	font-size: 1.15rem;
+}
+
+/* Thông tin loại hình, địa điểm, lương… gói thành viên thuốc xám */
+.job__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+}
+
+.job__meta span {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 3px 12px;
+	background-color: var(--color-surface-alt);
+	border-radius: var(--radius-pill);
+	font-size: .8rem;
+	color: var(--color-muted);
+}
+
+.job__meta span svg {
+	width: 14px;
+	height: 14px;
+	flex: none;
+	opacity: .8;
+}
+
+.job__desc {
+	margin: 0;
+	font-size: .92rem;
+}
+
+/* --- Bảng chính sách (phí vận chuyển...) --------------------------------- */
+.info-table-wrap {
+	overflow-x: auto;
+	margin-bottom: 24px;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+	-webkit-overflow-scrolling: touch;
+}
+
+.info-table {
+	width: 100%;
+	min-width: 520px;
+	border-collapse: collapse;
+	background-color: var(--color-surface);
+	font-size: .92rem;
+}
+
+.info-table th {
+	padding: 12px 16px;
+	background-color: var(--color-surface-alt);
+	font-size: .76rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--color-ink);
+	text-align: left;
+}
+
+.info-table td {
+	padding: 12px 16px;
+	border-top: 1px solid var(--color-border);
+}
+
+.info-table td strong {
+	color: var(--color-ink);
+}
+
+.info-table tbody tr:hover {
+	background-color: var(--color-accent-soft);
+}
+
+/* --- Khung ghi chú nổi bật ----------------------------------------------- */
+.callout {
+	margin: 0 0 22px;
+	padding: 14px 18px;
+	background-color: var(--color-accent-soft);
+	border-left: 3px solid var(--color-accent);
+	border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+	font-size: .92rem;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout--muted {
+	background-color: var(--color-surface-alt);
+	border-left-color: var(--color-border-strong);
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+@media (max-width: 640px) {
+	.info-head {
+		margin-bottom: 26px;
+	}
+
+	.toc__list {
+		grid-template-columns: 1fr;
+	}
+
+	.timeline li {
+		grid-template-columns: 1fr;
+		gap: 4px;
+	}
+
+	.job__head {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+
+	.article__actions .btn {
+		width: 100%;
+	}
+}
+
+

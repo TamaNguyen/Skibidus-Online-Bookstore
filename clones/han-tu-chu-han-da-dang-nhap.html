@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<title>Hán Tự Chủ Hạn - Nhà Sách Skibidus</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Hán Tự Chủ Hạn - Nhà Sách Skibidus" name="description"/>
+<!-- Favicon: dùng chính ảnh logo của thương hiệu -->
+<link href="../assets/images/general/logo.webp" rel="icon" type="image/webp"/>
+<!-- CSS: reset -> base -> components -> layout -> trang -> compat -->
+<link href="../assets/css/reset.css" rel="stylesheet"/>
+<link href="../assets/css/base.css" rel="stylesheet"/>
+<link href="../assets/css/components.css" rel="stylesheet"/>
+<link href="../assets/css/layout.css" rel="stylesheet"/>
+<link href="../assets/css/book.css" rel="stylesheet"/>
+<link href="../assets/css/animations.css" rel="stylesheet"/>
+<link href="../assets/css/compat.css" rel="stylesheet"/>
+<link href="../assets/css/qol.css" rel="stylesheet"/>
+</head>
+<body>
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<!-- ==================== HEADER ==================== -->
+<header class="site-header">
+<div class="container site-header__inner">
+<a class="logo" href="index-da-dang-nhap.html">
+<span aria-hidden="true" class="logo__mark">
+<img alt="" decoding="async" height="96" src="../assets/images/general/logo.webp" width="96"/>
+</span>
+<span class="logo__text">Nhà Sách <strong>Skibidus</strong></span>
+</a>
+<input class="nav-toggle" id="nav-toggle" type="checkbox"/>
+<label class="nav-toggle__label" for="nav-toggle">
+<span class="visually-hidden">Mở / đóng menu</span>
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</label>
+<nav aria-label="Điều hướng chính" class="main-nav">
+<ul class="main-nav__list">
+<li><a class="main-nav__link" href="index-da-dang-nhap.html">Trang chủ</a></li>
+<li><a class="main-nav__link main-nav__link--active" href="index-da-dang-nhap.html#featured">Sách mới</a></li>
+<li><a class="main-nav__link" href="the-loai-da-dang-nhap.html">Thể loại</a></li>
+<li><a class="main-nav__link" href="khuyen-mai-da-dang-nhap.html">Khuyến mãi</a></li>
+<li><a class="main-nav__link" href="danh-gia-da-dang-nhap.html">Đánh giá</a></li>
+<li><a class="main-nav__link" href="contact-da-dang-nhap.html">Liên hệ</a></li>
+</ul>
+</nav>
+<div class="header-actions">
+<form action="search-da-dang-nhap.html" class="search" method="get" role="search">
+<label class="visually-hidden" for="site-search">Tìm kiếm sách</label>
+<button aria-label="Tìm kiếm" class="search__icon" type="submit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+<input class="search__input" id="site-search" name="q" placeholder="Tên sách, tác giả..." type="search"/>
+</form>
+<a aria-label="Giỏ hàng, đang có 4 sản phẩm" class="cart" href="cart-da-dang-nhap.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2l2-8H6"></path><circle cx="9.5" cy="19" r="1.4"></circle><circle cx="16.5" cy="19" r="1.4"></circle></svg>
+<span aria-hidden="true" class="cart__count">4</span>
+</a>
+<!-- Menu tài khoản: bấm icon hiện dropdown (CSS, không cần JavaScript) -->
+<div class="account-menu">
+<input class="account-menu__toggle" id="account-menu-toggle" type="checkbox"/>
+<label class="account-menu__btn" for="account-menu-toggle">
+<span class="visually-hidden">Tài khoản của Nguyễn Văn A</span>
+<img alt="" class="account-menu__avatar" decoding="async" height="40" src="../assets/images/general/user-avatar/user-avatar.png" width="40"/>
+</label>
+<div class="account-menu__dropdown">
+<p class="account-menu__hello">Xin chào, <strong>Nguyễn Văn A</strong></p>
+<ul class="account-menu__list">
+<li><a href="profile-da-dang-nhap.html">Trang cá nhân</a></li>
+<li><a href="orders-da-dang-nhap.html">Lịch sử mua hàng</a></li>
+<li><a href="don-cho-xu-ly-da-dang-nhap.html">Đơn chờ xử lý</a></li>
+<li><a href="#xac-nhan-dang-xuat-khach">Đăng xuất</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main id="main">
+<nav aria-label="Đường dẫn" class="breadcrumb">
+<div class="container">
+<ol class="breadcrumb__list">
+<li><a href="index-da-dang-nhap.html">Trang chủ</a></li>
+<li><a href="the-loai-da-dang-nhap.html">Thể loại</a></li>
+<li><a href="the-loai-ngoai-ngu-da-dang-nhap.html">Ngoại ngữ</a></li>
+<li aria-current="page">Hán Tự Chủ Hạn</li>
+</ol>
+</div>
+</nav>
+<div class="page-back">
+<div class="container">
+<a class="back-link" href="the-loai-ngoai-ngu-da-dang-nhap.html"><span aria-hidden="true">←</span> Quay lại thể loại</a>
+</div>
+</div>
+<!-- ==================== CHI TIẾT SÁCH ==================== -->
+<section class="section">
+<div class="container">
+<article class="product">
+<div class="product__gallery">
+<div class="product__frame">
+<span class="tag tag--sale">-20%</span>
+<img alt="Bìa sách Hán Tự Chủ Hạn của tác giả Trần Thuộc" class="product__photo" decoding="async" height="564" src="../assets/images/books/optimized/book13.jpg.webp" width="394" fetchpriority="high"/> </div>
+<ul class="product__perks">
+<li class="product__perk">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"></path><path d="m9 11 2 2 4-4"></path></svg>
+<span>Sách chính hãng 100%, nhập trực tiếp từ nhà xuất bản.</span>
+</li>
+<li class="product__perk">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.7-6"></path><path d="M20 4v4h-4"></path></svg>
+<span>Đổi trả miễn phí trong 7 ngày nếu sách lỗi in ấn.</span>
+</li>
+<li class="product__perk">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><path d="M3 16V6h10v10"></path><path d="M13 9h4l3 3v4h-7"></path><circle cx="7" cy="17.5" r="1.6"></circle><circle cx="17" cy="17.5" r="1.6"></circle></svg>
+<span>Đóng gói chống sốc, giao toàn quốc từ 1 đến 3 ngày.</span>
+</li>
+</ul>
+</div>
+<div class="product__info">
+<p class="product__category"><a href="the-loai-ngoai-ngu-da-dang-nhap.html">Ngoại ngữ</a></p>
+<h1 class="product__title">Hán Tự Chủ Hạn</h1>
+<p class="product__meta">Tác giả: <strong>Trần Thuộc</strong></p>
+<p class="product__rating">
+<span aria-hidden="true" class="stars">★★★★☆</span>
+<span class="product__rating-value">4.5 (1.240 đánh giá)</span>
+</p>
+<p class="product__price-row">
+<span class="product__price">86.000đ</span>
+<span class="price price--old">108.000đ</span>
+<span class="product__save">Tiết kiệm 22.000đ</span>
+</p>
+<p class="product__stock">
+<span aria-hidden="true" class="product__dot"></span>
+<span>Còn hàng, giao từ 1 đến 3 ngày</span>
+</p>
+<div class="product__buy">
+<div class="qty">
+<label class="qty__label" for="product-qty">Số lượng</label>
+<input class="qty__input" id="product-qty" inputmode="numeric" max="99" min="1" name="qty" step="1" type="number" value="1"/>
+</div>
+<a class="btn btn--primary" href="#them-vao-gio">Thêm vào giỏ</a>
+<a class="btn btn--outline" href="order-confirmation-single-da-dang-nhap.html#mua-nhanh-han-tu-chu-han">Mua ngay</a>
+</div>
+<p class="product__notice product__notice--target" id="them-vao-gio" tabindex="-1">Đã thêm <strong>Hán Tự Chủ Hạn</strong> vào giỏ hàng. <a href="cart-da-dang-nhap.html">Xem giỏ hàng</a></p>
+<p class="product__summary">Hán Tự Chủ Hạn của Trần Thuộc là một tựa sách thuộc chủ đề Ngoại ngữ đang được giới thiệu tại Nhà Sách Skibidus. Cuốn sách được chọn lọc vì nội dung dễ tiếp cận, bản dịch chỉn chu và phù hợp với bạn đọc muốn mở rộng hiểu biết mỗi ngày. Đây là lựa chọn đáng cân nhắc cho tủ sách cá nhân hoặc làm quà tặng.</p>
+<h2 class="product__subtitle">Điểm nổi bật</h2>
+<ul class="product__highlights"><li>Kiến thức ngôn ngữ có hệ thống, dễ tra cứu.</li><li>Nhiều ví dụ và bài tập thực hành.</li><li>Hỗ trợ học tập và luyện thi hiệu quả.</li></ul>
+</div>
+</article>
+</div>
+</section>
+<!-- ==================== MÔ TẢ & THÔNG SỐ ==================== -->
+<section class="section section--alt" id="details">
+<div class="container">
+<div class="section__head">
+<p class="eyebrow">Thông tin</p>
+<h2 class="section__title">Mô tả &amp; thông số ấn phẩm</h2>
+</div>
+<div class="detail-grid">
+<div class="detail-block">
+<h3 class="detail-block__title">Giới thiệu nội dung</h3>
+<div class="detail-block__body"><p>Hán Tự Chủ Hạn của Trần Thuộc là một tựa sách thuộc chủ đề Ngoại ngữ đang được giới thiệu tại Nhà Sách Skibidus. Cuốn sách được chọn lọc vì nội dung dễ tiếp cận, bản dịch chỉn chu và phù hợp với bạn đọc muốn mở rộng hiểu biết mỗi ngày. Đây là lựa chọn đáng cân nhắc cho tủ sách cá nhân hoặc làm quà tặng.</p><p>Thông tin ấn phẩm và giá bán được cập nhật tại Nhà Sách Skibidus. Bạn có thể xem thêm các tựa sách cùng chủ đề <a href="the-loai-ngoai-ngu-da-dang-nhap.html">Ngoại ngữ</a>.</p></div>
+</div>
+<div class="detail-block">
+<h3 class="detail-block__title">Thông số ấn phẩm</h3>
+<dl class="specs">
+<div class="specs__row">
+<dt class="specs__label">Nhà xuất bản</dt>
+<dd class="specs__value">NXB Tổng hợp TP. Hồ Chí Minh</dd>
+</div>
+<div class="specs__row">
+<dt class="specs__label">Năm xuất bản</dt>
+<dd class="specs__value">2024</dd>
+</div>
+<div class="specs__row">
+<dt class="specs__label">Số trang</dt>
+<dd class="specs__value">320 trang</dd>
+</div>
+<div class="specs__row">
+<dt class="specs__label">Kích thước</dt>
+<dd class="specs__value">14.5 x 20.5 cm</dd>
+</div>
+<div class="specs__row">
+<dt class="specs__label">Hình thức</dt>
+<dd class="specs__value">Bìa mềm, tay gấp</dd>
+</div>
+<div class="specs__row">
+<dt class="specs__label">Ngôn ngữ</dt>
+<dd class="specs__value">Tiếng Việt</dd>
+</div>
+<div class="specs__row">
+<dt class="specs__label">ISBN</dt>
+<dd class="specs__value">978-604-58-8883</dd>
+</div>
+</dl>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== SÁCH CÙNG CHỦ ĐỀ ==================== -->
+<section class="section" id="related">
+<div class="container">
+<div class="section__head section__head--row">
+<div>
+<p class="eyebrow">Gợi ý</p>
+<h2 class="section__title section__title--accent">Sách cùng chủ đề Ngoại ngữ</h2>
+</div>
+<a class="btn btn--outline btn--sm" href="the-loai-ngoai-ngu-da-dang-nhap.html">Xem tất cả</a>
+</div>
+<ul class="book-grid"><li class="book-card">
+<div class="book-card__media">
+<span class="tag tag--sale">-20%</span>
+<img alt="Bìa sách English Grammar in Use (Bản 5) của tác giả Raymond Murphy" class="book-cover" decoding="async" height="500" loading="lazy" src="../assets/images/books/optimized/book16.jpg.webp" width="370"/>
+</div>
+<div class="book-card__body">
+<p class="book-card__category">Ngoại ngữ</p>
+<h3 class="book-card__title"><a href="english-grammar-in-use-ban-5-da-dang-nhap.html">English Grammar in Use (Bản 5)</a></h3>
+<p class="book-card__author">Raymond Murphy</p>
+<p class="book-card__rating">
+<span aria-hidden="true" class="stars">★★★★★</span>
+<span class="book-card__rating-value">4.9 (1.840 đánh giá)</span>
+</p>
+<p class="book-card__price">
+<span class="price price--sale">168.000đ</span>
+<span class="price price--old">210.000đ</span>
+</p>
+<a class="btn btn--primary btn--block" href="english-grammar-in-use-ban-5-da-dang-nhap.html">Xem chi tiết</a>
+</div>
+</li><li class="book-card">
+<div class="book-card__media">
+<span class="tag tag--sale">-20%</span>
+<img alt="Bìa sách French For Dummies của tác giả Dodi-Katrin Schmidt" class="book-cover" decoding="async" height="740" loading="lazy" src="../assets/images/books/optimized/book13.png.webp" width="590"/>
+</div>
+<div class="book-card__body">
+<p class="book-card__category">Ngoại ngữ</p>
+<h3 class="book-card__title"><a href="french-for-dummies-da-dang-nhap.html">French For Dummies</a></h3>
+<p class="book-card__author">Dodi-Katrin Schmidt</p>
+<p class="book-card__rating">
+<span aria-hidden="true" class="stars">★★★★★</span>
+<span class="book-card__rating-value">4.6 (1.680 đánh giá)</span>
+</p>
+<p class="book-card__price">
+<span class="price price--sale">168.000đ</span>
+<span class="price price--old">210.000đ</span>
+</p>
+<a class="btn btn--primary btn--block" href="french-for-dummies-da-dang-nhap.html">Xem chi tiết</a>
+</div>
+</li><li class="book-card">
+<div class="book-card__media">
+<span class="tag tag--sale">-20%</span>
+<img alt="Bìa sách The Ultimate Japanese Phrasebook của tác giả Kit Pancoast Nagamura" class="book-cover" decoding="async" height="727" loading="lazy" src="../assets/images/books/optimized/book14.jpg.webp" width="513"/>
+</div>
+<div class="book-card__body">
+<p class="book-card__category">Ngoại ngữ</p>
+<h3 class="book-card__title"><a href="the-ultimate-japanese-phrasebook-da-dang-nhap.html">The Ultimate Japanese Phrasebook</a></h3>
+<p class="book-card__author">Kit Pancoast Nagamura</p>
+<p class="book-card__rating">
+<span aria-hidden="true" class="stars">★★★★★</span>
+<span class="book-card__rating-value">4.7 (1.420 đánh giá)</span>
+</p>
+<p class="book-card__price">
+<span class="price price--sale">152.000đ</span>
+<span class="price price--old">190.000đ</span>
+</p>
+<a class="btn btn--primary btn--block" href="the-ultimate-japanese-phrasebook-da-dang-nhap.html">Xem chi tiết</a>
+</div>
+</li><li class="book-card">
+<div class="book-card__media">
+<span class="tag tag--sale">-19%</span>
+<img alt="Bìa sách Mắt Biếc của tác giả Nguyễn Nhật Ánh" class="book-cover" decoding="async" height="1231" loading="lazy" src="../assets/images/books/optimized/book7.jpg.webp" width="781"/>
+</div>
+<div class="book-card__body">
+<p class="book-card__category">Văn học</p>
+<h3 class="book-card__title"><a href="mat-biec-da-dang-nhap.html">Mắt Biếc</a></h3>
+<p class="book-card__author">Nguyễn Nhật Ánh</p>
+<p class="book-card__rating">
+<span aria-hidden="true" class="stars">★★★★★</span>
+<span class="book-card__rating-value">4.9 (4.680 đánh giá)</span>
+</p>
+<p class="book-card__price">
+<span class="price price--sale">89.000đ</span>
+<span class="price price--old">110.000đ</span>
+</p>
+<a class="btn btn--primary btn--block" href="mat-biec-da-dang-nhap.html">Xem chi tiết</a>
+</div>
+</li></ul>
+</div>
+</section>
+</main>
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer" id="contact">
+<div class="container site-footer__inner">
+<div class="site-footer__col site-footer__col--brand">
+<a class="logo logo--footer" href="index-da-dang-nhap.html#hero">
+<span aria-hidden="true" class="logo__mark">
+<img alt="" decoding="async" height="96" src="../assets/images/general/logo.webp" width="96"/>
+</span>
+<span class="logo__text">Nhà Sách <strong>Skibidus</strong></span>
+</a>
+<p class="site-footer__about">Nhà Sách Skibidus — nơi hội tụ tri thức và những trào lưu đọc sách bất tận. Sứ mệnh của chúng tôi là mang đến sách chất lượng, khơi gợi niềm vui khám phá mỗi ngày cho thế hệ trẻ.</p>
+<ul class="social">
+<li>
+<a aria-label="Facebook" class="social__link" href="contact-da-dang-nhap.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-2.8h-2.8V9.5c0-.9.3-1.5 1.5-1.5h1.5V5.5c-.3 0-1.3-.1-2.3-.1-2.3 0-3.7 1.3-3.7 3.8v2.1H8v2.8h2.5V21"></path></svg>
+</a>
+</li>
+<li>
+<a aria-label="Instagram" class="social__link" href="contact-da-dang-nhap.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect height="17" rx="5" width="17" x="3.5" y="3.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="16.8" cy="7.2" r="1"></circle></svg>
+</a>
+</li>
+<li>
+<a aria-label="YouTube" class="social__link" href="contact-da-dang-nhap.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="12" rx="4" width="18" x="3" y="6"></rect><path d="m11 9.6 4 2.4-4 2.4Z"></path></svg>
+</a>
+</li>
+</ul>
+</div>
+<nav aria-label="Liên kết về chúng tôi" class="site-footer__col">
+<h2 class="site-footer__title">Về chúng tôi</h2>
+<ul class="site-footer__links">
+<li><a href="the-loai-da-dang-nhap.html">Giới thiệu</a></li>
+<li><a href="contact-da-dang-nhap.html">Tuyển dụng</a></li>
+<li><a href="index-da-dang-nhap.html#reviews">Tin tức</a></li>
+<li><a href="contact-da-dang-nhap.html">Hợp tác</a></li>
+</ul>
+</nav>
+<nav aria-label="Liên kết hỗ trợ" class="site-footer__col">
+<h2 class="site-footer__title">Hỗ trợ</h2>
+<ul class="site-footer__links">
+<li><a href="contact-da-dang-nhap.html">Chính sách đổi trả</a></li>
+<li><a href="contact-da-dang-nhap.html">Chính sách vận chuyển</a></li>
+<li><a href="contact-da-dang-nhap.html">Câu hỏi thường gặp</a></li>
+<li><a href="contact-da-dang-nhap.html">Bảo mật thông tin</a></li>
+</ul>
+</nav>
+<div class="site-footer__col">
+<h2 class="site-footer__title">Liên hệ</h2>
+<address class="site-footer__contact">
+<span>123 Đường Sách, Phường Bến Thành, TP. Hồ Chí Minh</span>
+<a href="tel:+84901234567">0901 234 567</a>
+<a href="mailto:hotro@nhasachskibidus.vn">hotro@nhasachskibidus.vn</a>
+</address>
+<h3 class="site-footer__title site-footer__title--sm">Phương thức thanh toán</h3>
+<ul class="payments">
+<li class="payments__item">Visa</li>
+<li class="payments__item">Mastercard</li>
+<li class="payments__item">COD</li>
+</ul>
+</div>
+</div>
+<div class="site-footer__bottom">
+<div class="container site-footer__bottom-inner">
+<p class="site-footer__copy">© 2026 Nhà Sách Skibidus. Bảo lưu mọi quyền.</p>
+<ul class="legal">
+<li><a href="contact-da-dang-nhap.html">Điều khoản sử dụng</a></li>
+<li><a href="contact-da-dang-nhap.html">Chính sách bảo mật</a></li>
+</ul>
+</div>
+</div>
+</footer>
+<!-- Xác nhận đăng xuất khách: hiện pop-up nhờ CSS :target -->
+<div aria-label="Xác nhận đăng xuất" class="confirm" id="xac-nhan-dang-xuat-khach" role="group">
+<p class="confirm__title">Đăng xuất khỏi tài khoản?</p>
+<p class="confirm__text">Bạn sẽ được đưa về trang chủ. Thông tin đơn hàng và giỏ hàng của bạn vẫn được giữ nguyên.</p>
+<div class="confirm__actions">
+<a class="btn btn--danger btn--sm" href="../index.html#da-dang-xuat-khach">Đăng xuất</a>
+<a class="btn btn--ghost btn--sm" href="#main">Ở lại</a>
+</div>
+</div>
+<script defer="" src="../assets/js/format-number.js"></script>
+</body>
+</html>

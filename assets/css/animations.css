@@ -1,0 +1,1061 @@
+/* ==========================================================================
+   ANIMATIONS - CHUYỂN ĐỘNG DÙNG CHUNG (KHÔNG JAVASCRIPT)
+   Chỉ dùng CSS: hiệu ứng vào trang, nhịp thở, ánh sáng chạy, marquee và
+   hiệu ứng cuộn bằng animation-timeline. Nạp sau file của từng trang và
+   trước compat.css. Mọi hiệu ứng đều tôn trọng prefers-reduced-motion.
+   ========================================================================== */
+
+/* --- Nhịp vào trang ------------------------------------------------------ */
+@keyframes fade-up {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes scale-in {
+	from {
+		opacity: 0;
+		transform: scale(.92);
+	}
+
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@keyframes slide-in-left {
+	from {
+		opacity: 0;
+		transform: translateX(-32px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* --- Chuyển động lơ lửng ------------------------------------------------- */
+@keyframes float-y {
+	0%, 100% {
+		transform: translateY(0);
+	}
+
+	50% {
+		transform: translateY(-14px);
+	}
+}
+
+@keyframes float-soft {
+	0%, 100% {
+		transform: translate3d(0, 0, 0) rotate(-1deg);
+	}
+
+	50% {
+		transform: translate3d(0, -9px, 0) rotate(1deg);
+	}
+}
+
+/* --- Ánh sáng & nhấn mạnh ----------------------------------------------- */
+@keyframes shine-sweep {
+	0% {
+		transform: translateX(-140%) skewX(-18deg);
+	}
+
+	60%, 100% {
+		transform: translateX(240%) skewX(-18deg);
+	}
+}
+
+@keyframes sparkle {
+	0%, 100% {
+		opacity: .25;
+		transform: scale(.7) rotate(0deg);
+	}
+
+	50% {
+		opacity: 1;
+		transform: scale(1.15) rotate(18deg);
+	}
+}
+
+@keyframes ring-pulse {
+	0% {
+		box-shadow: 0 0 0 0 rgb(200 137 43 / .5);
+	}
+
+	70% {
+		box-shadow: 0 0 0 14px rgb(200 137 43 / 0);
+	}
+
+	100% {
+		box-shadow: 0 0 0 0 rgb(200 137 43 / 0);
+	}
+}
+
+@keyframes marquee {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+
+	to {
+		transform: translate3d(-50%, 0, 0);
+	}
+}
+
+/* --- Tiện ích gán nhanh -------------------------------------------------- */
+.anim-fade-up {
+	animation: fade-up .7s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+.anim-fade-in {
+	animation: fade-in .8s ease both;
+}
+
+.anim-scale-in {
+	animation: scale-in .65s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+.anim-float {
+	animation: float-y 6s ease-in-out infinite;
+}
+
+.anim-float-soft {
+	animation: float-soft 7s ease-in-out infinite;
+}
+
+.anim-delay-1 {
+	animation-delay: .08s;
+}
+
+.anim-delay-2 {
+	animation-delay: .16s;
+}
+
+.anim-delay-3 {
+	animation-delay: .24s;
+}
+
+.anim-delay-4 {
+	animation-delay: .32s;
+}
+
+.anim-delay-5 {
+	animation-delay: .4s;
+}
+
+.anim-delay-6 {
+	animation-delay: .48s;
+}
+
+/* --- Hiệu ứng cuộn: chỉ bật khi trình duyệt hỗ trợ scroll timeline -------
+   Trình duyệt không hỗ trợ sẽ giữ nguyên nội dung (không ẩn, không lỗi). */
+@keyframes reveal-up {
+	from {
+		opacity: 0;
+		transform: translateY(42px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes reveal-scale {
+	from {
+		opacity: 0;
+		transform: scale(.94);
+	}
+
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+@supports (animation-timeline: view()) {
+	.reveal {
+		animation-name: reveal-up;
+		animation-fill-mode: both;
+		animation-timing-function: cubic-bezier(.22, .61, .36, 1);
+		animation-timeline: view();
+		animation-range: entry 6% cover 28%;
+	}
+
+	.reveal-scale {
+		animation-name: reveal-scale;
+		animation-fill-mode: both;
+		animation-timing-function: cubic-bezier(.22, .61, .36, 1);
+		animation-timeline: view();
+		animation-range: entry 4% cover 26%;
+	}
+}
+
+/* --- Hàng đợi hiệu ứng cho lưới thẻ -------------------------------------- */
+.stagger > * {
+	animation: fade-up .7s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+.stagger > :nth-child(1) { animation-delay: .04s; }
+.stagger > :nth-child(2) { animation-delay: .1s; }
+.stagger > :nth-child(3) { animation-delay: .16s; }
+.stagger > :nth-child(4) { animation-delay: .22s; }
+.stagger > :nth-child(5) { animation-delay: .28s; }
+.stagger > :nth-child(6) { animation-delay: .34s; }
+.stagger > :nth-child(7) { animation-delay: .4s; }
+.stagger > :nth-child(8) { animation-delay: .46s; }
+.stagger > :nth-child(n + 9) { animation-delay: .52s; }
+
+/* --- Nút có vệt sáng chạy qua ------------------------------------------- */
+.btn--shine {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+}
+
+.btn--shine::after {
+	content: "";
+	position: absolute;
+	top: -30%;
+	bottom: -30%;
+	left: 0;
+	z-index: -1;
+	width: 46%;
+	background: linear-gradient(90deg, transparent, rgb(255 255 255 / .55), transparent);
+	transform: translateX(-140%) skewX(-18deg);
+	opacity: 0;
+	pointer-events: none;
+}
+
+.btn--shine:hover::after,
+.btn--shine:focus-visible::after {
+	animation: shine-sweep 1.1s ease;
+	opacity: 1;
+}
+
+/* --- Chuyển động toàn trang --------------------------------------------- */
+@keyframes page-in {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes header-drop {
+	from {
+		opacity: 0;
+		transform: translateY(-16px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes card-in {
+	from {
+		opacity: 0;
+		transform: translateY(18px) scale(.985);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes notice-in {
+	from {
+		opacity: 0;
+		transform: translateY(-8px) scale(.98);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes modal-in {
+	from {
+		opacity: 0;
+		transform: translateY(18px) scale(.96);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes badge-bounce {
+	0%, 100% {
+		transform: translateY(0) scale(1);
+	}
+
+	45% {
+		transform: translateY(-4px) scale(1.1);
+	}
+}
+
+@keyframes top-bob {
+	0%, 100% {
+		transform: translateY(0);
+	}
+
+	50% {
+		transform: translateY(-4px);
+	}
+}
+
+/* Cố tình KHÔNG fade cả trang: hiệu ứng đó gom toàn bộ nội dung vào
+   một layer cao bằng chiều dài trang, rất nặng trên điện thoại.
+   Các hiệu ứng vào trang vẫn giữ ở từng khối nhỏ bên dưới. */
+
+body > .site-header {
+	animation: header-drop .55s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+.book-grid > .book-card,
+.result,
+.category-feature,
+.category-tile {
+	animation: card-in .55s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+
+.book-grid > :nth-child(2),
+.result:nth-child(2),
+.category-shelf > :nth-child(2) {
+	animation-delay: .06s;
+}
+
+.book-grid > :nth-child(3),
+.result:nth-child(3),
+.category-shelf > :nth-child(3) {
+	animation-delay: .12s;
+}
+
+.book-grid > :nth-child(4),
+.result:nth-child(4),
+.category-shelf > :nth-child(4) {
+	animation-delay: .18s;
+}
+
+.book-grid > :nth-child(5),
+.result:nth-child(5),
+.category-shelf > :nth-child(5) {
+	animation-delay: .24s;
+}
+
+.book-grid > :nth-child(6),
+.result:nth-child(6),
+.category-shelf > :nth-child(6) {
+	animation-delay: .3s;
+}
+
+.book-grid > :nth-child(7),
+.result:nth-child(7),
+.category-shelf > :nth-child(7) {
+	animation-delay: .36s;
+}
+
+.book-grid > :nth-child(n + 8),
+.result:nth-child(n + 8),
+.category-shelf > :nth-child(n + 8) {
+	animation-delay: .42s;
+}
+
+.book-grid:not(.book-grid--shelf) .book-cover,
+.result__cover {
+	transition: transform .5s cubic-bezier(.22, .61, .36, 1);
+}
+
+.book-grid:not(.book-grid--shelf) .book-card:hover .book-cover,
+.book-grid:not(.book-grid--shelf) .book-card:focus-within .book-cover,
+.result:hover .result__cover,
+.result:focus-within .result__cover {
+	transform: translateY(-4px) scale(1.035) rotate(-.7deg);
+}
+
+.login-card {
+	animation: card-in .6s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+
+.home-hero .hero__content > * {
+	animation: fade-up .75s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+
+.home-hero .hero__content > :nth-child(2) {
+	animation-delay: .08s;
+}
+
+.home-hero .hero__content > :nth-child(3) {
+	animation-delay: .16s;
+}
+
+.home-hero .hero__content > :nth-child(4) {
+	animation-delay: .24s;
+}
+
+.home-hero .hero__content > :nth-child(5) {
+	animation-delay: .32s;
+}
+
+.home-hero .hero__media {
+	animation: fade-in .85s .12s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+
+.home-hero .hero__card {
+	animation: float-y 7s ease-in-out infinite;
+}
+
+.btn:hover {
+	transform: translateY(-2px);
+}
+
+.btn:active {
+	transform: translateY(0);
+}
+
+.notice:not(.notice--toast):target,
+.login__notice:target,
+.cart-notice:target,
+.product__notice--target:target,
+.checkout-notice:target,
+.confirm:target {
+	animation: notice-in .3s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+.login-required:target {
+	animation: page-in .25s ease both;
+}
+
+.login-required:target .login-required__card {
+	animation: modal-in .38s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+.cart:hover .cart__count,
+.cart:focus-visible .cart__count {
+	animation: badge-bounce .45s ease;
+}
+
+/* --- Hiệu ứng nền, hero và chi tiết ------------------------------------- */
+/* Chỉ dịch (translate) chứ không scale/rotate: GPU chỉ cần dịch layer đã vẽ
+   sẵn, không phải dựng lại gradient mỗi khung hình. */
+@keyframes aurora-drift {
+	0% {
+		transform: translate3d(-1.4%, -.8%, 0);
+	}
+
+	50% {
+		transform: translate3d(1.4%, 1%, 0);
+	}
+
+	100% {
+		transform: translate3d(-.8%, .5%, 0);
+	}
+}
+
+/* Ánh chạy trên khung sách: cũng chỉ dịch, không vẽ lại nền. */
+@keyframes bar-grow {
+	from {
+		transform: scaleY(0);
+	}
+
+	to {
+		transform: scaleY(1);
+	}
+}
+
+@keyframes row-in {
+	from {
+		opacity: 0;
+		transform: translateX(-10px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes icon-pulse {
+	0%, 100% {
+		transform: scale(1);
+		box-shadow: 0 0 0 0 rgb(200 137 43 / 0);
+	}
+
+	50% {
+		transform: scale(1.06);
+		box-shadow: 0 0 0 6px rgb(200 137 43 / .08);
+	}
+}
+
+@keyframes promo-breathe {
+	from {
+		transform: translate3d(-1%, -1%, 0);
+	}
+
+	to {
+		transform: translate3d(1.5%, 1.5%, 0);
+	}
+}
+
+@keyframes focus-pulse {
+	from {
+		box-shadow: 0 0 0 0 rgb(200 137 43 / .35);
+	}
+
+	to {
+		box-shadow: 0 0 0 7px rgb(200 137 43 / 0);
+	}
+}
+
+@keyframes scroll-progress {
+	from {
+		transform: scaleX(0);
+	}
+
+	to {
+		transform: scaleX(1);
+	}
+}
+
+/* Nền hero: gộp các quầng sáng tĩnh vào đúng một lớp aurora để GPU
+   không phải trộn nhiều lớp gradient toàn màn hình mỗi khung hình. */
+.home-hero {
+	background-image: linear-gradient(160deg, #221f19 0%, #17150f 62%, #100e0a 100%);
+}
+
+.home-hero .hero__aurora {
+	inset: -3%;
+	background-image:
+		radial-gradient(560px 560px at 6% 6%, rgb(200 137 43 / .34), transparent 70%),
+		radial-gradient(520px 520px at 97% 82%, rgb(209 73 91 / .2), transparent 70%);
+	will-change: transform;
+	animation: aurora-drift 26s ease-in-out infinite alternate;
+}
+
+.home-hero .hero__orb {
+	position: absolute;
+	display: block;
+	width: 360px;
+	height: 360px;
+	border-radius: 50%;
+	opacity: .42;
+	pointer-events: none;
+}
+
+.home-hero .hero__orb--1 {
+	top: -12%;
+	left: 2%;
+	background: radial-gradient(circle, #d99b3d 0%, rgb(217 155 61 / 0) 72%);
+}
+
+.home-hero .hero__orb--2 {
+	right: 2%;
+	bottom: -18%;
+	width: 420px;
+	height: 420px;
+	background: radial-gradient(circle, #b84f62 0%, rgb(184 79 98 / 0) 72%);
+	animation-delay: -6s;
+	animation-duration: 23s;
+}
+
+.home-hero .hero__orb--3 {
+	top: 28%;
+	left: 46%;
+	width: 280px;
+	height: 280px;
+	background: radial-gradient(circle, #f4c97e 0%, rgb(244 201 126 / 0) 72%);
+	animation-delay: -11s;
+	animation-duration: 30s;
+}
+
+.home-hero .hero__title em {
+	background-size: 220% 100%;
+}
+
+.hero__figure-shine {
+	display: none;
+}
+
+.hero__pulse {
+	animation: ring-pulse 2.4s ease-out infinite;
+}
+
+.hero__spark {
+	animation: sparkle 3.6s ease-in-out infinite;
+}
+
+.hero__spark--2 {
+	animation-delay: -1.2s;
+}
+
+.hero__spark--3 {
+	animation-delay: -2.4s;
+}
+
+body::before {
+	content: "";
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 9999;
+	display: none;
+	height: 3px;
+	background: linear-gradient(90deg, #c8892b, #e8bd7c, #d1495b, #c8892b);
+	transform: scaleX(0);
+	transform-origin: 0 50%;
+	pointer-events: none;
+}
+
+@supports (animation-timeline: scroll(root block)) {
+	body::before {
+		display: block;
+		animation: scroll-progress linear;
+		animation-timeline: scroll(root block);
+	}
+}
+
+.book-card__media {
+	overflow: hidden;
+}
+
+.book-card__media::after {
+	content: "";
+	position: absolute;
+	top: -30%;
+	bottom: -30%;
+	left: 0;
+	z-index: 0;
+	width: 46%;
+	background: linear-gradient(90deg, transparent, rgb(255 255 255 / .7), transparent);
+	transform: translateX(-150%) skewX(-18deg);
+	pointer-events: none;
+}
+
+.book-card:hover .book-card__media::after,
+.book-card:focus-within .book-card__media::after {
+	animation: shine-sweep 1s ease;
+}
+
+.btn--primary:not(.btn--shine) {
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+}
+
+.btn--primary:not(.btn--shine)::after {
+	content: "";
+	position: absolute;
+	top: -30%;
+	bottom: -30%;
+	left: 0;
+	z-index: -1;
+	width: 46%;
+	background: linear-gradient(90deg, transparent, rgb(255 255 255 / .55), transparent);
+	transform: translateX(-150%) skewX(-18deg);
+	pointer-events: none;
+}
+
+.btn--primary:not(.btn--shine):hover::after,
+.btn--primary:not(.btn--shine):focus-visible::after {
+	animation: shine-sweep 1.1s ease;
+}
+
+.login__promo-img {
+	inset: -2% auto auto -2%;
+	width: 104%;
+	height: 104%;
+	animation: promo-breathe 18s ease-in-out infinite alternate;
+}
+
+.login-form__input:focus,
+.field__input:focus,
+.field__select:focus,
+.field__textarea:focus,
+.search__input:focus {
+	animation: focus-pulse .55s ease;
+}
+
+.promo-card,
+.news-card,
+.cart-item,
+.mini-item,
+.steps__item,
+.brief-item,
+.faq__item {
+	animation: card-in .5s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+
+.promo-card:nth-child(2),
+.news-card:nth-child(2),
+.cart-item:nth-child(2),
+.mini-item:nth-child(2),
+.steps__item:nth-child(2),
+.brief-item:nth-child(2),
+.faq__item:nth-child(2) {
+	animation-delay: .06s;
+}
+
+.promo-card:nth-child(3),
+.news-card:nth-child(3),
+.cart-item:nth-child(3),
+.mini-item:nth-child(3),
+.steps__item:nth-child(3),
+.brief-item:nth-child(3),
+.faq__item:nth-child(3) {
+	animation-delay: .12s;
+}
+
+.promo-card:nth-child(4),
+.news-card:nth-child(4),
+.cart-item:nth-child(4),
+.mini-item:nth-child(4),
+.steps__item:nth-child(4),
+.brief-item:nth-child(4),
+.faq__item:nth-child(4) {
+	animation-delay: .18s;
+}
+
+.promo-card:nth-child(5),
+.news-card:nth-child(5),
+.cart-item:nth-child(5),
+.mini-item:nth-child(5),
+.steps__item:nth-child(5),
+.brief-item:nth-child(5),
+.faq__item:nth-child(5) {
+	animation-delay: .24s;
+}
+
+.promo-card:nth-child(n + 6),
+.news-card:nth-child(n + 6),
+.cart-item:nth-child(n + 6),
+.mini-item:nth-child(n + 6),
+.steps__item:nth-child(n + 6),
+.brief-item:nth-child(n + 6),
+.faq__item:nth-child(n + 6) {
+	animation-delay: .3s;
+}
+
+.admin-sidebar {
+	animation: slide-in-left .6s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+
+.admin-topbar {
+	animation: header-drop .5s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+
+.metric {
+	animation: card-in .55s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+
+.metric:nth-child(2) {
+	animation-delay: .07s;
+}
+
+.metric:nth-child(3) {
+	animation-delay: .14s;
+}
+
+.metric:nth-child(4) {
+	animation-delay: .21s;
+}
+
+.metric:nth-child(5) {
+	animation-delay: .28s;
+}
+
+.metric__icon {
+	animation: icon-pulse 3.6s ease-in-out infinite;
+}
+
+.chart__bar {
+	transform-origin: bottom;
+	animation: bar-grow .8s cubic-bezier(.22, .61, .36, 1) backwards;
+}
+
+.chart__bar:nth-child(2) {
+	animation-delay: .08s;
+}
+
+.chart__bar:nth-child(3) {
+	animation-delay: .16s;
+}
+
+.chart__bar:nth-child(4) {
+	animation-delay: .24s;
+}
+
+.chart__bar:nth-child(5) {
+	animation-delay: .32s;
+}
+
+.chart__bar:nth-child(6) {
+	animation-delay: .4s;
+}
+
+.chart__bar:nth-child(7) {
+	animation-delay: .48s;
+}
+
+.admin-table tbody tr {
+	animation: row-in .4s ease backwards;
+}
+
+.admin-table tbody tr:nth-child(2) {
+	animation-delay: .04s;
+}
+
+.admin-table tbody tr:nth-child(3) {
+	animation-delay: .08s;
+}
+
+.admin-table tbody tr:nth-child(4) {
+	animation-delay: .12s;
+}
+
+.admin-table tbody tr:nth-child(5) {
+	animation-delay: .16s;
+}
+
+.admin-table tbody tr:nth-child(6) {
+	animation-delay: .2s;
+}
+
+.admin-table tbody tr:nth-child(7) {
+	animation-delay: .24s;
+}
+
+.admin-table tbody tr:nth-child(8) {
+	animation-delay: .28s;
+}
+
+.admin-table tbody tr:nth-child(n + 9) {
+	animation-delay: .32s;
+}
+
+.social__link:hover {
+	animation: top-bob .45s ease;
+}
+
+@media print {
+	body::before {
+		display: none !important;
+	}
+}
+
+/* --- Tôn trọng cài đặt giảm chuyển động --------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+	.reveal,
+	.reveal-scale,
+	.stagger > *,
+	.anim-fade-up,
+	.anim-fade-in,
+	.anim-scale-in,
+	.anim-float,
+	.anim-float-soft,
+	.btn--shine::after,
+	main,
+	body > .site-header,
+	.book-grid > .book-card,
+	.result,
+	.category-feature,
+	.category-tile,
+	.notice:target,
+	.login__notice:target,
+	.cart-notice:target,
+	.product__notice--target:target,
+	.checkout-notice:target,
+	.confirm:target,
+	.login-required:target,
+	.login-required:target .login-required__card,
+	.cart:hover .cart__count,
+	.cart:focus-visible .cart__count,
+	.login-card,
+	.home-hero .hero__content > *,
+	.home-hero .hero__media,
+	.home-hero .hero__card {
+		animation: none !important;
+		opacity: 1 !important;
+		transform: none !important;
+	}
+
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+/* --- Tối ưu chuyển động trên điện thoại/tablet ---------------------------
+   Không tắt hiệu ứng: chỉ dùng bản rẻ hơn (lớp nhỏ hơn, không blur,
+   không vẽ lại nền) để máy yếu vẫn cuộn mượt. */
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+	/* Bóng đổ lớn (blur 26–90px) rất tốn khi vẽ lại trên máy yếu:
+	   thu nhỏ bán kính làm giảm rõ rệt số pixel phải tính. */
+	:root {
+		--shadow: 0 6px 16px rgb(29 27 22 / .08);
+		--shadow-lg: 0 12px 26px rgb(29 27 22 / .14);
+	}
+
+	.home-hero .hero__figure {
+		box-shadow: 0 18px 42px rgb(0 0 0 / .32), 0 0 0 1px rgb(255 255 255 / .08) inset;
+	}
+
+	.home-hero .hero__card {
+		box-shadow: 0 12px 26px rgb(0 0 0 / .3);
+	}
+
+	.promo--revamp {
+		box-shadow: 0 12px 26px rgb(29 27 22 / .18);
+	}
+
+	/* Quầng sáng nhỏ lại: ít bộ nhớ GPU hơn, chuyển động vẫn giữ nguyên. */
+	.home-hero .hero__orb {
+		width: 230px;
+		height: 230px;
+	}
+
+	.home-hero .hero__orb--2 {
+		width: 270px;
+		height: 270px;
+	}
+
+	.home-hero .hero__orb--3 {
+		width: 190px;
+		height: 190px;
+	}
+
+	/* Bớt một lớp sáng: mỗi lớp chuyển động là một layer GPU riêng. */
+	.home-hero .hero__orb--3 {
+		display: none;
+	}
+
+	/* Trên máy cảm ứng: nền aurora đứng yên (đây là lớp phủ toàn màn
+	   hình, trộn mỗi khung hình là tốn nhất). Chuyển động còn lại:
+	   dải ticker, tia lấp lánh, thẻ sách nổi. */
+	.home-hero .hero__aurora {
+		animation: none;
+		will-change: auto;
+	}
+
+	.hero__spark--2,
+	.hero__spark--3 {
+		display: none;
+	}
+
+	.hero__pulse {
+		animation: none;
+	}
+
+	/* Blur nền trên thanh dính phải vẽ lại mỗi lần cuộn -> thay bằng
+	   nền đặc, nhìn gần như giống nhưng rẻ hơn nhiều. */
+	.admin-topbar,
+	.km-toolbar,
+	.rv-reviews .review-filters {
+		background-color: var(--color-surface);
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
+	/* Trên máy cảm ứng trạng thái :hover bị "dính" sau khi chạm, khiến
+	   bóng đổ lớn được vẽ lại liên tục. Giữ bóng nhẹ cho gọn. */
+	.book-card:hover,
+	.book-card:focus-within,
+	.result:hover,
+	.result:focus-within,
+	.category-tile:hover,
+	.category-feature:hover,
+	.promo-card:hover,
+	.news-card:hover,
+	.feature:hover,
+	.review:hover {
+		box-shadow: var(--shadow-sm);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.home-hero .hero__aurora,
+	.home-hero .hero__glow,
+	.home-hero .hero__title em,
+	.home-hero .hero__figure,
+	.hero__figure-shine,
+	.hero__pulse,
+	.hero__spark,
+	.cart__count,
+	.ticker__track,
+	.book-card__media::after,
+	.btn--primary:not(.btn--shine)::after,
+	.login__promo-img,
+	.promo-card,
+	.news-card,
+	.cart-item,
+	.mini-item,
+	.steps__item,
+	.brief-item,
+	.faq__item,
+	.admin-sidebar,
+	.admin-topbar,
+	.metric,
+	.metric__icon,
+	.chart__bar,
+	.admin-table tbody tr,
+	.social__link:hover {
+		animation: none !important;
+	}
+
+	.home-hero .hero__orb,
+	body::before {
+		display: none !important;
+	}
+
+	/* Khi tắt chuyển động, dải chữ đứng yên sẽ bị cắt ở mép phải.
+	   Cho nó xuống dòng, bỏ nửa lặp lại và bỏ làm mờ mép. */
+	.ticker {
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+
+	.ticker__track {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		width: 100%;
+	}
+
+	.ticker__item {
+		justify-content: center;
+		padding: 8px 10px;
+		font-size: .62rem;
+	}
+
+	.ticker__item::before {
+		margin-right: 10px;
+	}
+
+	.ticker__item:nth-child(n + 7) {
+		display: none;
+	}
+}

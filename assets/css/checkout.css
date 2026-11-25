@@ -1,0 +1,1112 @@
+/* ==========================================================================
+   CHECKOUT - TRANG THANH TOÁN
+   Các bước thanh toán, biểu mẫu giao hàng, phương thức thanh toán và khối tóm tắt đơn hàng.
+   ========================================================================== */
+/* Tiến trình mua hàng: 4 bước có số thứ tự, bước hiện tại được tô màu */
+.steps {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 10px;
+	margin: 0 0 28px;
+	padding: 0;
+	list-style: none;
+	counter-reset: buoc;
+}
+
+/* Luồng mua nhanh chỉ có 3 bước: chọn sách → xem lại & xác nhận → hoàn tất */
+.steps.steps--three {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.steps__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 14px;
+	border: 1px solid var(--color-border);
+	border-radius: 12px;
+	background-color: var(--color-surface);
+	font-size: .9rem;
+	color: var(--color-muted);
+}
+
+.steps__index {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background-color: var(--color-accent-soft);
+	color: var(--color-ink);
+	font-weight: 700;
+	font-size: .85rem;
+	flex-shrink: 0;
+}
+
+.steps__item--done .steps__index {
+	background-color: var(--color-success);
+	color: #fff;
+}
+
+.steps__item--done {
+	color: var(--color-ink);
+}
+
+.steps__item--current {
+	border-color: var(--color-primary);
+	background-color: var(--color-accent-soft);
+	color: var(--color-ink);
+	font-weight: 700;
+}
+
+.steps__item--current .steps__index {
+	background-color: var(--color-primary);
+	color: #fff;
+}
+
+/* Bố cục hai cột: biểu mẫu đặt hàng | tóm tắt đơn hàng */
+.checkout-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+	gap: 32px;
+	align-items: start;
+}
+
+.checkout-form {
+	display: grid;
+	gap: 24px;
+	min-width: 0;
+}
+
+/* Khối biểu mẫu: khung trắng bo góc, tiêu đề có số thứ tự */
+.checkout-block {
+	margin: 0;
+	padding: 24px;
+	border: 1px solid var(--color-border);
+	border-radius: 16px;
+	background-color: var(--color-surface);
+}
+
+.checkout-block__title {
+	padding: 0 10px;
+	font-family: var(--font-heading);
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: var(--color-ink);
+}
+
+/* Lưới ô nhập liệu: 2 cột, ô dài chiếm hết chiều ngang */
+.field-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.field {
+	display: grid;
+	gap: 6px;
+	align-content: start;
+	min-width: 0;
+}
+
+.field--full {
+	grid-column: 1 / -1;
+}
+
+.field__label {
+	font-size: .9rem;
+	font-weight: 600;
+	color: var(--color-ink);
+}
+
+/* Gợi ý nhỏ dưới ô nhập: giống .field__hint của trang quản trị */
+.field__hint {
+	font-size: .78rem;
+	color: var(--color-muted);
+}
+
+.field__required {
+	color: var(--color-sale);
+}
+
+.field__input {
+	width: 100%;
+	padding: 11px 14px;
+	border: 1px solid var(--color-border-strong);
+	border-radius: 10px;
+	background-color: #fff;
+	color: var(--color-ink);
+	font: inherit;
+	font-size: .95rem;
+}
+
+/* Mỗi selector một rule riêng: trình duyệt không hiểu selector nào đó
+   trong danh sách sẽ bỏ cả khối rule, mất luôn cả ::placeholder chuẩn */
+.field__input::-webkit-input-placeholder {
+	color: var(--color-muted);
+	opacity: .8;
+}
+
+.field__input::-moz-placeholder {
+	color: var(--color-muted);
+	opacity: .8;
+}
+
+.field__input:-ms-input-placeholder {
+	color: var(--color-muted);
+	opacity: .8;
+}
+
+.field__input::placeholder {
+	color: var(--color-muted);
+	opacity: .8;
+}
+
+.field__input:focus {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 1px;
+	border-color: var(--color-primary);
+}
+
+.field__input--area {
+	resize: vertical;
+	min-height: 76px;
+}
+
+/* Danh sách lựa chọn giao hàng / thanh toán */
+.choice-list {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.choice {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px 16px;
+	border: 1px solid var(--color-border);
+	border-radius: 12px;
+	cursor: pointer;
+}
+
+.choice-list .choice__input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.choice-list > li {
+	position: relative;
+}
+
+.choice__input:checked + .choice {
+	border-color: var(--color-primary);
+	background-color: var(--color-accent-soft);
+}
+
+.choice__input:focus-visible + .choice {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 2px;
+}
+
+.choice {
+	padding-left: 46px;
+}
+
+.choice::before {
+	content: "";
+	position: absolute;
+	left: 16px;
+	top: 18px;
+	width: 18px;
+	height: 18px;
+	border: 2px solid var(--color-border-strong);
+	border-radius: 50%;
+	background-color: #fff;
+}
+
+.choice__input:checked + .choice::after {
+	content: "";
+	position: absolute;
+	left: 21px;
+	top: 23px;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background-color: var(--color-primary);
+}
+
+
+
+.choice__body {
+	display: grid;
+	gap: 4px;
+	flex: 1;
+	min-width: 0;
+}
+
+.choice__title {
+	font-size: .95rem;
+	color: var(--color-ink);
+}
+
+.choice__desc {
+	font-size: .85rem;
+	color: var(--color-muted);
+}
+
+.choice__price {
+	font-weight: 700;
+	color: var(--color-primary);
+	white-space: nowrap;
+}
+
+/* Nút đặt hàng / quay lại giỏ */
+.checkout-form__actions {
+	display: grid;
+	gap: 10px;
+}
+
+/* Thông báo đặt hàng thành công: ẩn, chỉ hiện khi được trỏ tới */
+.checkout-notice {
+	position: relative;
+	display: none;
+	margin-bottom: 24px;
+	padding: 26px 26px 26px 78px;
+	background:
+		linear-gradient(135deg, #edf8f0, transparent 72%),
+		var(--color-surface);
+	border: 1px solid #cfe8d8;
+	border-left: 4px solid var(--color-success);
+	border-radius: var(--radius-lg);
+	box-shadow: 0 10px 28px rgb(29 27 22 / .07);
+}
+
+.checkout-notice::before {
+	content: "✓";
+	position: absolute;
+	top: 24px;
+	left: 24px;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	background-color: #e8f5ed;
+	border: 1px solid #cfe8d8;
+	border-radius: 50%;
+	color: var(--color-success);
+	font-size: .9rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+.checkout-notice:target {
+	display: block;
+}
+
+@media (max-width: 640px) {
+	.checkout-notice {
+		padding: 22px 20px 22px 62px;
+	}
+
+	.checkout-notice::before {
+		top: 20px;
+		left: 18px;
+		width: 30px;
+		height: 30px;
+	}
+}
+
+.checkout-notice__title {
+	font-family: var(--font-heading);
+	font-size: 1.3rem;
+	color: var(--color-ink);
+	margin: 0 0 8px;
+}
+
+.checkout-notice__text {
+	margin: 0 0 16px;
+	color: var(--color-ink);
+	line-height: 1.6;
+}
+
+.checkout-notice__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 0;
+}
+
+/* Sách thu gọn trong cột tóm tắt đơn hàng */
+.mini-list {
+	display: grid;
+	gap: 14px;
+	margin: 0 0 18px;
+	padding: 0 0 18px;
+	border-bottom: 1px solid var(--color-border);
+	list-style: none;
+}
+
+.mini-item {
+	display: grid;
+	grid-template-columns: 52px minmax(0, 1fr) auto;
+	gap: 12px;
+	align-items: center;
+}
+
+/* Biến thể không có ảnh bìa (trang xác nhận đơn hàng chỉ còn chữ):
+   bỏ cột 52px để tên sách không bị đẩy sát mép trái và lệch cột */
+.mini-item--plain {
+	grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.mini-item__media {
+	display: block;
+	width: 52px;
+	height: 70px;
+	border-radius: 8px;
+	overflow: hidden;
+	background-color: var(--color-accent-soft);
+}
+
+.mini-item__media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.mini-item__info {
+	min-width: 0;
+}
+
+.mini-item__title {
+	margin: 0 0 2px;
+	font-size: .9rem;
+	font-weight: 600;
+	color: var(--color-ink);
+}
+
+.mini-item__title a {
+	color: inherit;
+}
+
+.mini-item__title a:hover,
+.mini-item__title a:focus-visible {
+	color: var(--color-primary);
+}
+
+.mini-item__meta {
+	margin: 0;
+	font-size: .8rem;
+	color: var(--color-muted);
+}
+
+.mini-item__price {
+	font-size: .9rem;
+	font-weight: 700;
+	color: var(--color-ink);
+	white-space: nowrap;
+}
+
+/* --- Responsive trang thanh toán --- */
+@media (max-width: 1080px) {
+	.steps {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.steps.steps--three {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.checkout-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 640px) {
+	.steps.steps--three {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.field-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.checkout-block {
+		padding: 18px;
+	}
+
+	.checkout-notice__actions .btn {
+		flex: 1 1 100%;
+	}
+}
+
+/* ==========================================================================
+   ADDRESS-CHOICE - CHỌN ĐỊA CHÍ CỦA TÀI KHOẢN HOẶC NHẬP MỚI
+   Hai ô radio là anh em ruột đứng TRƯỚC các khối .address-saved / .address-new
+   nên dùng ~  để ẩn/hiện. Hoàn toàn bằng CSS :checked, không cần JavaScript.
+   ========================================================================== */
+.address-choice__label {
+	margin: 20px 0 8px;
+	font-size: .8rem;
+	font-weight: 700;
+	color: var(--color-ink);
+}
+
+/* Radio điều khiển bị ẩn đi nhưng vẫn nhận focus bằng bàn phím */
+.address-choice__radio {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.address-choice__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.address-choice__tab {
+	padding: 8px 16px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-pill);
+	font-size: .88rem;
+	color: var(--color-text);
+	cursor: pointer;
+	transition: border-color var(--transition), background-color var(--transition),
+		color var(--transition);
+}
+
+.address-choice__tab:hover {
+	border-color: var(--color-accent);
+}
+
+/* Tab đang chọn được tô nhấn */
+#dia-chi-luu:checked ~ .address-choice__tabs label[for="dia-chi-luu"],
+#dia-chi-moi:checked ~ .address-choice__tabs label[for="dia-chi-moi"],
+#nguoi-nhan-tai-khoan:checked ~ .address-choice__tabs label[for="nguoi-nhan-tai-khoan"],
+#nguoi-nhan-khac:checked ~ .address-choice__tabs label[for="nguoi-nhan-khac"] {
+	background-color: var(--color-accent-soft);
+	border-color: var(--color-accent);
+	color: var(--color-accent-dark);
+	font-weight: 700;
+}
+
+#dia-chi-luu:focus-visible ~ .address-choice__tabs label[for="dia-chi-luu"],
+#dia-chi-moi:focus-visible ~ .address-choice__tabs label[for="dia-chi-moi"],
+#nguoi-nhan-tai-khoan:focus-visible ~ .address-choice__tabs label[for="nguoi-nhan-tai-khoan"],
+#nguoi-nhan-khac:focus-visible ~ .address-choice__tabs label[for="nguoi-nhan-khac"] {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+/* Ẩn khối không được chọn (chỉ display:none nên ô nhập bên trong không còn
+   required — vì vậy ô địa chỉ trong .address-new không khai required) */
+#dia-chi-luu:checked ~ .address-new,
+#dia-chi-moi:checked ~ .address-saved:not(.recipient-saved) {
+	display: none;
+}
+
+/* Chọn thông tin người nhận: ẩn khối không được chọn. Dùng .recipient-saved /
+   .recipient-new riêng để không đụng tới khối địa chỉ bên dưới. */
+#nguoi-nhan-tai-khoan:checked ~ .recipient-new,
+#nguoi-nhan-khac:checked ~ .recipient-saved {
+	display: none;
+}
+
+/* Thẻ địa chỉ đã lưu */
+.address-saved {
+	display: grid;
+	gap: 10px;
+	margin-bottom: 18px;
+}
+
+.address-card {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px 16px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-sm);
+	cursor: pointer;
+	transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+/* Trạng thái chọn thể hiện bằng chính radio gốc (.field__radio) bên trong thẻ,
+   không dùng :has() — dự án phải chạy trên Firefox ESR 115 */
+.address-card__body {
+	display: grid;
+	gap: 2px;
+}
+
+.address-card__title {
+	font-size: .95rem;
+	color: var(--color-ink);
+}
+
+.address-card__desc {
+	font-size: .85rem;
+	color: var(--color-muted);
+}
+
+/* --- Kiểm tra ô nhập bằng HTML + CSS thuần (không cần JavaScript):
+   Viền đỏ + lời nhắc chỉ hiện khi người dùng đã gõ gì đó (giống login.css),
+   tránh báo lỗi ngay khi trang vừa mở. Áp dụng cho ô số điện thoại
+   ở “Nhập địa chỉ mới” trong shop/checkout.html. --- */
+.co-field__error {
+	display: none;
+	margin: 0;
+	font-size: .8rem;
+	color: var(--color-sale);
+}
+
+.field__input:not(:placeholder-shown):invalid {
+	border-color: var(--color-sale);
+	box-shadow: 0 0 0 3px rgba(179, 38, 30, .12);
+}
+
+.field__input:not(:placeholder-shown):invalid + .co-field__error {
+	display: block;
+}
+
+@media (max-width: 640px) {
+	.address-choice__tabs {
+		flex-direction: column;
+	}
+
+	.address-choice__tab {
+		text-align: center;
+	}
+}
+
+/* ==========================================================================
+   SHOP CHECKOUT 2026 — TIẾN TRÌNH, BIỂU MẪU VÀ TRANG XÁC NHẬN
+   ========================================================================== */
+.shop-page .steps {
+	gap: 8px;
+	margin-bottom: 28px;
+	padding: 12px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: 18px;
+	box-shadow: var(--shadow-sm);
+}
+
+.shop-page .steps__item {
+	padding: 10px 12px;
+	border-color: transparent;
+	background-color: transparent;
+}
+
+.shop-page .steps__item--current {
+	border-color: rgba(200, 137, 43, .45);
+	background-color: var(--color-accent-soft);
+}
+
+.shop-page .checkout-grid {
+	gap: 28px;
+}
+
+.shop-page .checkout-form {
+	gap: 18px;
+}
+
+.shop-page .checkout-block {
+	padding: 26px;
+	border-radius: 20px;
+	box-shadow: 0 8px 28px rgba(29, 27, 22, .05);
+}
+
+.shop-page .checkout-block__title {
+	display: block;
+	width: 100%;
+	margin: 0 0 18px;
+	padding: 0 0 14px;
+	border-bottom: 1px solid var(--color-border);
+	font-size: 1.3rem;
+}
+
+.shop-page .checkout-block > .cart-account {
+	margin-bottom: 20px;
+}
+
+.shop-checkout .address-choice__tab {
+	background-color: var(--color-bg);
+}
+
+.shop-checkout .address-card {
+	background-color: var(--color-bg);
+}
+
+.shop-checkout .address-card:hover {
+	border-color: var(--color-accent);
+	box-shadow: var(--shadow-sm);
+}
+
+.shop-checkout .choice {
+	background-color: var(--color-bg);
+}
+
+.shop-checkout .choice:hover {
+	border-color: var(--color-border-strong);
+}
+
+.shop-checkout .choice__input:checked + .choice {
+	background:
+		linear-gradient(135deg, rgba(253, 243, 226, .95), #fff);
+	border-color: var(--color-accent);
+	box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+.shop-checkout .checkout-form__actions {
+	gap: 12px;
+	padding-top: 2px;
+}
+
+.shop-checkout .checkout-form__actions .btn {
+	padding-block: 14px;
+}
+
+.shop-confirm .shop-hero {
+	background-image:
+		radial-gradient(680px 460px at 6% 0%, rgba(200, 137, 43, .28), transparent 68%),
+		radial-gradient(560px 400px at 96% 94%, rgba(63, 156, 90, .2), transparent 68%);
+}
+
+.shop-confirm .checkout-block {
+	padding: 24px;
+}
+
+.shop-confirm .checkout-form {
+	gap: 18px;
+}
+
+.shop-confirm .mini-list {
+	margin-bottom: 0;
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+.shop-confirm .mini-item--plain {
+	padding: 10px 0;
+	border-bottom: 1px dashed var(--color-border);
+}
+
+.shop-confirm .mini-item--plain:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
+@media (max-width: 640px) {
+	.shop-page .steps {
+		padding: 8px;
+	}
+
+	.shop-page .steps__item {
+		gap: 8px;
+		padding: 9px 8px;
+		font-size: .82rem;
+	}
+
+	.shop-page .checkout-block {
+		padding: 18px;
+	}
+
+	.shop-page .checkout-block__title {
+		font-size: 1.16rem;
+	}
+}
+
+/* ==========================================================================
+   MUA NHANH - XÁC NHẬN MỘT CUỐN
+   Mỗi cuốn có một khối riêng, chỉ khối khớp #hash mới hiện. Không cần
+   JavaScript: các nút "Mua ngay" trỏ thẳng tới #slug của cuốn đó.
+   ========================================================================== */
+.quick-order {
+	display: none;
+}
+
+.quick-order:target {
+	display: block;
+}
+
+/* Khi mở trang mà không có #hash, hiện lời nhắc thay vì một cuốn ngẫu nhiên */
+.quick-order--fallback {
+	display: block;
+}
+
+.quick-order:target ~ .quick-order--fallback {
+	display: none;
+}
+
+.quick-item {
+	display: grid;
+	grid-template-columns: 120px minmax(0, 1fr) auto;
+	gap: 18px;
+	align-items: center;
+	padding: 16px;
+	background-color: var(--color-surface-alt);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius);
+}
+
+.quick-item__media {
+	display: grid;
+	place-items: center;
+	height: 150px;
+	padding: 10px;
+	background-color: var(--color-surface);
+	border-radius: var(--radius-sm);
+}
+
+.quick-item__media img {
+	width: auto;
+	max-height: 130px;
+	border-radius: 4px;
+	box-shadow: 0 8px 18px rgba(29, 27, 22, .18);
+}
+
+.quick-item__info {
+	display: grid;
+	gap: 4px;
+	align-content: start;
+}
+
+.quick-item__title {
+	font-size: 1.2rem;
+}
+
+.quick-item__title a:hover,
+.quick-item__title a:focus-visible {
+	color: var(--color-accent-dark);
+}
+
+.quick-item__author {
+	font-size: .9rem;
+	color: var(--color-muted);
+}
+
+.quick-item__sum {
+	display: grid;
+	justify-items: end;
+	gap: 4px;
+	text-align: right;
+}
+
+.quick-item__label {
+	font-size: .7rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--color-muted);
+}
+
+.quick-item__sum strong {
+	font-family: var(--font-heading);
+	font-size: 1.3rem;
+	color: var(--color-ink);
+}
+
+.quick-item__rows {
+	margin-top: 18px;
+}
+
+.quick-item__total {
+	margin-top: 2px;
+}
+
+.quick-order--fallback .checkout-block {
+	text-align: center;
+}
+
+.quick-order--fallback .checkout-form__actions {
+	justify-content: center;
+}
+
+@media (max-width: 640px) {
+	.quick-item {
+		grid-template-columns: 84px minmax(0, 1fr);
+		gap: 14px;
+		padding: 12px;
+	}
+
+	.quick-item__media {
+		height: 112px;
+		padding: 6px;
+	}
+
+	.quick-item__media img {
+		max-height: 100px;
+	}
+
+	.quick-item__sum {
+		grid-column: 1 / -1;
+		justify-items: start;
+		text-align: left;
+	}
+}
+
+
+/* --- Mua nhanh: mỏ neo ở đầu trang để không bỏ qua phần xác nhận ---
+   Nút "Mua ngay" trỏ tới #mua-nhanh-<slug>. Mỏ neo nằm ngay đầu main,
+   nên trình duyệt giữ trang ở phần đầu; rule bên dưới mới mở đúng khối sách. */
+.quick-order-anchor {
+	display: block;
+	height: 0;
+	scroll-margin-top: 86px;
+}
+
+#mua-nhanh-atomic-habits-thay-doi-ti-hon-hieu-qua-bat-ngo:target ~ .shop-body .quick-order#atomic-habits-thay-doi-ti-hon-hieu-qua-bat-ngo,
+#mua-nhanh-bi-mat-cuong-quoc-an-ninh-mang:target ~ .shop-body .quick-order#bi-mat-cuong-quoc-an-ninh-mang,
+#mua-nhanh-big-data-du-lieu-lon:target ~ .shop-body .quick-order#big-data-du-lieu-lon,
+#mua-nhanh-book-dac-nhan-tam:target ~ .shop-body .quick-order#book-dac-nhan-tam,
+#mua-nhanh-cay-cam-ngot-cua-toi:target ~ .shop-body .quick-order#cay-cam-ngot-cua-toi,
+#mua-nhanh-cho-toi-xin-mot-ve-di-tuoi-tho:target ~ .shop-body .quick-order#cho-toi-xin-mot-ve-di-tuoi-tho,
+#mua-nhanh-chua-ruoi:target ~ .shop-body .quick-order#chua-ruoi,
+#mua-nhanh-dac-nhan-tam:target ~ .shop-body .quick-order#dac-nhan-tam,
+#mua-nhanh-de-men-phieu-luu-ky-bia-mem:target ~ .shop-body .quick-order#de-men-phieu-luu-ky-bia-mem,
+#mua-nhanh-de-men-phieu-luu-ky:target ~ .shop-body .quick-order#de-men-phieu-luu-ky,
+#mua-nhanh-doc-vi-khach-hang:target ~ .shop-body .quick-order#doc-vi-khach-hang,
+#mua-nhanh-dung-giao-no-cho-con-ban:target ~ .shop-body .quick-order#dung-giao-no-cho-con-ban,
+#mua-nhanh-e-riches-2-0-lam-giau-tren-mang-bang-cac-cong-cu-web-2-0:target ~ .shop-body .quick-order#e-riches-2-0-lam-giau-tren-mang-bang-cac-cong-cu-web-2-0,
+#mua-nhanh-english-grammar-in-use-ban-5:target ~ .shop-body .quick-order#english-grammar-in-use-ban-5,
+#mua-nhanh-french-for-dummies:target ~ .shop-body .quick-order#french-for-dummies,
+#mua-nhanh-giao-dich-nhu-mot-phu-thuy-chung-khoan:target ~ .shop-body .quick-order#giao-dich-nhu-mot-phu-thuy-chung-khoan,
+#mua-nhanh-han-tu-chu-han:target ~ .shop-body .quick-order#han-tu-chu-han,
+#mua-nhanh-lam-chu-van-may:target ~ .shop-body .quick-order#lam-chu-van-may,
+#mua-nhanh-loi-the-bat-cong:target ~ .shop-body .quick-order#loi-the-bat-cong,
+#mua-nhanh-mat-biec:target ~ .shop-body .quick-order#mat-biec,
+#mua-nhanh-mau-ban:target ~ .shop-body .quick-order#mau-ban,
+#mua-nhanh-muon-kiep-nhan-sinh:target ~ .shop-body .quick-order#muon-kiep-nhan-sinh,
+#mua-nhanh-ngheo:target ~ .shop-body .quick-order#ngheo,
+#mua-nhanh-nghi-giau-lam-giau:target ~ .shop-body .quick-order#nghi-giau-lam-giau,
+#mua-nhanh-sapiens-luoc-su-ve-loai-nguoi:target ~ .shop-body .quick-order#sapiens-luoc-su-ve-loai-nguoi,
+#mua-nhanh-song-thong-minh-luc-moi-tien-dong-duoc-chi:target ~ .shop-body .quick-order#song-thong-minh-luc-moi-tien-dong-duoc-chi,
+#mua-nhanh-the-ultimate-japanese-phrasebook:target ~ .shop-body .quick-order#the-ultimate-japanese-phrasebook,
+#mua-nhanh-thiet-ke-trai-nghiem-khach-hang-thoi-dai-so:target ~ .shop-body .quick-order#thiet-ke-trai-nghiem-khach-hang-thoi-dai-so,
+#mua-nhanh-toi-thay-hoa-vang-tren-co-xanh:target ~ .shop-body .quick-order#toi-thay-hoa-vang-tren-co-xanh,
+#mua-nhanh-tu-duy-thiet-ke-lay-nguoi-dung-lam-trung-tam:target ~ .shop-body .quick-order#tu-duy-thiet-ke-lay-nguoi-dung-lam-trung-tam,
+#mua-nhanh-tuoi-tho-du-doi:target ~ .shop-body .quick-order#tuoi-tho-du-doi,
+#mua-nhanh-tuoi-tre-dang-gia-bao-nhieu:target ~ .shop-body .quick-order#tuoi-tre-dang-gia-bao-nhieu,
+#mua-nhanh-vu-tru-trong-vo-hat:target ~ .shop-body .quick-order#vu-tru-trong-vo-hat {
+	display: block;
+}
+
+#mua-nhanh-atomic-habits-thay-doi-ti-hon-hieu-qua-bat-ngo:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-bi-mat-cuong-quoc-an-ninh-mang:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-big-data-du-lieu-lon:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-book-dac-nhan-tam:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-cay-cam-ngot-cua-toi:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-cho-toi-xin-mot-ve-di-tuoi-tho:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-chua-ruoi:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-dac-nhan-tam:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-de-men-phieu-luu-ky-bia-mem:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-de-men-phieu-luu-ky:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-doc-vi-khach-hang:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-dung-giao-no-cho-con-ban:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-e-riches-2-0-lam-giau-tren-mang-bang-cac-cong-cu-web-2-0:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-english-grammar-in-use-ban-5:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-french-for-dummies:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-giao-dich-nhu-mot-phu-thuy-chung-khoan:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-han-tu-chu-han:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-lam-chu-van-may:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-loi-the-bat-cong:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-mat-biec:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-mau-ban:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-muon-kiep-nhan-sinh:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-ngheo:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-nghi-giau-lam-giau:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-sapiens-luoc-su-ve-loai-nguoi:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-song-thong-minh-luc-moi-tien-dong-duoc-chi:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-the-ultimate-japanese-phrasebook:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-thiet-ke-trai-nghiem-khach-hang-thoi-dai-so:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-toi-thay-hoa-vang-tren-co-xanh:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-tu-duy-thiet-ke-lay-nguoi-dung-lam-trung-tam:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-tuoi-tho-du-doi:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-tuoi-tre-dang-gia-bao-nhieu:target ~ .shop-body .quick-order--fallback,
+#mua-nhanh-vu-tru-trong-vo-hat:target ~ .shop-body .quick-order--fallback {
+	display: none;
+}
+
+
+/* Khi chưa có mã sách, chỉ hiện lời nhắc; không hiện cột thông tin trống */
+.shop-quick-confirm .checkout-grid {
+	display: none;
+}
+
+#mua-nhanh-atomic-habits-thay-doi-ti-hon-hieu-qua-bat-ngo:target ~ .shop-body .checkout-grid,
+#mua-nhanh-bi-mat-cuong-quoc-an-ninh-mang:target ~ .shop-body .checkout-grid,
+#mua-nhanh-big-data-du-lieu-lon:target ~ .shop-body .checkout-grid,
+#mua-nhanh-book-dac-nhan-tam:target ~ .shop-body .checkout-grid,
+#mua-nhanh-cay-cam-ngot-cua-toi:target ~ .shop-body .checkout-grid,
+#mua-nhanh-cho-toi-xin-mot-ve-di-tuoi-tho:target ~ .shop-body .checkout-grid,
+#mua-nhanh-chua-ruoi:target ~ .shop-body .checkout-grid,
+#mua-nhanh-dac-nhan-tam:target ~ .shop-body .checkout-grid,
+#mua-nhanh-de-men-phieu-luu-ky-bia-mem:target ~ .shop-body .checkout-grid,
+#mua-nhanh-de-men-phieu-luu-ky:target ~ .shop-body .checkout-grid,
+#mua-nhanh-doc-vi-khach-hang:target ~ .shop-body .checkout-grid,
+#mua-nhanh-dung-giao-no-cho-con-ban:target ~ .shop-body .checkout-grid,
+#mua-nhanh-e-riches-2-0-lam-giau-tren-mang-bang-cac-cong-cu-web-2-0:target ~ .shop-body .checkout-grid,
+#mua-nhanh-english-grammar-in-use-ban-5:target ~ .shop-body .checkout-grid,
+#mua-nhanh-french-for-dummies:target ~ .shop-body .checkout-grid,
+#mua-nhanh-giao-dich-nhu-mot-phu-thuy-chung-khoan:target ~ .shop-body .checkout-grid,
+#mua-nhanh-han-tu-chu-han:target ~ .shop-body .checkout-grid,
+#mua-nhanh-lam-chu-van-may:target ~ .shop-body .checkout-grid,
+#mua-nhanh-loi-the-bat-cong:target ~ .shop-body .checkout-grid,
+#mua-nhanh-mat-biec:target ~ .shop-body .checkout-grid,
+#mua-nhanh-mau-ban:target ~ .shop-body .checkout-grid,
+#mua-nhanh-muon-kiep-nhan-sinh:target ~ .shop-body .checkout-grid,
+#mua-nhanh-ngheo:target ~ .shop-body .checkout-grid,
+#mua-nhanh-nghi-giau-lam-giau:target ~ .shop-body .checkout-grid,
+#mua-nhanh-sapiens-luoc-su-ve-loai-nguoi:target ~ .shop-body .checkout-grid,
+#mua-nhanh-song-thong-minh-luc-moi-tien-dong-duoc-chi:target ~ .shop-body .checkout-grid,
+#mua-nhanh-the-ultimate-japanese-phrasebook:target ~ .shop-body .checkout-grid,
+#mua-nhanh-thiet-ke-trai-nghiem-khach-hang-thoi-dai-so:target ~ .shop-body .checkout-grid,
+#mua-nhanh-toi-thay-hoa-vang-tren-co-xanh:target ~ .shop-body .checkout-grid,
+#mua-nhanh-tu-duy-thiet-ke-lay-nguoi-dung-lam-trung-tam:target ~ .shop-body .checkout-grid,
+#mua-nhanh-tuoi-tho-du-doi:target ~ .shop-body .checkout-grid,
+#mua-nhanh-tuoi-tre-dang-gia-bao-nhieu:target ~ .shop-body .checkout-grid,
+#mua-nhanh-vu-tru-trong-vo-hat:target ~ .shop-body .checkout-grid {
+	display: grid;
+}
+
+
+/* Trước khi có mã sách: hero hướng dẫn. Khi có mã sách: hero xác nhận. */
+.shop-quick-confirm .quick-hero__success {
+	display: none;
+}
+
+.shop-quick-confirm .quick-hero__empty {
+	grid-column: 1 / -1;
+	max-width: 760px;
+}
+
+#mua-nhanh-atomic-habits-thay-doi-ti-hon-hieu-qua-bat-ngo:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-bi-mat-cuong-quoc-an-ninh-mang:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-big-data-du-lieu-lon:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-book-dac-nhan-tam:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-cay-cam-ngot-cua-toi:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-cho-toi-xin-mot-ve-di-tuoi-tho:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-chua-ruoi:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-dac-nhan-tam:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-de-men-phieu-luu-ky-bia-mem:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-de-men-phieu-luu-ky:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-doc-vi-khach-hang:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-dung-giao-no-cho-con-ban:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-e-riches-2-0-lam-giau-tren-mang-bang-cac-cong-cu-web-2-0:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-english-grammar-in-use-ban-5:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-french-for-dummies:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-giao-dich-nhu-mot-phu-thuy-chung-khoan:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-han-tu-chu-han:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-lam-chu-van-may:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-loi-the-bat-cong:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-mat-biec:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-mau-ban:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-muon-kiep-nhan-sinh:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-ngheo:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-nghi-giau-lam-giau:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-sapiens-luoc-su-ve-loai-nguoi:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-song-thong-minh-luc-moi-tien-dong-duoc-chi:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-the-ultimate-japanese-phrasebook:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-thiet-ke-trai-nghiem-khach-hang-thoi-dai-so:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-toi-thay-hoa-vang-tren-co-xanh:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-tu-duy-thiet-ke-lay-nguoi-dung-lam-trung-tam:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-tuoi-tho-du-doi:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-tuoi-tre-dang-gia-bao-nhieu:target ~ .shop-hero .quick-hero__success,
+#mua-nhanh-vu-tru-trong-vo-hat:target ~ .shop-hero .quick-hero__success {
+	display: block;
+}
+
+#mua-nhanh-atomic-habits-thay-doi-ti-hon-hieu-qua-bat-ngo:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-bi-mat-cuong-quoc-an-ninh-mang:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-big-data-du-lieu-lon:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-book-dac-nhan-tam:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-cay-cam-ngot-cua-toi:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-cho-toi-xin-mot-ve-di-tuoi-tho:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-chua-ruoi:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-dac-nhan-tam:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-de-men-phieu-luu-ky-bia-mem:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-de-men-phieu-luu-ky:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-doc-vi-khach-hang:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-dung-giao-no-cho-con-ban:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-e-riches-2-0-lam-giau-tren-mang-bang-cac-cong-cu-web-2-0:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-english-grammar-in-use-ban-5:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-french-for-dummies:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-giao-dich-nhu-mot-phu-thuy-chung-khoan:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-han-tu-chu-han:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-lam-chu-van-may:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-loi-the-bat-cong:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-mat-biec:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-mau-ban:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-muon-kiep-nhan-sinh:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-ngheo:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-nghi-giau-lam-giau:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-sapiens-luoc-su-ve-loai-nguoi:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-song-thong-minh-luc-moi-tien-dong-duoc-chi:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-the-ultimate-japanese-phrasebook:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-thiet-ke-trai-nghiem-khach-hang-thoi-dai-so:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-toi-thay-hoa-vang-tren-co-xanh:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-tu-duy-thiet-ke-lay-nguoi-dung-lam-trung-tam:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-tuoi-tho-du-doi:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-tuoi-tre-dang-gia-bao-nhieu:target ~ .shop-hero .quick-hero__empty,
+#mua-nhanh-vu-tru-trong-vo-hat:target ~ .shop-hero .quick-hero__empty {
+	display: none;
+}
+
+/* Nút trong hero rỗng của trang mua nhanh: xếp ngang, không kéo full chiều rộng */
+.quick-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 20px;
+}
+
+
+/* Trang chưa có sách: ẩn thanh tiến trình để không báo “Hoàn tất” sai */
+.shop-quick-confirm .steps {
+	display: none;
+}
+
+#mua-nhanh-atomic-habits-thay-doi-ti-hon-hieu-qua-bat-ngo:target ~ .shop-body .steps,
+#mua-nhanh-bi-mat-cuong-quoc-an-ninh-mang:target ~ .shop-body .steps,
+#mua-nhanh-big-data-du-lieu-lon:target ~ .shop-body .steps,
+#mua-nhanh-book-dac-nhan-tam:target ~ .shop-body .steps,
+#mua-nhanh-cay-cam-ngot-cua-toi:target ~ .shop-body .steps,
+#mua-nhanh-cho-toi-xin-mot-ve-di-tuoi-tho:target ~ .shop-body .steps,
+#mua-nhanh-chua-ruoi:target ~ .shop-body .steps,
+#mua-nhanh-dac-nhan-tam:target ~ .shop-body .steps,
+#mua-nhanh-de-men-phieu-luu-ky-bia-mem:target ~ .shop-body .steps,
+#mua-nhanh-de-men-phieu-luu-ky:target ~ .shop-body .steps,
+#mua-nhanh-doc-vi-khach-hang:target ~ .shop-body .steps,
+#mua-nhanh-dung-giao-no-cho-con-ban:target ~ .shop-body .steps,
+#mua-nhanh-e-riches-2-0-lam-giau-tren-mang-bang-cac-cong-cu-web-2-0:target ~ .shop-body .steps,
+#mua-nhanh-english-grammar-in-use-ban-5:target ~ .shop-body .steps,
+#mua-nhanh-french-for-dummies:target ~ .shop-body .steps,
+#mua-nhanh-giao-dich-nhu-mot-phu-thuy-chung-khoan:target ~ .shop-body .steps,
+#mua-nhanh-han-tu-chu-han:target ~ .shop-body .steps,
+#mua-nhanh-lam-chu-van-may:target ~ .shop-body .steps,
+#mua-nhanh-loi-the-bat-cong:target ~ .shop-body .steps,
+#mua-nhanh-mat-biec:target ~ .shop-body .steps,
+#mua-nhanh-mau-ban:target ~ .shop-body .steps,
+#mua-nhanh-muon-kiep-nhan-sinh:target ~ .shop-body .steps,
+#mua-nhanh-ngheo:target ~ .shop-body .steps,
+#mua-nhanh-nghi-giau-lam-giau:target ~ .shop-body .steps,
+#mua-nhanh-sapiens-luoc-su-ve-loai-nguoi:target ~ .shop-body .steps,
+#mua-nhanh-song-thong-minh-luc-moi-tien-dong-duoc-chi:target ~ .shop-body .steps,
+#mua-nhanh-the-ultimate-japanese-phrasebook:target ~ .shop-body .steps,
+#mua-nhanh-thiet-ke-trai-nghiem-khach-hang-thoi-dai-so:target ~ .shop-body .steps,
+#mua-nhanh-toi-thay-hoa-vang-tren-co-xanh:target ~ .shop-body .steps,
+#mua-nhanh-tu-duy-thiet-ke-lay-nguoi-dung-lam-trung-tam:target ~ .shop-body .steps,
+#mua-nhanh-tuoi-tho-du-doi:target ~ .shop-body .steps,
+#mua-nhanh-tuoi-tre-dang-gia-bao-nhieu:target ~ .shop-body .steps,
+#mua-nhanh-vu-tru-trong-vo-hat:target ~ .shop-body .steps {
+	display: grid;
+}

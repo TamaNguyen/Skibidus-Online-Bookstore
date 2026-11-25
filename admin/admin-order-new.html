@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<title>Tạo đơn nháp - Quản trị Nhà Sách Skibidus</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Tạo đơn nháp: chọn khách hàng, thêm sách, gửi đề nghị xác nhận và chỉ chốt đơn sau khi khách đồng ý." name="description"/>
+<!-- Trang quản trị không cần cho máy tìm kiếm -->
+<meta content="noindex" name="robots"/>
+<!-- Favicon: dùng chính ảnh logo của thương hiệu -->
+<link href="../assets/images/general/logo.webp" rel="icon" type="image/webp"/>
+<!-- CSS: reset -> base -> components -> layout -> trang -> compat -->
+<link href="../assets/css/reset.css" rel="stylesheet"/>
+<link href="../assets/css/base.css" rel="stylesheet"/>
+<link href="../assets/css/components.css" rel="stylesheet"/>
+<link href="../assets/css/layout.css" rel="stylesheet"/>
+<link href="../assets/css/admin.css" rel="stylesheet"/>
+<link href="../assets/css/admin-data.css" rel="stylesheet"/>
+<link href="../assets/css/animations.css" rel="stylesheet"/>
+<link href="../assets/css/compat.css" rel="stylesheet"/>
+<link href="../assets/css/qol.css" rel="stylesheet"/>
+</head>
+<body class="admin-body">
+<!-- Cho phép người dùng bàn phím nhảy thẳng tới nội dung chính -->
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<input aria-label="Mở / đóng menu quản trị" class="admin-toggle" id="admin-nav" type="checkbox"/>
+<!-- Mỏ neo :target để điều hướng cột bên vẫn hoạt động ở trang này -->
+<span aria-hidden="true" class="admin-target" id="tong-quan"></span>
+<span aria-hidden="true" class="admin-target" id="don-hang"></span>
+<span aria-hidden="true" class="admin-target" id="kho-sach"></span>
+<span aria-hidden="true" class="admin-target" id="khach-hang"></span>
+<span aria-hidden="true" class="admin-target" id="cai-dat"></span>
+<div class="admin">
+<!-- Lớp phủ: bấm ra ngoài để đóng cột điều hướng -->
+<label aria-hidden="true" class="admin-scrim" for="admin-nav"></label>
+<!-- ==================== CỘT ĐIỀU HƯỚNG ==================== -->
+<aside aria-label="Khu vực quản trị" class="admin-sidebar">
+<div class="admin-sidebar__brand">
+<a class="logo" href="./admin-dashboard.html">
+<span aria-hidden="true" class="logo__mark">
+<img alt="" decoding="async" height="96" src="../assets/images/general/logo.webp" width="96"/>
+</span>
+<span class="logo__text">Skibidus</span>
+</a>
+<span class="tag tag--soft">Quản trị</span>
+</div>
+<p class="admin-sidebar__tagline">Không gian vận hành nhà sách</p>
+<nav aria-label="Điều hướng quản trị" class="admin-nav">
+<p class="admin-nav__title">Vận hành</p>
+<ul class="admin-nav__list">
+<li>
+<a class="admin-nav__link" href="./admin-dashboard.html#tong-quan">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect height="7" rx="1.6" width="7" x="3.5" y="3.5"></rect><rect height="5" rx="1.6" width="7" x="13.5" y="3.5"></rect><rect height="9.5" rx="1.6" width="7" x="13.5" y="11"></rect><rect height="7.5" rx="1.6" width="7" x="3.5" y="13"></rect></svg>
+								Tổng quan
+							</a>
+</li>
+<li>
+<!-- Trang này nằm trong mục Đơn hàng nên giữ trạng thái active -->
+<a aria-current="page" class="admin-nav__link admin-nav__link--active" href="./admin-dashboard.html#don-hang">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"></path><path d="M9.5 8.5h5M9.5 12.5h5"></path></svg>
+								Đơn hàng
+								<span class="admin-nav__count">12</span>
+</a>
+</li>
+<li>
+<a class="admin-nav__link" href="./admin-dashboard.html#kho-sach">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 3.5h12v17H6a2 2 0 0 1-2-2z"></path><path d="M8 3.5v17"></path></svg>
+								Kho sách
+								<span class="admin-nav__count admin-nav__count--soft">32</span>
+</a>
+</li>
+<li>
+<a class="admin-nav__link" href="./admin-dashboard.html#khach-hang">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"></circle><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"></path><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M17 14.8c2 .7 3.5 2.6 3.5 5.2"></path></svg>
+								Khách hàng
+								<span class="admin-nav__count admin-nav__count--soft">10k</span>
+</a>
+</li>
+</ul>
+<p class="admin-nav__title admin-nav__title--spaced">Hệ thống</p>
+<ul class="admin-nav__list">
+<li>
+<a class="admin-nav__link" href="./admin-dashboard.html#cai-dat">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 14.6a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-2.9-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H2.9a2 2 0 1 1 0-4h.2A1.7 1.7 0 0 0 4.2 8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3.8a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 2.9 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+								Cài đặt
+							</a>
+</li>
+</ul>
+</nav>
+<div class="admin-sidebar__foot">
+<p class="admin-sidebar__status">
+<span aria-hidden="true" class="admin-sidebar__status-dot"></span>
+<span><strong>Hệ thống ổn định</strong>Cập nhật 09:30 · 21/09/2026</span>
+</p>
+<a class="btn btn--outline btn--sm btn--block" href="../index.html">Xem cửa hàng</a>
+<p class="admin-sidebar__note">© 2026 Skibidus</p>
+</div>
+</aside>
+<div class="admin-main">
+<!-- ==================== THANH TRÊN ==================== -->
+<header class="admin-topbar">
+<label class="admin-burger" for="admin-nav">
+<span class="visually-hidden">Mở / đóng menu quản trị</span>
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</label>
+<form action="#tim-kiem-xong" class="search admin-topbar__search" method="get" role="search">
+<label class="visually-hidden" for="admin-search">Tìm đơn hàng, sách hoặc khách hàng</label>
+<svg aria-hidden="true" class="search__icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input class="search__input" id="admin-search" name="q" placeholder="Tìm đơn hàng, sách, khách hàng..." type="search"/>
+</form>
+<div class="admin-topbar__actions">
+<p class="admin-user">
+<span aria-hidden="true" class="admin-user__avatar"><img alt="" height="38" src="../assets/images/general/admin-avatar.png" width="38" decoding="async"/></span>
+<span aria-hidden="true" class="admin-user__presence"></span>
+<span class="admin-user__info">
+<strong class="admin-user__name">Quản trị A</strong>
+<span class="admin-user__role">Quản trị viên</span>
+</span>
+</p>
+<a class="btn btn--ghost btn--sm" href="#xac-nhan-dang-xuat">Đăng xuất</a>
+</div>
+</header>
+<main class="admin-content" id="main">
+<h1 class="visually-hidden">Tạo đơn nháp</h1>
+<!-- Đăng xuất không thể hoàn tác: bấm lần 1 mở khối xác nhận bên dưới,
+					     bấm “Đăng xuất” lần 2 mới thật sự rời trang. -->
+<div aria-label="Xác nhận đăng xuất" class="confirm" id="xac-nhan-dang-xuat" role="group">
+<p class="confirm__title">Đăng xuất khỏi tài khoản?</p>
+<p class="confirm__text">Bạn sẽ được đưa về trang đăng nhập quản trị. Những thay đổi chưa lưu sẽ bị bỏ.</p>
+<div class="confirm__actions">
+<a class="btn btn--danger btn--sm" href="./login.html">Đăng xuất</a>
+<a class="btn btn--ghost btn--sm" href="#main">Ở lại</a>
+</div>
+</div>
+<!-- ==================== TẠO ĐƠN MỚI ==================== -->
+<div class="admin-view admin-view--tao-don">
+<div class="admin-head">
+<div>
+<p class="eyebrow">Bán hàng · Đơn nháp</p>
+<h2 class="admin-head__title">Tạo đơn nháp</h2>
+<p class="admin-head__desc">Chọn khách hàng, thêm sách rồi gửi đề nghị xác nhận. Khách chưa bị trừ tiền và tồn kho chưa bị giữ cho tới khi khách đồng ý.</p>
+</div>
+<div class="admin-head__actions">
+<a class="btn btn--ghost btn--sm" href="./admin-dashboard.html#don-hang">Quay lại danh sách</a>
+</div>
+</div>
+<div class="admin-callout">
+<span aria-hidden="true" class="admin-callout__icon">
+<svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3 3.5 20h17Z"></path><path d="M12 9v5M12 17.2v.1"></path></svg>
+</span>
+<div>
+<p class="admin-callout__title">Đơn nháp chưa phải đơn chính thức</p>
+<p class="admin-callout__text">Quản trị chỉ lập đề nghị đặt sách. Đơn chỉ chuyển sang <strong>Chờ xử lý</strong> sau khi khách xác nhận qua email, SMS, điện thoại hoặc trực tiếp. Trước thời điểm đó, khách không phải thanh toán và tồn kho không bị trừ.</p>
+</div>
+</div>
+<!-- Sau khi xác nhận, form chuyển sang trang thông báo thành công.
+						     Trang đó hiện popup đúng 5 giây rồi tự quay về danh sách đơn hàng bằng
+						     meta refresh — không cần JavaScript. -->
+<form action="./admin-order-new-success.html" method="get">
+<div class="admin-grid">
+<!-- ---------- Cột trái: khách hàng + sách trong đơn ---------- -->
+<div>
+<div class="panel">
+<div class="panel__head">
+<h3 class="panel__title">1. Khách hàng</h3>
+<p class="panel__hint">Bắt buộc: chọn khách hàng sẽ nhận đề nghị xác nhận</p>
+</div>
+<div class="field-grid">
+<div class="field field--full">
+<label class="field__label" for="don-khach-hang">Khách hàng</label>
+<select class="field__select" id="don-khach-hang" name="khach-hang">
+<option value="">Chọn khách hàng</option>
+<option value="1">Nguyễn Thu Hà — thuha.nguyen@example.com</option>
+<option value="2">Trần Minh Quân — minhquan.tran@example.com</option>
+<option selected="" value="3">Lê Hoàng Anh — hoanganh.le@example.com</option>
+<option value="4">Phạm Bảo Ngọc — baongoc.pham@example.com</option>
+<option value="5">Vũ Đức Thịnh — ducthinh.vu@example.com</option>
+<option value="khach-le">Khách lẻ — không lưu vào danh sách</option>
+</select>
+</div>
+<div class="field">
+<label class="field__label" for="don-dien-thoai">Số điện thoại</label>
+<input class="field__input" id="don-dien-thoai" name="dien-thoai" type="tel" value="0938 765 432"/>
+<p class="field__hint">Chỉ gồm chữ số và dấu cách, từ 9 đến 15 ký tự.</p>
+</div>
+<div class="field">
+<label class="field__label" for="don-tinh-thanh">Tỉnh / Thành phố</label>
+<select class="field__select" id="don-tinh-thanh" name="tinh-thanh">
+<option selected="" value="hcm">TP. Hồ Chí Minh</option>
+<option value="hn">Hà Nội</option>
+<option value="dn">Đà Nẵng</option>
+<option value="hp">Hải Phòng</option>
+<option value="ct">Cần Thơ</option>
+</select>
+</div>
+<div class="field field--full">
+<label class="field__label" for="don-dia-chi">Địa chỉ giao hàng</label>
+<input class="field__input" id="don-dia-chi" name="dia-chi" type="text" value="78 Lê Lợi, Quận 3, TP. Hồ Chí Minh"/>
+</div>
+</div>
+</div>
+<div class="panel">
+<div class="panel__head">
+<h3 class="panel__title">2. Sách trong đơn</h3>
+<p class="panel__hint">Để số lượng bằng 0 nếu không giao tựa đó</p>
+</div>
+<div class="table-wrap">
+<table class="admin-table">
+<caption class="visually-hidden">Danh sách sách đang có trong kho kèm số lượng bán</caption>
+<thead>
+<tr>
+<th scope="col">Tựa sách</th>
+<th scope="col">Tồn kho</th>
+<th scope="col">Đơn giá</th>
+<th scope="col">Số lượng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<div class="cell-book">
+<img alt="Bìa sách Đắc Nhân Tâm" decoding="async" height="2004" loading="lazy" src="../assets/images/books/optimized/book1.jpg.webp" width="1352"/>
+<div>
+<p class="cell-book__title">Đắc Nhân Tâm</p>
+<p class="cell-book__meta">Dale Carnegie</p>
+</div>
+</div>
+</td>
+<td class="admin-table__muted">42 cuốn</td>
+<td class="admin-table__num">89.000đ</td>
+<td><input aria-label="Số lượng Đắc Nhân Tâm" class="field__input order-qty" id="sl-1" inputmode="numeric" max="42" min="0" name="sl-1" step="1" type="number" value="2"/></td>
+</tr>
+<tr>
+<td>
+<div class="cell-book">
+<img alt="Bìa sách Tuổi Trẻ Đáng Giá Bao Nhiêu?" decoding="async" height="2800" loading="lazy" src="../assets/images/books/optimized/book2.jpg.webp" width="2800"/>
+<div>
+<p class="cell-book__title">Tuổi Trẻ Đáng Giá Bao Nhiêu?</p>
+<p class="cell-book__meta">Rosie Nguyễn</p>
+</div>
+</div>
+</td>
+<td class="admin-table__muted">36 cuốn</td>
+<td class="admin-table__num">75.000đ</td>
+<td><input aria-label="Số lượng Tuổi Trẻ Đáng Giá Bao Nhiêu?" class="field__input order-qty" id="sl-2" inputmode="numeric" max="36" min="0" name="sl-2" step="1" type="number" value="1"/></td>
+</tr>
+<tr>
+<td>
+<div class="cell-book">
+<img alt="Bìa sách Cây Cam Ngọt Của Tôi" decoding="async" height="984" loading="lazy" src="../assets/images/books/optimized/book3.jpg.webp" width="663"/>
+<div>
+<p class="cell-book__title">Cây Cam Ngọt Của Tôi</p>
+<p class="cell-book__meta">José Mauro de Vasconcelos</p>
+</div>
+</div>
+</td>
+<td class="admin-table__muted">28 cuốn</td>
+<td class="admin-table__num">89.000đ</td>
+<td><input aria-label="Số lượng Cây Cam Ngọt Của Tôi" class="field__input order-qty" id="sl-3" inputmode="numeric" max="28" min="0" name="sl-3" step="1" type="number" value="0"/></td>
+</tr>
+<tr>
+<td>
+<div class="cell-book">
+<img alt="Bìa sách Sapiens: Lược Sử Loài Người" decoding="async" height="472" loading="lazy" src="../assets/images/books/optimized/book4.jpg.webp" width="304"/>
+<div>
+<p class="cell-book__title">Sapiens: Lược Sử Loài Người</p>
+<p class="cell-book__meta">Yuval Noah Harari</p>
+</div>
+</div>
+</td>
+<td class="admin-table__muted">9 cuốn</td>
+<td class="admin-table__num">299.000đ</td>
+<td><input aria-label="Số lượng Sapiens" class="field__input order-qty" id="sl-4" inputmode="numeric" max="9" min="0" name="sl-4" step="1" type="number" value="0"/></td>
+</tr>
+<tr>
+<td>
+<div class="cell-book">
+<img alt="Bìa sách Atomic Habits" decoding="async" height="600" loading="lazy" src="../assets/images/books/optimized/book6.jpeg.webp" width="600"/>
+<div>
+<p class="cell-book__title">Atomic Habits</p>
+<p class="cell-book__meta">James Clear</p>
+</div>
+</div>
+</td>
+<td class="admin-table__muted">4 cuốn</td>
+<td class="admin-table__num">151.200đ</td>
+<td><input aria-label="Số lượng Atomic Habits" class="field__input order-qty" id="sl-5" inputmode="numeric" max="4" min="0" name="sl-5" step="1" type="number" value="0"/></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="panel__foot">
+<p>Tổng cộng 3 cuốn trong đơn nháp. Số lượng vượt quá tồn kho sẽ không được gửi đi; tồn kho chỉ bị trừ sau khi khách xác nhận.</p>
+</div>
+</div>
+</div>
+<!-- ---------- Cột phải: xác nhận + thanh toán + tổng tiền ---------- -->
+<div>
+<div class="panel">
+<div class="panel__head">
+<h3 class="panel__title">3. Gửi khách xác nhận</h3>
+<p class="panel__hint">Đơn chỉ chính thức sau khi khách đồng ý</p>
+</div>
+<div class="field">
+<p class="field__label">Kênh gửi đề nghị</p>
+<div class="field__options">
+<label class="field__radio-label" for="kenh-email"><input checked="" class="field__radio" id="kenh-email" name="kenh-xac-nhan" type="radio" value="email"/> Email</label>
+<label class="field__radio-label" for="kenh-sms"><input class="field__radio" id="kenh-sms" name="kenh-xac-nhan" type="radio" value="sms"/> SMS</label>
+<label class="field__radio-label" for="kenh-dien-thoai"><input class="field__radio" id="kenh-dien-thoai" name="kenh-xac-nhan" type="radio" value="dien-thoai"/> Gọi điện</label>
+<label class="field__radio-label" for="kenh-truc-tiep"><input class="field__radio" id="kenh-truc-tiep" name="kenh-xac-nhan" type="radio" value="truc-tiep"/> Trực tiếp</label>
+</div>
+<p class="field__hint">Khách nhận được nội dung đơn, tổng tiền dự kiến và cách đổi phương thức thanh toán trước khi đồng ý.</p>
+</div>
+<div class="field">
+<label class="field__label" for="don-han-xac-nhan">Thời hạn xác nhận</label>
+<select class="field__select" id="don-han-xac-nhan" name="han-xac-nhan">
+<option value="24">24 giờ</option>
+<option selected="" value="48">48 giờ</option>
+<option value="72">72 giờ</option>
+</select>
+<p class="field__hint">Quá hạn, đơn nháp tự hết hiệu lực và không ảnh hưởng tới tồn kho.</p>
+</div>
+<div class="consent-preview">
+<p class="consent-preview__label">Nội dung gửi khách</p>
+<p class="consent-preview__text">Xin chào Lê Hoàng Anh, Nhà Sách Skibidus đã chuẩn bị đơn nháp <strong>#SKB-1025</strong> gồm <strong>3 cuốn</strong>. Tổng tiền dự kiến <strong>273.000đ</strong>; số tiền có thể đổi nếu bạn chọn phương thức thanh toán khác.</p>
+<p class="consent-preview__meta">Vui lòng xác nhận trong 48 giờ. Bạn có thể đổi địa chỉ, phương thức thanh toán hoặc từ chối đơn mà không mất phí.</p>
+</div>
+<div class="panel__foot">
+<p>Đơn đang ở trạng thái <strong>Nháp</strong>. Chưa trừ tồn kho và chưa ghi nhận thanh toán.</p>
+</div>
+</div>
+<div class="panel">
+<div class="panel__head">
+<h3 class="panel__title">4. Thanh toán &amp; vận chuyển</h3>
+<p class="panel__hint">Khách quyết định khi xác nhận</p>
+</div>
+<div class="field">
+<p class="field__label">Gợi ý phương thức thanh toán</p>
+<div class="field__options">
+<label class="field__radio-label" for="ptt-khach-chon"><input checked="" class="field__radio" id="ptt-khach-chon" name="thanh-toan" type="radio" value="khach-chon"/> Khách chọn khi xác nhận</label>
+<label class="field__radio-label" for="ptt-cod"><input class="field__radio" id="ptt-cod" name="thanh-toan" type="radio" value="cod"/> COD — trả khi nhận</label>
+<label class="field__radio-label" for="ptt-chuyen-khoan"><input class="field__radio" id="ptt-chuyen-khoan" name="thanh-toan" type="radio" value="chuyen-khoan"/> Chuyển khoản sau xác nhận</label>
+<label class="field__radio-label" for="ptt-vi-dien-tu"><input class="field__radio" id="ptt-vi-dien-tu" name="thanh-toan" type="radio" value="vi-dien-tu"/> Ví điện tử sau xác nhận</label>
+</div>
+<p class="field__hint">Đây chỉ là gợi ý. Quản trị không thu tiền trước và khách có thể đổi phương thức khi xác nhận.</p>
+</div>
+<div class="field">
+<p class="field__label">Phí vận chuyển dự kiến</p>
+<div class="field__options">
+<label class="field__radio-label" for="ship-30k"><input checked="" class="field__radio" id="ship-30k" name="phi-van-chuyen" type="radio" value="30k"/> 30.000đ</label>
+<label class="field__radio-label" for="ship-0"><input class="field__radio" id="ship-0" name="phi-van-chuyen" type="radio" value="0"/> Miễn phí</label>
+</div>
+</div>
+<div class="field">
+<label class="field__label" for="don-ngay-giao">Ngày giao dự kiến sau xác nhận</label>
+<input class="field__input" id="don-ngay-giao" name="ngay-giao" type="date" value="2026-09-28"/>
+</div>
+</div>
+<div class="panel">
+<div class="panel__head">
+<h3 class="panel__title">5. Tổng tiền dự kiến</h3>
+<p class="panel__hint">Chưa thu tiền — chỉ để khách xem trước</p>
+</div>
+<!-- Số tiền viết sẵn theo đúng số lượng ở bảng bên trái:
+										     2 × 89.000đ + 1 × 75.000đ = 253.000đ, cộng 30.000đ ship,
+										     trừ 10.000đ mã SACH10 = 273.000đ -->
+<dl class="order-sum">
+<div class="order-sum__row">
+<dt>Tạm tính</dt>
+<dd>253.000đ</dd>
+</div>
+<div class="order-sum__row">
+<dt>Phí vận chuyển dự kiến</dt>
+<dd>30.000đ</dd>
+</div>
+<div class="order-sum__row order-sum__row--minus">
+<dt>Giảm giá</dt>
+<dd>− 10.000đ</dd>
+</div>
+<div class="order-sum__row order-sum__row--total">
+<dt>Tổng tiền dự kiến</dt>
+<dd>273.000đ</dd>
+</div>
+</dl>
+<div class="field">
+<label class="field__label" for="don-ma-giam-gia">Mã giảm giá</label>
+<input autocomplete="off" class="field__input" id="don-ma-giam-gia" name="ma-giam-gia" placeholder="Ví dụ: SACH10" type="text"/>
+<p class="field__hint">Mã SACH10 giảm thêm 10.000đ cho đơn hàng này.</p>
+</div>
+<div class="field">
+<label class="field__label" for="don-tong-tien">Tổng tiền dự kiến</label>
+<input class="field__input field__input--money" id="don-tong-tien" inputmode="numeric" name="tong-tien" type="text" value="273.000"/>
+<p class="field__hint">Khách thanh toán sau khi xác nhận. Số tiền có thể đổi nếu khách chọn phương thức khác.</p>
+</div>
+<div class="field">
+<label class="field__label" for="don-ghi-chu">Ghi chú nội bộ</label>
+<textarea class="field__textarea" id="don-ghi-chu" name="ghi-chu" placeholder="Chỉ nhân viên nhìn thấy nội dung này." rows="3"></textarea>
+</div>
+<div class="panel__foot">
+<p>Khi khách xác nhận, đơn chuyển sang <strong>Chờ xử lý</strong> và tồn kho mới bị trừ.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="form-actions">
+<a class="btn btn--primary" href="#xac-nhan-tao-don">Tạo đơn nháp &amp; gửi xác nhận</a>
+<a class="btn btn--ghost" href="./admin-dashboard.html#don-hang">Huỷ</a>
+</div>
+<!-- Bước 2 của “Tạo đơn nháp”: bấm lần 1 mở khối này, bấm lần 2 mới thật sự làm. -->
+<div aria-label="Tạo đơn nháp này?" class="confirm" id="xac-nhan-tao-don" role="group">
+<p class="confirm__title">Tạo đơn nháp và gửi khách xác nhận?</p>
+<p class="confirm__text">Đơn sẽ được lưu ở trạng thái Nháp và gửi đề nghị xác nhận qua email. Khách chưa bị trừ tiền, tồn kho chưa bị giữ.</p>
+<div class="confirm__actions">
+<button class="btn btn--primary btn--sm" type="submit">Xác nhận tạo đơn nháp</button>
+<a class="btn btn--ghost btn--sm" href="#main">Huỷ</a>
+</div>
+</div>
+</form>
+<p class="admin-notice" id="tim-kiem-xong" tabindex="-1">Chức năng tìm kiếm sẽ hiện kết quả tại đây. Bạn có thể tìm theo mã đơn, tên sách hoặc tên khách hàng.</p>
+</div>
+</main>
+<!-- ==================== CHÂN TRANG QUẢN TRỊ ==================== -->
+<footer class="admin-footer">
+<p>© 2026 Nhà Sách Skibidus</p>
+</footer>
+</div>
+</div>
+<script defer="" src="../assets/js/format-number.js"></script>
+</body>
+</html>

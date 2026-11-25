@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<title>Trang cá nhân - Nhà Sách Skibidus</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Trang cá nhân tại Nhà Sách Skibidus: cập nhật họ tên, email, số điện thoại, địa chỉ nhận hàng và đổi mật khẩu." name="description"/>
+<!-- Favicon: dùng chính ảnh logo của thương hiệu -->
+<link href="../assets/images/general/logo.webp" rel="icon" type="image/webp"/>
+<!-- CSS: reset -> base -> components -> layout -> trang -> compat -->
+<link href="../assets/css/reset.css" rel="stylesheet"/>
+<link href="../assets/css/base.css" rel="stylesheet"/>
+<link href="../assets/css/components.css" rel="stylesheet"/>
+<link href="../assets/css/layout.css" rel="stylesheet"/>
+<link href="../assets/css/profile.css" rel="stylesheet"/>
+<link href="../assets/css/animations.css" rel="stylesheet"/>
+<link href="../assets/css/compat.css" rel="stylesheet"/>
+<link href="../assets/css/qol.css" rel="stylesheet"/>
+<!-- Mạng xã hội: khi ai chia sẻ link, Facebook/Zalo lấy các thẻ này -->
+<meta content="website" property="og:type"/>
+<meta content="Nhà Sách Skibidus" property="og:site_name"/>
+<meta content="Trang cá nhân - Nhà Sách Skibidus" property="og:title"/>
+<meta content="Trang cá nhân tại Nhà Sách Skibidus: cập nhật họ tên, email, số điện thoại, địa chỉ nhận hàng và đổi mật khẩu." property="og:description"/>
+<meta content="https://nhasachskibidus.vn/assets/images/general/logo.webp" property="og:image"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#c8892b" name="theme-color"/>
+</head>
+<body>
+<!-- Cho phép người dùng bàn phím nhảy thẳng tới nội dung chính -->
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<!-- ==================== HEADER ==================== -->
+<header class="site-header">
+<div class="container site-header__inner">
+<a class="logo" href="index-da-dang-nhap.html">
+<span aria-hidden="true" class="logo__mark">
+<img alt="" decoding="async" height="96" src="../assets/images/general/logo.webp" width="96"/>
+</span>
+<span class="logo__text">Nhà Sách <strong>Skibidus</strong></span>
+</a>
+<input class="nav-toggle" id="nav-toggle" type="checkbox"/>
+<label class="nav-toggle__label" for="nav-toggle">
+<span class="visually-hidden">Mở / đóng menu</span>
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</label>
+<nav aria-label="Điều hướng chính" class="main-nav">
+<ul class="main-nav__list">
+<li><a class="main-nav__link" href="index-da-dang-nhap.html#hero">Trang chủ</a></li>
+<li><a class="main-nav__link" href="noi-bat-da-dang-nhap.html">Sách mới</a></li>
+<li><a class="main-nav__link" href="the-loai-da-dang-nhap.html">Thể loại</a></li>
+<li><a class="main-nav__link" href="khuyen-mai-da-dang-nhap.html">Khuyến mãi</a></li>
+<li><a class="main-nav__link" href="danh-gia-da-dang-nhap.html">Đánh giá</a></li>
+<li><a class="main-nav__link" href="contact-da-dang-nhap.html">Liên hệ</a></li>
+</ul>
+</nav>
+<div class="header-actions">
+<form action="search-da-dang-nhap.html" class="search" method="get" role="search">
+<label class="visually-hidden" for="site-search">Tìm kiếm sách</label>
+<button aria-label="Tìm kiếm" class="search__icon" type="submit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+<input class="search__input" id="site-search" name="q" placeholder="Tên sách, tác giả..." type="search"/>
+</form>
+<a aria-label="Giỏ hàng, đang có 4 sản phẩm" class="cart" href="cart-da-dang-nhap.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2l2-8H6"></path><circle cx="9.5" cy="19" r="1.4"></circle><circle cx="16.5" cy="19" r="1.4"></circle></svg>
+<span aria-hidden="true" class="cart__count">4</span>
+</a>
+<!-- Menu tài khoản: bấm icon hiện dropdown (CSS, không cần JavaScript) -->
+<div class="account-menu">
+<input class="account-menu__toggle" id="account-menu-toggle" type="checkbox"/>
+<label class="account-menu__btn" for="account-menu-toggle">
+<span class="visually-hidden">Tài khoản của Nguyễn Văn A</span>
+<img alt="" class="account-menu__avatar" decoding="async" height="40" src="../assets/images/general/user-avatar/user-avatar.png" width="40"/>
+</label>
+<div class="account-menu__dropdown">
+<p class="account-menu__hello">Xin chào, <strong>Nguyễn Văn A</strong></p>
+<ul class="account-menu__list">
+<li><a href="profile-da-dang-nhap.html">Trang cá nhân</a></li>
+<li><a href="orders-da-dang-nhap.html">Lịch sử mua hàng</a></li>
+<li><a href="don-cho-xu-ly-da-dang-nhap.html">Đơn chờ xử lý</a></li>
+<li><a href="#xac-nhan-dang-xuat-khach">Đăng xuất</a></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main id="main">
+<!-- Thông báo chung: hiện bằng CSS :target, không cần JavaScript -->
+<div class="container">
+<p class="notice notice--success notice--toast" id="da-luu-avatar" role="status" tabindex="-1">Đã cập nhật ảnh đại diện mới.<a aria-label="Đóng thông báo" class="notice__close" href="#anh-dai-dien">×</a></p>
+<p class="notice notice--success notice--toast" id="da-luu-ho-so" role="status" tabindex="-1">Đã lưu thông tin cá nhân của bạn.<a aria-label="Đóng thông báo" class="notice__close" href="#ho-so">×</a></p>
+<p class="notice notice--success notice--toast" id="da-doi-mat-khau" role="status" tabindex="-1">Đã cập nhật mật khẩu. Hãy dùng mật khẩu mới ở lần đăng nhập tiếp theo.<a aria-label="Đóng thông báo" class="notice__close" href="#bao-mat">×</a></p>
+<p class="notice" id="chua-san-hang" tabindex="-1">Trang này đang được xây dựng.</p>
+</div>
+<!-- ==================== TRANG CÁ NHÂN ==================== -->
+<section aria-labelledby="profile-title" class="profile-page">
+<div class="container">
+<header class="profile-masthead">
+<div class="profile-masthead__copy">
+<p class="eyebrow">Thư viện cá nhân</p>
+<h1 class="profile-masthead__title" id="profile-title">Nguyễn Văn A</h1>
+<p class="profile-masthead__lead">Quản lý thông tin nhận sách, bảo mật tài khoản và xem lại hành trình đọc của bạn.</p>
+<ul class="profile-masthead__chips">
+<li class="tag tag--muted">Hạng Vàng</li>
+<li class="tag tag--done">Đang hoạt động</li>
+<li>Thành viên từ 03/2025</li>
+<li>8 cuốn đã đọc</li>
+</ul>
+</div>
+<div class="profile-masthead__actions">
+<a class="btn btn--primary" href="orders-da-dang-nhap.html">Lịch sử mua hàng</a>
+<a class="btn btn--outline" href="don-cho-xu-ly-da-dang-nhap.html">Đơn đang xử lý</a>
+</div>
+</header>
+<div class="profile-layout">
+<aside aria-label="Thông tin tài khoản" class="profile-sidebar">
+<article aria-label="Thẻ độc giả của Nguyễn Văn A" class="reader-card">
+<div class="reader-card__top">
+<span class="reader-card__brand">Skibidus <span>/ Thẻ độc giả</span></span>
+<span class="reader-card__tier">Hạng Vàng</span>
+</div>
+<div class="reader-card__identity">
+<img alt="Ảnh đại diện của Nguyễn Văn A" class="reader-card__avatar" decoding="async" height="96" src="../assets/images/general/user-avatar/user-avatar.png" width="96"/>
+<div>
+<p class="reader-card__label">Chủ thẻ</p>
+<p class="reader-card__name">Nguyễn Văn A</p>
+<p class="reader-card__email">nguyenvana@example.com</p>
+</div>
+</div>
+<dl class="reader-card__meta">
+<div>
+<dt>Thành viên từ</dt>
+<dd>03/2025</dd>
+</div>
+<div>
+<dt>Trạng thái</dt>
+<dd><span aria-hidden="true" class="reader-card__dot"></span> Đang hoạt động</dd>
+</div>
+</dl>
+<div aria-hidden="true" class="reader-card__barcode"></div>
+<p class="reader-card__foot"><span>SKB · Member card</span><span>2026</span></p>
+</article>
+<nav aria-label="Mục hồ sơ" class="profile-nav">
+<a href="#hoat-dong"><span aria-hidden="true" class="profile-nav__index">01</span><span>Đơn hàng gần đây</span></a>
+<a href="#ho-so"><span aria-hidden="true" class="profile-nav__index">02</span><span>Thông tin cá nhân</span></a>
+<a href="#bao-mat"><span aria-hidden="true" class="profile-nav__index">03</span><span>Mật khẩu &amp; bảo mật</span></a>
+<a class="profile-nav__logout" href="#xac-nhan-dang-xuat-khach"><span aria-hidden="true" class="profile-nav__index">→</span><span>Đăng xuất</span></a>
+</nav>
+<div class="profile-help">
+<p class="profile-help__title">Cần thay đổi địa chỉ giao?</p>
+<p>Cập nhật ở mục thông tin cá nhân. Nếu cần hỗ trợ, đội ngũ Skibidus luôn ở đây.</p>
+<a href="contact-da-dang-nhap.html">Liên hệ hỗ trợ <span aria-hidden="true">→</span></a>
+</div>
+</aside>
+<div class="profile-main">
+<dl aria-label="Thống kê tài khoản" class="profile-metrics">
+<div class="profile-metrics__item">
+<dt>Đơn hàng</dt>
+<dd>3</dd>
+</div>
+<div class="profile-metrics__item">
+<dt>Tổng chi tiêu</dt>
+<dd>750.200<span>đ</span></dd>
+</div>
+<div class="profile-metrics__item">
+<dt>Sách đã mua</dt>
+<dd>8</dd>
+</div>
+</dl>
+<section aria-labelledby="recent-title" class="profile-section" id="hoat-dong">
+<header class="profile-section__head">
+<p aria-hidden="true" class="profile-section__index">01</p>
+<div class="profile-section__heading">
+<h2 class="profile-section__title" id="recent-title">Đơn hàng gần đây</h2>
+<p class="profile-section__desc">Theo dõi đơn sách mới nhất của bạn.</p>
+</div>
+<a class="profile-section__link" href="orders-da-dang-nhap.html">Xem tất cả <span aria-hidden="true">→</span></a>
+</header>
+<article aria-labelledby="recent-code" class="recent-order">
+<div class="recent-order__summary">
+<div aria-hidden="true" class="recent-order__covers">
+<img alt="" decoding="async" height="2004" loading="lazy" src="../assets/images/books/optimized/book1.jpg.webp" width="1352"/>
+<img alt="" decoding="async" height="2800" loading="lazy" src="../assets/images/books/optimized/book2.jpg.webp" width="2800"/>
+<img alt="" decoding="async" height="984" loading="lazy" src="../assets/images/books/optimized/book3.jpg.webp" width="663"/>
+<span class="recent-order__more">+1</span>
+</div>
+<div>
+<h3 class="recent-order__code" id="recent-code"><a href="order-detail-da-dang-nhap.html">#SKB-2026-0841</a></h3>
+<p class="recent-order__meta">Đặt ngày 08/10/2026 · 4 sản phẩm</p>
+</div>
+</div>
+<p class="recent-order__status"><span aria-hidden="true"></span>Chờ xác nhận</p>
+<p class="recent-order__total"><span>Tổng cộng</span><strong>332.000đ</strong></p>
+<a class="btn btn--outline btn--sm" href="order-detail-da-dang-nhap.html">Xem chi tiết</a>
+</article>
+</section>
+<section aria-labelledby="info-title" class="profile-section" id="ho-so">
+<header class="profile-section__head">
+<p aria-hidden="true" class="profile-section__index">02</p>
+<div class="profile-section__heading">
+<h2 class="profile-section__title" id="info-title">Thông tin cá nhân</h2>
+<p class="profile-section__desc">Thông tin này xuất hiện trên hoá đơn và được dùng để giao sách.</p>
+</div>
+</header>
+<form action="#da-luu-avatar" class="profile-avatar" method="get">
+<fieldset class="profile-avatar__fieldset" id="anh-dai-dien">
+<legend class="profile-form__label">Ảnh đại diện</legend>
+<p class="profile-form__note">Chọn ảnh của riêng bạn từ máy. Sau khi xác nhận, ảnh mới sẽ hiển thị trên thẻ độc giả và menu tài khoản.</p>
+<div class="profile-avatar__uploader">
+<div class="profile-avatar__frame">
+<img alt="Ảnh đại diện hiện tại của Nguyễn Văn A" decoding="async" height="160" src="../assets/images/general/user-avatar/user-avatar.png" width="160"/>
+<span class="profile-avatar__frame-badge">Ảnh hiện tại</span>
+</div>
+<div class="profile-avatar__controls">
+<p class="profile-avatar__current-label">Ảnh đang dùng:<strong>user-avatar.png</strong></p>
+<div class="profile-avatar__buttons">
+<input accept="image/jpeg,image/png,image/webp" aria-describedby="avatar-hint" class="visually-hidden profile-avatar__file" id="avatar-file" name="avatar-file" required="" type="file"/>
+<label class="btn btn--outline profile-avatar__upload-btn" for="avatar-file">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4"></path><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+											Chọn ảnh từ máy
+										</label>
+<button class="btn btn--primary" type="submit">Xác nhận ảnh đại diện</button>
+</div>
+<p class="profile-form__note" id="avatar-hint">Hỗ trợ JPG, PNG, WebP. Kích thước tối đa 2 MB, nên dùng ảnh vuông.</p>
+</div>
+</div>
+</fieldset>
+</form>
+<form action="#da-luu-ho-so" autocomplete="on" class="profile-form" method="get">
+<div class="profile-form__grid">
+<div class="profile-form__field">
+<label class="profile-form__label" for="ho-ten">Họ và tên</label>
+<input autocomplete="name" class="profile-form__input" id="ho-ten" name="ho-ten" type="text" value="Nguyễn Văn A"/>
+</div>
+<div class="profile-form__field">
+<label class="profile-form__label" for="email">Email</label>
+<input autocomplete="email" class="profile-form__input" id="email" name="email" type="email" value="nguyenvana@example.com"/>
+</div>
+<div class="profile-form__field">
+<label class="profile-form__label" for="sdt">Số điện thoại</label>
+<input autocomplete="tel" class="profile-form__input" id="sdt" name="sdt" type="tel" value="0901 234 567"/>
+</div>
+<div class="profile-form__field">
+<label class="profile-form__label" for="ngay-sinh">Ngày sinh</label>
+<input autocomplete="bday" class="profile-form__input" id="ngay-sinh" name="ngay-sinh" type="date" value="2000-01-15"/>
+</div>
+<div class="profile-form__field profile-form__field--full">
+<label class="profile-form__label" for="dia-chi">Địa chỉ nhận hàng</label>
+<input autocomplete="street-address" class="profile-form__input" id="dia-chi" name="dia-chi" type="text" value="123 Đường Sách, P. Bến Thành, TP. Hồ Chí Minh"/>
+</div>
+</div>
+<div class="profile-form__foot">
+<p class="profile-form__note">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect height="9" rx="2" width="14" x="5" y="11"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+											Thông tin chỉ dùng để giao sách và xuất hoá đơn.
+										</p>
+<button class="btn btn--primary" type="submit">Lưu thay đổi</button>
+</div>
+</form>
+</section>
+<section aria-labelledby="security-title" class="profile-section" id="bao-mat">
+<header class="profile-section__head">
+<p aria-hidden="true" class="profile-section__index">03</p>
+<div class="profile-section__heading">
+<h2 class="profile-section__title" id="security-title">Mật khẩu &amp; bảo mật</h2>
+<p class="profile-section__desc">Đổi mật khẩu định kỳ để bảo vệ tài khoản và đơn hàng của bạn.</p>
+</div>
+</header>
+<form action="#da-doi-mat-khau" autocomplete="on" class="profile-form" method="get">
+<div class="profile-form__grid">
+<div class="profile-form__field profile-form__field--full">
+<label class="profile-form__label" for="mk-hien-tai">Mật khẩu hiện tại</label>
+<input autocomplete="current-password" class="profile-form__input" id="mk-hien-tai" name="mk-hien-tai" type="password"/>
+</div>
+<div class="profile-form__field">
+<label class="profile-form__label" for="mk-moi">Mật khẩu mới</label>
+<input autocomplete="new-password" class="profile-form__input" id="mk-moi" name="mk-moi" type="password"/>
+</div>
+<div class="profile-form__field">
+<label class="profile-form__label" for="mk-xac-nhan">Xác nhận mật khẩu mới</label>
+<input autocomplete="new-password" class="profile-form__input" id="mk-xac-nhan" name="mk-xac-nhan" type="password"/>
+</div>
+</div>
+<div class="profile-form__foot">
+<p class="profile-form__note">Mật khẩu mới cần ít nhất 6 ký tự.</p>
+<button class="btn btn--primary" type="submit">Cập nhật mật khẩu</button>
+</div>
+</form>
+</section>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer" id="contact">
+<div class="container site-footer__inner">
+<div class="site-footer__col site-footer__col--brand">
+<a class="logo logo--footer" href="index-da-dang-nhap.html#hero">
+<span aria-hidden="true" class="logo__mark">
+<img alt="" decoding="async" height="96" src="../assets/images/general/logo.webp" width="96"/>
+</span>
+<span class="logo__text">Nhà Sách <strong>Skibidus</strong></span>
+</a>
+<p class="site-footer__about">Nhà Sách Skibidus — nơi hội tụ tri thức và những trào lưu đọc sách bất tận. Sứ mệnh của chúng tôi là mang đến sách chất lượng, khơi gợi niềm vui khám phá mỗi ngày cho thế hệ trẻ.</p>
+<ul class="social">
+<li>
+<a aria-label="Facebook" class="social__link" href="#chua-san-hang">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-2.8h-2.8V9.5c0-.9.3-1.5 1.5-1.5h1.5V5.5c-.3 0-1.3-.1-2.3-.1-2.3 0-3.7 1.3-3.7 3.8v2.1H8v2.8h2.5V21"></path></svg>
+</a>
+</li>
+<li>
+<a aria-label="Instagram" class="social__link" href="#chua-san-hang">
+<svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect height="17" rx="5" width="17" x="3.5" y="3.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="16.8" cy="7.2" r="1"></circle></svg>
+</a>
+</li>
+<li>
+<a aria-label="YouTube" class="social__link" href="#chua-san-hang">
+<svg fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="12" rx="4" width="18" x="3" y="6"></rect><path d="m11 9.6 4 2.4-4 2.4Z"></path></svg>
+</a>
+</li>
+</ul>
+</div>
+<nav aria-label="Liên kết về chúng tôi" class="site-footer__col">
+<h2 class="site-footer__title">Về chúng tôi</h2>
+<ul class="site-footer__links">
+<li><a href="gioi-thieu-da-dang-nhap.html">Giới thiệu</a></li>
+<li><a href="tuyen-dung-da-dang-nhap.html">Tuyển dụng</a></li>
+<li><a href="tin-tuc-da-dang-nhap.html">Tin tức</a></li>
+<li><a href="hop-tac-da-dang-nhap.html">Hợp tác</a></li>
+</ul>
+</nav>
+<nav aria-label="Liên kết hỗ trợ" class="site-footer__col">
+<h2 class="site-footer__title">Hỗ trợ</h2>
+<ul class="site-footer__links">
+<li><a href="chinh-sach-doi-tra-da-dang-nhap.html">Chính sách đổi trả</a></li>
+<li><a href="chinh-sach-van-chuyen-da-dang-nhap.html">Chính sách vận chuyển</a></li>
+<li><a href="contact-da-dang-nhap.html#faq">Câu hỏi thường gặp</a></li>
+<li><a href="bao-mat-thong-tin-da-dang-nhap.html">Bảo mật thông tin</a></li>
+</ul>
+</nav>
+<div class="site-footer__col">
+<h2 class="site-footer__title">Liên hệ</h2>
+<address class="site-footer__contact">
+<span>123 Đường Sách, Phường Bến Thành, TP. Hồ Chí Minh</span>
+<a href="tel:+84901234567">0901 234 567</a>
+<a href="mailto:hotro@nhasachskibidus.vn">hotro@nhasachskibidus.vn</a>
+</address>
+<h3 class="site-footer__title site-footer__title--sm">Phương thức thanh toán</h3>
+<ul class="payments">
+<li class="payments__item">Visa</li>
+<li class="payments__item">Mastercard</li>
+<li class="payments__item">COD</li>
+</ul>
+</div>
+</div>
+<div class="site-footer__bottom">
+<div class="container site-footer__bottom-inner">
+<p class="site-footer__copy">© 2026 Nhà Sách Skibidus. Bảo lưu mọi quyền.</p>
+<ul class="legal">
+<li><a href="dieu-khoan-su-dung-da-dang-nhap.html">Điều khoản sử dụng</a></li>
+<li><a href="bao-mat-thong-tin-da-dang-nhap.html">Chính sách bảo mật</a></li>
+</ul>
+</div>
+</div>
+</footer>
+<!-- Xác nhận đăng xuất khách: hiện pop-up nhờ CSS :target -->
+<div aria-label="Xác nhận đăng xuất" class="confirm" id="xac-nhan-dang-xuat-khach" role="group">
+<p class="confirm__title">Đăng xuất khỏi tài khoản?</p>
+<p class="confirm__text">Bạn sẽ được đưa về trang chủ. Thông tin đơn hàng và giỏ hàng của bạn vẫn được giữ nguyên.</p>
+<div class="confirm__actions">
+<a class="btn btn--danger btn--sm" href="../index.html#da-dang-xuat-khach">Đăng xuất</a>
+<a class="btn btn--ghost btn--sm" href="#main">Ở lại</a>
+</div>
+</div>
+</body>
+</html>
