@@ -1,0 +1,383 @@
+﻿<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<title>Tin Tức - Nhà Sách Skibidus</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Bản tin Nhà Sách Skibidus: tin sự kiện và ưu đãi, bài viết chọn sách theo chủ đề, bảng xếp hạng đọc nhiều và bản tin ngắn cập nhật mỗi tuần." name="description"/>
+<!-- Favicon: dùng chính ảnh logo của thương hiệu -->
+<link href="/assets/images/general/logo.webp" rel="icon" type="image/webp"/>
+<!-- CSS: reset -> base -> components -> layout -> trang -> compat -->
+<link href="/assets/css/reset.css" rel="stylesheet"/>
+<link href="/assets/css/base.css" rel="stylesheet"/>
+<link href="/assets/css/components.css" rel="stylesheet"/>
+<link href="/assets/css/layout.css" rel="stylesheet"/>
+<!-- Dùng lại khối .newsletter + .confirm 2 bước từ home.css
+		     (giống cách info/danh-gia.html, info/khuyen-mai.html nạp home.css) -->
+<link href="/assets/css/home.css" rel="stylesheet"/>
+<link href="/assets/css/tin-tuc.css" rel="stylesheet"/>
+<link href="/assets/css/animations.css" rel="stylesheet"/>
+<link href="/assets/css/compat.css" rel="stylesheet"/>
+<link href="/assets/css/qol.css" rel="stylesheet"/>
+<!-- Mạng xã hội: khi ai chia sẻ link, Facebook/Zalo lấy các thẻ này -->
+<meta content="website" property="og:type"/>
+<meta content="Nhà Sách Skibidus" property="og:site_name"/>
+<meta content="Tin Tức - Nhà Sách Skibidus" property="og:title"/>
+<meta content="Bản tin Nhà Sách Skibidus: tin sự kiện và ưu đãi, bài viết chọn sách theo chủ đề, bảng xếp hạng đọc nhiều và bản tin ngắn cập nhật mỗi tuần." property="og:description"/>
+<meta content="https://nhasachskibidus.vn/assets/images/general/logo.webp" property="og:image"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#c8892b" name="theme-color"/>
+</head>
+<body>
+<!-- Cho phép người dùng bàn phím nhảy thẳng tới nội dung chính -->
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<!-- ==================== HEADER ==================== -->
+<header class="site-header">
+<div class="container site-header__inner">
+<a class="logo" href="/">
+<span aria-hidden="true" class="logo__mark">
+<img alt="" decoding="async" height="96" src="/assets/images/general/logo.webp" width="96"/>
+</span>
+<span class="logo__text">Nhà Sách <strong>Skibidus</strong></span>
+</a>
+<input class="nav-toggle" id="nav-toggle" type="checkbox"/>
+<label class="nav-toggle__label" for="nav-toggle">
+<span class="visually-hidden">Mở / đóng menu</span>
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</label>
+<nav aria-label="Điều hướng chính" class="main-nav">
+<ul class="main-nav__list">
+<li><a class="main-nav__link" href="/">Trang chủ</a></li>
+<li><a class="main-nav__link" href="/featured">Sách mới</a></li>
+<li><a class="main-nav__link" href="/categories">Thể loại</a></li>
+<li><a class="main-nav__link" href="/info/khuyen-mai">Khuyến mãi</a></li>
+<li><a class="main-nav__link" href="/info/danh-gia">Đánh giá</a></li>
+<li><a class="main-nav__link" href="/info/contact">Liên hệ</a></li>
+</ul>
+</nav>
+<div class="header-actions">
+<form action="/search" class="search" method="get" role="search">
+<label class="visually-hidden" for="site-search">Tìm kiếm sách</label>
+<button aria-label="Tìm kiếm" class="search__icon" type="submit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+<input class="search__input" id="site-search" name="q" placeholder="Tên sách, tác giả..." type="search"/>
+</form>
+<a aria-label="Giỏ hàng — đăng nhập để mua sách" class="cart" href="#yeu-cau-dang-nhap">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2l2-8H6"></path><circle cx="9.5" cy="19" r="1.4"></circle><circle cx="16.5" cy="19" r="1.4"></circle></svg>
+<span aria-hidden="true" class="cart__count">4</span>
+</a>
+<a class="btn btn--outline btn--sm" href="/account/login">Đăng nhập</a>
+</div>
+</div>
+</header>
+<main id="main">
+<!-- Đường dẫn tới trang đang xem -->
+<nav aria-label="Đường dẫn" class="breadcrumb">
+<div class="container">
+<ol class="breadcrumb__list">
+<li><a href="/">Trang chủ</a></li>
+<li aria-current="page">Tin tức</li>
+</ol>
+</div>
+</nav>
+<!-- ==================== TIN NỔI BẬT ==================== -->
+<section aria-labelledby="tin-noi-bat" class="section">
+<div class="container">
+<div class="section__head">
+<p class="eyebrow">Tin tức</p>
+<h1 class="section__title section__title--accent" id="tin-noi-bat">Bản tin nhà sách</h1>
+<p class="section__desc">Sự kiện, ưu đãi và những bài viết chọn sách của ban biên tập — cập nhật vào mỗi thứ Hai. Bấm “Đọc tiếp” ngay trong thẻ để mở toàn bộ bài mà không cần rời trang.</p>
+</div>
+<!-- Bài viết đứng đầu trang -->
+<article class="news-lead">
+<div class="news-lead__media">
+<span class="tag tag--soft">Sự kiện</span>
+<img alt="Banner Tuần lễ đọc sách mùa thu tại Nhà Sách Skibidus" class="news-photo" decoding="async" height="452" src="/assets/images/promo.jpeg" width="678"/>
+</div>
+<div class="news-lead__body">
+<p class="news-lead__meta">
+<time datetime="2026-10-12">12/10/2026</time>
+<span class="news-lead__topic">Sự kiện</span>
+<span>5 phút đọc</span>
+</p>
+<h2 class="news-lead__title">Tuần lễ đọc sách mùa thu: giảm đến 30% và 200 tựa mới về kệ</h2>
+<p class="news-lead__excerpt">Từ nay đến hết 31/10, toàn bộ kinh nghiệm chọn sách của chúng tôi được gói trong một tuần lễ: mã giảm 30% cho đơn đầu tiên, hơn 200 tựa sách mới nhập kho và một góc đọc ngoài trời ngay trước cửa hàng số 123 Đường Sách.</p>
+<details class="news-lead__more">
+<summary>Đọc tiếp</summary>
+<p>Khách đến cửa hàng trong ba ngày 12, 13 và 14/10 sẽ được tặng bookmark in tay cho mỗi đơn từ 150.000đ. Các buổi giao lưu tác giả diễn ra vào 9 giờ sáng thứ Bảy hằng tuần, chỗ ngồi đăng ký trước qua ô nhận bản tin phía dưới trang.</p>
+<p>Nếu bạn không tiện tới cửa hàng, ưu đãi vẫn áp dụng đầy đủ khi mua online — nhớ dán mã <strong>TR3TSAHUR!</strong> ở bước thanh toán trong giỏ hàng.</p>
+</details>
+<div class="news-lead__actions">
+<a class="btn btn--primary btn--sm" href="./khuyen-mai.html">Xem ưu đãi Tuần lễ đọc sách</a>
+<a class="btn btn--outline btn--sm" href="#bai-viet-moi">Bài viết mới nhất</a>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- ==================== BÀI VIẾT MỚI ==================== -->
+<section aria-labelledby="bai-viet-moi" class="section section--alt">
+<div class="container">
+<div class="section__head">
+<p class="eyebrow">Chọn sách</p>
+<h2 class="section__title" id="bai-viet-moi">Bài viết mới nhất</h2>
+<p class="section__desc">Sáu bài viết của ban biên tập trong tháng 10 — nhắc lại ngắn gọn ngay trên thẻ, muốn đọc hết thì bấm “Đọc tiếp”.</p>
+</div>
+<ul class="news-grid">
+<li class="news-card">
+<div class="news-card__media">
+<img alt="Bìa sách Atomic Habits: Thay Đổi Tí Hon, Hiệu Quả Bất Ngờ của tác giả James Clear" class="news-photo" decoding="async" height="600" loading="lazy" src="/assets/images/books/optimized/book6.jpeg.webp" width="600"/>
+</div>
+<div class="news-card__body">
+<p class="news-card__meta">
+<time datetime="2026-10-11">11/10/2026</time>
+<span class="news-card__topic">Kỹ năng sống</span>
+</p>
+<h3 class="news-card__title">Atomic Habits bản tiếng Việt tái bản: có gì mới?</h3>
+<p class="news-card__excerpt">Bản in mới giữ nguyên nội dung nhưng đổi giấy nhẹ hơn 40 gam, dễ cầm một tay — và giá chỉ nhích thêm 6.000đ.</p>
+<details class="news-card__more">
+<summary>Đọc tiếp</summary>
+<p>Những ai đã mua bản cũ không cần mua lại; hai bản dùng chung một hệ thống đánh số chương. Bản mới về kệ từ 10/10, số lượng giới hạn 300 cuốn trong đợt đầu.</p>
+</details>
+</div>
+</li>
+<li class="news-card">
+<div class="news-card__media">
+<img alt="Bìa sách Mắt Biếc của tác giả Nguyễn Nhật Ánh" class="news-photo" decoding="async" height="1231" loading="lazy" src="/assets/images/books/optimized/book7.jpg.webp" width="781"/>
+</div>
+<div class="news-card__body">
+<p class="news-card__meta">
+<time datetime="2026-10-09">09/10/2026</time>
+<span class="news-card__topic">Văn học</span>
+</p>
+<h3 class="news-card__title">5 cuốn văn học nên đọc trước khi xem phim chuyển thể</h3>
+<p class="news-card__excerpt">Đọc sách trước để thấy đạo diễn đã cắt bỏ gì — và vì sao đoạn kết trên màn ảnh luôn khác một chút so với trang giấy.</p>
+<details class="news-card__more">
+<summary>Đọc tiếp</summary>
+<p>Danh sách bắt đầu với Mắt Biếc, tiếp theo là Cây Cam Ngọt Của Tôi và Cho Tôi Xin Một Vé Đi Tuổi Thơ. Cả ba đều nằm trong bộ sưu tập văn học của trang Sách nổi bật.</p>
+</details>
+</div>
+</li>
+<li class="news-card">
+<div class="news-card__media">
+<img alt="Bìa sách Cho Tôi Xin Một Vé Đi Tuổi Thơ của tác giả Nguyễn Nhật Ánh" class="news-photo" decoding="async" height="508" loading="lazy" src="/assets/images/books/optimized/book8.jpg.webp" width="300"/>
+</div>
+<div class="news-card__body">
+<p class="news-card__meta">
+<time datetime="2026-10-07">07/10/2026</time>
+<span class="news-card__topic">Tác giả</span>
+</p>
+<h3 class="news-card__title">Nguyễn Nhật Ánh và mùa sách cuối năm</h3>
+<p class="news-card__excerpt">Ba tựa mới của tác giả sẽ về kệ trong tháng 11, kèm bản in kỷ niệm 30 năm sự nghiệp viết cho bạn đọc đặt trước.</p>
+<details class="news-card__more">
+<summary>Đọc tiếp</summary>
+<p>Đặt trước từ hôm nay để nhận bookmark ký tên bản giới hạn. Những cuốn trong bộ xếp hàng đọc nhiều nhất suốt nhiều năm vẫn giữ giá cũ trong suốt Tuần lễ đọc sách.</p>
+</details>
+</div>
+</li>
+<li class="news-card">
+<div class="news-card__media">
+<img alt="Bìa sách Big Data - Dữ Liệu Lớn của tác giả Bernard Marr" class="news-photo" decoding="async" height="472" loading="lazy" src="/assets/images/books/optimized/book22.jpg.webp" width="304"/>
+</div>
+<div class="news-card__body">
+<p class="news-card__meta">
+<time datetime="2026-10-05">05/10/2026</time>
+<span class="news-card__topic">Công nghệ</span>
+</p>
+<h3 class="news-card__title">Dữ liệu lớn dạy gì cho một nhà sách online?</h3>
+<p class="news-card__excerpt">Chúng tôi đọc gì từ 12.400 lượt xem mỗi tuần: thời điểm đọc, thể loại lên ngôi và vì sao thứ Hai luôn là ngày bận rộn nhất.</p>
+<details class="news-card__more">
+<summary>Đọc tiếp</summary>
+<p>64% lượt xem đến từ điện thoại sau 21 giờ, và mỗi mười người tìm “kỹ năng sống” thì có ba người rời đi sau khi xem đúng một thẻ sách. Câu trả lời của chúng tôi: rút gọn trang chi tiết, đặt giá lên đầu.</p>
+</details>
+</div>
+</li>
+<li class="news-card">
+<div class="news-card__media">
+<img alt="Bìa sách Giao Dịch Như Một Phù Thủy Chứng Khoán của tác giả Mark Minervini" class="news-photo" decoding="async" height="300" loading="lazy" src="/assets/images/books/optimized/book9.jpg.webp" width="200"/>
+</div>
+<div class="news-card__body">
+<p class="news-card__meta">
+<time datetime="2026-10-03">03/10/2026</time>
+<span class="news-card__topic">Kinh tế</span>
+</p>
+<h3 class="news-card__title">Người mới bắt đầu nên đọc gì về chứng khoán?</h3>
+<p class="news-card__excerpt">Ba cuốn theo thứ tự từ nền tảng đến thực chiến, đỡ cho bạn mua phải cuốn toàn thuật ngữ không hiểu nổi.</p>
+<details class="news-card__more">
+<summary>Đọc tiếp</summary>
+<p>Bắt đầu bằng Lợi Thế Bất Công để nắm tư duy tài chính, đọc Nghĩ Giàu &amp; Làm Giàu cho phần tâm lý, rồi mới tới Giao Dịch Như Một Phù Thủy Chứng Khoán cho phần kỹ năng. Cả ba đang giảm 20% trong tuần này.</p>
+</details>
+</div>
+</li>
+<li class="news-card">
+<div class="news-card__media">
+<img alt="Bìa sách Đắc Nhân Tâm của tác giả Dale Carnegie" class="news-photo" decoding="async" height="2004" loading="lazy" src="/assets/images/books/optimized/book1.jpg.webp" width="1352"/>
+</div>
+<div class="news-card__body">
+<p class="news-card__meta">
+<time datetime="2026-10-01">01/10/2026</time>
+<span class="news-card__topic">Tin nhà sách</span>
+</p>
+<h3 class="news-card__title"><a href="/featured">Mở trang Sách nổi bật: những cuốn nào được chọn?</a></h3>
+<p class="news-card__excerpt">Trang tuyển chọn mới gom lại bảng xếp hạng đọc nhiều, lựa chọn của biên tập và các đầu sách giảm giá sâu vào đúng một chỗ.</p>
+<details class="news-card__more">
+<summary>Đọc tiếp</summary>
+<p>Đứng đầu trang là lựa chọn của biên tập cho tuần này, tiếp theo là Top 5 được đọc nhiều nhất và sáu tựa giảm giá sâu. Trang được cập nhật vào sáng thứ Hai hằng tuần.</p>
+</details>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<!-- ==================== BẢN TIN NGẮN ==================== -->
+<section aria-labelledby="ban-tin-ngan" class="section">
+<div class="container">
+<div class="section__head section__head--row">
+<div>
+<p class="eyebrow">Cập nhật</p>
+<h2 class="section__title" id="ban-tin-ngan">Bản tin ngắn</h2>
+</div>
+<a class="btn btn--outline btn--sm" href="/featured">Xem Sách nổi bật</a>
+</div>
+<ul class="brief-list">
+<li class="brief-item">
+<time class="brief-item__date" datetime="2026-10-12">12/10/2026</time>
+<p class="brief-item__text">Bảng xếp hạng đọc nhiều tuần 41 đã chốt: <a href="../featured/noi-bat.html#top-5-tuan">Mắt Biếc vươn lên dẫn đầu</a>, Sapiens tụt một bậc.</p>
+</li>
+<li class="brief-item">
+<time class="brief-item__date" datetime="2026-10-10">10/10/2026</time>
+<p class="brief-item__text">Mã <strong>TR3TSAHUR!</strong> được gia hạn tới 31/10 — <a href="./khuyen-mai.html">xem điều kiện áp dụng</a>.</p>
+</li>
+<li class="brief-item">
+<time class="brief-item__date" datetime="2026-10-08">08/10/2026</time>
+<p class="brief-item__text">Sách ngoại ngữ giảm thêm 15% cho đơn từ 2 cuốn, áp dụng cả online và tại quầy.</p>
+</li>
+<li class="brief-item">
+<time class="brief-item__date" datetime="2026-10-05">05/10/2026</time>
+<p class="brief-item__text">Hơn 200 tựa sách mới vừa về kệ — <a href="/categories">danh mục thể loại</a> đã được cập nhật đầy đủ.</p>
+</li>
+<li class="brief-item">
+<time class="brief-item__date" datetime="2026-10-01">01/10/2026</time>
+<p class="brief-item__text">Chấm điểm tháng 9: nhà sách đạt 4,7/5 từ 1.204 lượt <a href="./danh-gia.html">đánh giá của bạn đọc</a>.</p>
+</li>
+</ul>
+</div>
+</section>
+<!-- ==================== NHẬN BẢN TIN ==================== -->
+<section class="section section--alt" id="newsletter">
+<div class="container">
+<div class="newsletter">
+<div class="newsletter__content">
+<p class="eyebrow">Bản tin</p>
+<h2 class="newsletter__title">Nhận tin tức mỗi tuần</h2>
+<p class="newsletter__desc">Một email mỗi thứ Hai: bài viết chọn sách, bảng xếp hạng đọc nhiều và mã giảm giá đang diễn ra — không spam, huỷ bất cứ lúc nào.</p>
+</div>
+<form action="#da-dang-ky" class="newsletter__form" id="newsletter-form" method="get">
+<label class="visually-hidden" for="newsletter-email">Email của bạn</label>
+<input autocomplete="email" class="newsletter__input" id="newsletter-email" name="email" placeholder="Email của bạn" type="email"/>
+<a class="btn btn--primary" href="#xac-nhan-dang-ky">Đăng ký</a>
+</form>
+<p class="notice notice--success" id="da-dang-ky" tabindex="-1">Cảm ơn bạn đã đăng ký bản tin! Chúng tôi sẽ gửi tin tức nhà sách mỗi thứ Hai tới địa chỉ của bạn.</p>
+</div>
+<!-- Bước 2 của “Đăng ký”: bấm lần 1 mở khối này, bấm lần 2 mới thật sự làm. -->
+<div aria-label="Đăng ký nhận bản tin?" class="confirm" id="xac-nhan-dang-ky" role="group">
+<p class="confirm__title">Đăng ký nhận bản tin?</p>
+<p class="confirm__text">Email của bạn sẽ được thêm vào danh sách nhận bản tin nhà sách mỗi tuần.</p>
+<div class="confirm__actions">
+<button class="btn btn--primary btn--sm" form="newsletter-form" type="submit">Xác nhận đăng ký</button>
+<a class="btn btn--ghost btn--sm" href="#main">Huỷ</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer" id="contact">
+<div class="container site-footer__inner">
+<div class="site-footer__col site-footer__col--brand">
+<a class="logo logo--footer" href="/#hero">
+<span aria-hidden="true" class="logo__mark">
+<img alt="" decoding="async" height="96" src="/assets/images/general/logo.webp" width="96"/>
+</span>
+<span class="logo__text">Nhà Sách <strong>Skibidus</strong></span>
+</a>
+<p class="site-footer__about">Nhà Sách Skibidus — nơi hội tụ tri thức và những trào lưu đọc sách bất tận. Sứ mệnh của chúng tôi là mang đến sách chất lượng, khơi gợi niềm vui khám phá mỗi ngày cho thế hệ trẻ.</p>
+<ul class="social">
+<li>
+<a aria-label="Facebook" class="social__link" href="./contact.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-2.8h-2.8V9.5c0-.9.3-1.5 1.5-1.5h1.5V5.5c-.3 0-1.3-.1-2.3-.1-2.3 0-3.7 1.3-3.7 3.8v2.1H8v2.8h2.5V21"></path></svg>
+</a>
+</li>
+<li>
+<a aria-label="Instagram" class="social__link" href="./contact.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect height="17" rx="5" width="17" x="3.5" y="3.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="16.8" cy="7.2" r="1"></circle></svg>
+</a>
+</li>
+<li>
+<a aria-label="YouTube" class="social__link" href="./contact.html">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect height="12" rx="4" width="18" x="3" y="6"></rect><path d="m11 9.6 4 2.4-4 2.4Z"></path></svg>
+</a>
+</li>
+</ul>
+</div>
+<nav aria-label="Liên kết về chúng tôi" class="site-footer__col">
+<h2 class="site-footer__title">Về chúng tôi</h2>
+<ul class="site-footer__links">
+<li><a href="/info/gioi-thieu">Giới thiệu</a></li>
+<li><a href="/info/tuyen-dung">Tuyển dụng</a></li>
+<li><a aria-current="page" href="/info/tin-tuc">Tin tức</a></li>
+<li><a href="/info/hop-tac">Hợp tác</a></li>
+</ul>
+</nav>
+<nav aria-label="Liên kết hỗ trợ" class="site-footer__col">
+<h2 class="site-footer__title">Hỗ trợ</h2>
+<ul class="site-footer__links">
+<li><a href="/info/chinh-sach-doi-tra">Chính sách đổi trả</a></li>
+<li><a href="/info/chinh-sach-van-chuyen">Chính sách vận chuyển</a></li>
+<li><a href="/info/contact#faq">Câu hỏi thường gặp</a></li>
+<li><a href="/info/bao-mat-thong-tin">Bảo mật thông tin</a></li>
+</ul>
+</nav>
+<div class="site-footer__col">
+<h2 class="site-footer__title">Liên hệ</h2>
+<address class="site-footer__contact">
+<span>123 Đường Sách, Phường Bến Thành, TP. Hồ Chí Minh</span>
+<a href="tel:+84901234567">0901 234 567</a>
+<a href="mailto:hotro@nhasachskibidus.vn">hotro@nhasachskibidus.vn</a>
+</address>
+<h3 class="site-footer__title site-footer__title--sm">Phương thức thanh toán</h3>
+<ul class="payments">
+<li class="payments__item">Visa</li>
+<li class="payments__item">Mastercard</li>
+<li class="payments__item">COD</li>
+</ul>
+</div>
+</div>
+<div class="site-footer__bottom">
+<div class="container site-footer__bottom-inner">
+<p class="site-footer__copy">© 2026 Nhà Sách Skibidus. Bảo lưu mọi quyền.</p>
+<ul class="legal">
+<li><a href="/info/dieu-khoan-su-dung">Điều khoản sử dụng</a></li>
+<li><a href="/info/bao-mat-thong-tin">Chính sách bảo mật</a></li>
+</ul>
+</div>
+</div>
+</footer>
+<!-- ==================== POP-UP YÊU CẦU ĐĂNG NHẬP ====================
+		     Khách chưa đăng nhập bấm giỏ hàng hoặc nút mua sách thì khối này
+		     hiện lên nhờ CSS :target — không cần JavaScript. -->
+<div aria-labelledby="login-required-title" aria-modal="true" class="login-required" id="yeu-cau-dang-nhap" role="dialog">
+<a aria-label="Đóng cửa sổ" class="login-required__scrim" href="#main"></a>
+<div class="login-required__card">
+<span aria-hidden="true" class="login-required__icon"><svg aria-hidden="true" fill="none" height="32" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" width="32"><rect height="9" rx="2" width="14" x="5" y="11"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
+<h2 class="login-required__title" id="login-required-title">Vui lòng đăng nhập</h2>
+<p class="login-required__text">Tính năng này dành cho thành viên. Đăng nhập hoặc tạo tài khoản miễn phí để mua sách, lưu giỏ hàng và theo dõi đơn hàng.</p>
+<div class="login-required__actions">
+<a class="btn btn--primary" href="/account/login">Đăng nhập</a>
+<a class="btn btn--outline" href="/account/register">Tạo tài khoản</a>
+<a class="btn btn--ghost" href="#main">Đóng</a>
+</div>
+</div>
+</div>
+</body>
+</html>

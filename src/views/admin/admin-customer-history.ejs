@@ -1,0 +1,315 @@
+﻿<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<title>Lịch sử mua hàng · Nguyễn Thu Hà - Quản trị Nhà Sách Skibidus</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Lịch sử mua hàng của khách hàng Nguyễn Thu Hà trong hệ thống quản trị Nhà Sách Skibidus." name="description"/>
+<!-- Trang quản trị không cần cho máy tìm kiếm -->
+<meta content="noindex" name="robots"/>
+<!-- Favicon: dùng chính ảnh logo của thương hiệu -->
+<link href="/assets/images/general/logo.webp" rel="icon" type="image/webp"/>
+<!-- CSS: reset -> base -> components -> layout -> trang -> compat -->
+<link href="/assets/css/reset.css" rel="stylesheet"/>
+<link href="/assets/css/base.css" rel="stylesheet"/>
+<link href="/assets/css/components.css" rel="stylesheet"/>
+<link href="/assets/css/layout.css" rel="stylesheet"/>
+<link href="/assets/css/admin.css" rel="stylesheet"/>
+<link href="/assets/css/admin-data.css" rel="stylesheet"/>
+<link href="/assets/css/animations.css" rel="stylesheet"/>
+<link href="/assets/css/compat.css" rel="stylesheet"/>
+<link href="/assets/css/qol.css" rel="stylesheet"/>
+</head>
+<body class="admin-body">
+<!-- Cho phép người dùng bàn phím nhảy thẳng tới nội dung chính -->
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<input aria-label="Mở / đóng menu quản trị" class="admin-toggle" id="admin-nav" type="checkbox"/>
+<!-- Mỏ neo cho pop-up xác nhận: phải nằm ngoài .admin để :target
+		     giữ nguyên nội dung trang trong lúc pop-up mở. -->
+<span aria-hidden="true" class="admin-target" id="xac-nhan-doi-trang-thai"></span>
+<span aria-hidden="true" class="admin-target" id="xac-nhan-dang-xuat"></span>
+<div class="admin">
+<!-- Lớp phủ: bấm ra ngoài để đóng cột điều hướng -->
+<label aria-hidden="true" class="admin-scrim" for="admin-nav"></label>
+<!-- ==================== CỘT ĐIỀU HƯỚNG ==================== -->
+<aside aria-label="Khu vực quản trị" class="admin-sidebar">
+<div class="admin-sidebar__brand">
+<a class="logo" href="./admin-dashboard.html">
+<span aria-hidden="true" class="logo__mark">
+<img alt="" decoding="async" height="96" src="/assets/images/general/logo.webp" width="96"/>
+</span>
+<span class="logo__text">Skibidus</span>
+</a>
+<span class="tag tag--soft">Quản trị</span>
+</div>
+<p class="admin-sidebar__tagline">Không gian vận hành nhà sách</p>
+<nav aria-label="Điều hướng quản trị" class="admin-nav">
+<p class="admin-nav__title">Vận hành</p>
+<ul class="admin-nav__list">
+<li>
+<a class="admin-nav__link" href="./admin-dashboard.html#tong-quan">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect height="7" rx="1.6" width="7" x="3.5" y="3.5"></rect><rect height="5" rx="1.6" width="7" x="13.5" y="3.5"></rect><rect height="9.5" rx="1.6" width="7" x="13.5" y="11"></rect><rect height="7.5" rx="1.6" width="7" x="3.5" y="13"></rect></svg>
+								Tổng quan
+							</a>
+</li>
+<li>
+<a class="admin-nav__link" href="./admin-dashboard.html#don-hang">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"></path><path d="M9.5 8.5h5M9.5 12.5h5"></path></svg>
+								Đơn hàng
+								<span class="admin-nav__count">12</span>
+</a>
+</li>
+<li>
+<a class="admin-nav__link" href="./admin-dashboard.html#kho-sach">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 3.5h12v17H6a2 2 0 0 1-2-2z"></path><path d="M8 3.5v17"></path></svg>
+								Kho sách
+								<span class="admin-nav__count admin-nav__count--soft">32</span>
+</a>
+</li>
+<li>
+<!-- Trang này nằm trong mục Khách hàng nên giữ trạng thái active -->
+<a aria-current="page" class="admin-nav__link admin-nav__link--active" href="./admin-dashboard.html#khach-hang">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"></circle><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"></path><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M17 14.8c2 .7 3.5 2.6 3.5 5.2"></path></svg>
+								Khách hàng
+								<span class="admin-nav__count admin-nav__count--soft">10k</span>
+</a>
+</li>
+</ul>
+<p class="admin-nav__title admin-nav__title--spaced">Hệ thống</p>
+<ul class="admin-nav__list">
+<li>
+<a class="admin-nav__link" href="./admin-dashboard.html#cai-dat">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 14.6a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-2.9-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H2.9a2 2 0 1 1 0-4h.2A1.7 1.7 0 0 0 4.2 8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3.8a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 2.9 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+								Cài đặt
+							</a>
+</li>
+</ul>
+</nav>
+<div class="admin-sidebar__foot">
+<p class="admin-sidebar__status">
+<span aria-hidden="true" class="admin-sidebar__status-dot"></span>
+<span><strong>Hệ thống ổn định</strong>Cập nhật 09:30 · 21/09/2026</span>
+</p>
+<a class="btn btn--outline btn--sm btn--block" href="/">Xem cửa hàng</a>
+<p class="admin-sidebar__note">© 2026 Skibidus</p>
+</div>
+</aside>
+<div class="admin-main">
+<!-- ==================== THANH TRÊN ==================== -->
+<header class="admin-topbar">
+<label class="admin-burger" for="admin-nav">
+<span class="visually-hidden">Mở / đóng menu quản trị</span>
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</label>
+<form action="#tim-kiem-xong" class="search admin-topbar__search" method="get" role="search">
+<label class="visually-hidden" for="admin-search">Tìm đơn hàng, sách hoặc khách hàng</label>
+<button aria-label="Tìm kiếm" class="search__icon" type="submit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+<input class="search__input" id="admin-search" name="q" placeholder="Tìm đơn hàng, sách, khách hàng..." type="search"/>
+</form>
+<div class="admin-topbar__actions">
+<p class="admin-user">
+<span aria-hidden="true" class="admin-user__avatar"><img alt="" height="38" src="/assets/images/general/admin-avatar.png" width="38" decoding="async"/></span>
+<span aria-hidden="true" class="admin-user__presence"></span>
+<span class="admin-user__info">
+<strong class="admin-user__name">Quản trị A</strong>
+<span class="admin-user__role">Quản trị viên</span>
+</span>
+</p>
+<a class="btn btn--ghost btn--sm" href="#xac-nhan-dang-xuat">Đăng xuất</a>
+</div>
+</header>
+<main class="admin-content" id="main">
+<h1 class="visually-hidden">Lịch sử mua hàng của Nguyễn Thu Hà</h1>
+<!-- Thông báo chung: hiện bằng CSS :target, không cần JavaScript -->
+<div class="container">
+<p class="admin-notice" id="loc-lich-su" tabindex="-1">Đang lọc lịch sử mua hàng của <strong>Nguyễn Thu Hà</strong> theo khoảng thời gian và trạng thái bạn chọn.</p>
+<p class="admin-notice" id="tim-kiem-xong" tabindex="-1">Chức năng tìm kiếm sẽ hiện kết quả tại đây. Bạn có thể tìm theo mã đơn hoặc tên sách.</p>
+<p class="admin-notice" id="lich-su-trang-1" role="status" tabindex="-1">Đang hiển thị trang 1: 8 đơn gần nhất của Nguyễn Thu Hà.</p>
+<p class="admin-notice" id="lich-su-trang-2" role="status" tabindex="-1">Đã chuyển sang trang 2: hiển thị 6 đơn còn lại của Nguyễn Thu Hà.</p>
+<!-- Thay đổi trạng thái tài khoản: xác nhận 2 bước, hiện bằng CSS :target -->
+<p class="admin-notice admin-notice--toast admin-notice--da-khoa-user" id="da-khoa-user" role="status" tabindex="-1">Đã <strong>khóa tài khoản Nguyễn Thu Hà</strong>: cô ấy không đăng nhập và đặt đơn mới cho tới khi quản trị mở khóa lại. 14 đơn cũ vẫn giữ nguyên.<a aria-label="Đóng thông báo" class="admin-notice__close" href="#main">×</a></p>
+<p class="admin-notice admin-notice--toast admin-notice--da-mo-user" id="da-mo-user" role="status" tabindex="-1">Đã <strong>mở khóa tài khoản Nguyễn Thu Hà</strong>: cô ấy có thể đăng nhập lại và đặt đơn mới.<a aria-label="Đóng thông báo" class="admin-notice__close" href="#main">×</a></p>
+</div>
+<!-- ==================== LỊCH SỬ MUA HÀNG ==================== -->
+<div class="admin-view admin-view--lich-su-khach">
+<div class="admin-head">
+<div>
+<p class="eyebrow">Khách hàng · Nguyễn Thu Hà</p>
+<h2 class="admin-head__title">Lịch sử mua hàng</h2>
+<p class="admin-head__desc">Toàn bộ <strong>14 đơn</strong> của Nguyễn Thu Hà, đơn mới nhất nằm trên cùng. Đây là bản mẫu cho mọi khách: chọn khách ở bộ lọc bên dưới.</p>
+</div>
+<div class="admin-head__actions">
+<a class="btn btn--ghost btn--sm" href="./admin-dashboard.html#khach-hang">Quay lại bảng Khách hàng</a>
+</div>
+</div>
+<!-- Hồ sơ nhanh của khách đang xem -->
+<div class="panel" id="kh-nguyen-thu-ha">
+<div class="panel__head">
+<h3 class="panel__title">Khách đang xem</h3>
+<p class="panel__hint">Hạng thành viên và trạng thái tài khoản</p>
+</div>
+<div class="customer-brief">
+<span aria-hidden="true" class="admin-user__avatar"><img alt="" height="38" src="/assets/images/general/customer-avatar/optimized/customer-avatar-1.webp" width="38" decoding="async"/></span>
+<div class="customer-brief__id">
+<strong class="admin-user__name">Nguyễn Thu Hà</strong>
+<span class="customer-brief__meta">
+<span>thuha.nguyen@example.com</span>
+<span>0901 234 567</span>
+<span>Tham gia 03/2025</span>
+</span>
+</div>
+<dl class="customer-brief__stats">
+<div><dt>Tổng đơn</dt><dd>14</dd></div>
+<div><dt>Tổng chi</dt><dd>3.482.000đ</dd></div>
+</dl>
+<p class="customer-brief__tags">
+<span class="member-rank member-rank--vang">Hạng Vàng</span>
+<span class="tag tag--done">Đang hoạt động</span>
+</p>
+<div class="customer-brief__actions">
+<a class="btn btn--outline btn--sm" href="#xac-nhan-doi-trang-thai">Thay đổi trạng thái</a>
+<a class="btn btn--ghost btn--sm" href="./admin-customer-detail.html">Xem chi tiết</a>
+</div>
+</div>
+</div>
+<!-- Lọc nhanh: khoảng ngày + trạng thái -->
+<form action="#loc-lich-su" class="filter-bar" method="get">
+<div class="field">
+<label class="field__label">Khách hàng<select class="field__select" name="khach">
+<option selected="" value="kh-nguyen-thu-ha">Nguyễn Thu Hà (14 đơn)</option>
+</select></label>
+</div>
+<div class="field">
+<label class="field__label">Từ ngày<input class="field__input" name="tu-ngay" type="date" value="2026-08-01"/></label>
+</div>
+<div class="field">
+<label class="field__label">Đến ngày<input class="field__input" name="den-ngay" type="date" value="2026-09-21"/></label>
+</div>
+<div class="field">
+<label class="field__label">Trạng thái<select class="field__select" name="trang-thai">
+<option value="">Mọi trạng thái</option>
+<option value="wait">Chờ xử lý</option>
+<option value="ship">Đang giao</option>
+<option value="done">Hoàn thành</option>
+<option value="cancel">Đã hủy</option>
+</select></label>
+</div>
+<button class="btn btn--primary btn--sm" type="submit">Xem lịch sử</button>
+</form>
+<!-- Bảng lịch sử: một khách, nhiều đơn -->
+<div class="table-wrap table-wrap--lich-su-khach">
+<table class="admin-table">
+<caption class="visually-hidden">Toàn bộ đơn hàng của Nguyễn Thu Hà</caption>
+<thead>
+<tr>
+<th scope="col">Mã đơn</th>
+<th scope="col">Ngày đặt</th>
+<th scope="col">Sách trong đơn</th>
+<th scope="col">Tổng tiền</th>
+<th scope="col">Trạng thái</th>
+<th scope="col">Thao tác</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="admin-table__strong">#SKB-1024</td>
+<td class="admin-table__muted">21/09/2026</td>
+<td>Đắc Nhân Tâm × 2 · Mắt Biếc × 1</td>
+<td class="admin-table__num">267.000đ</td>
+<td><span class="tag tag--done">Hoàn thành</span></td>
+<td><a class="admin-table__link" href="./admin-order-detail.html">Chi tiết</a></td>
+</tr>
+<tr>
+<td class="admin-table__strong">#SKB-1016</td>
+<td class="admin-table__muted">14/09/2026</td>
+<td>Atomic Habits × 1</td>
+<td class="admin-table__num">151.200đ</td>
+<td><span class="tag tag--ship">Đang giao</span></td>
+<td><a class="admin-table__link" href="./admin-order-detail.html">Chi tiết</a></td>
+</tr>
+<tr>
+<td class="admin-table__strong">#SKB-1012</td>
+<td class="admin-table__muted">09/09/2026</td>
+<td>Sapiens: Lược Sử Về Loài Người × 1</td>
+<td class="admin-table__num">196.000đ</td>
+<td><span class="tag tag--done">Hoàn thành</span></td>
+<td><a class="admin-table__link" href="./admin-order-detail.html">Chi tiết</a></td>
+</tr>
+<tr>
+<td class="admin-table__strong">#SKB-1008</td>
+<td class="admin-table__muted">02/09/2026</td>
+<td>Cây Cam Ngọt Của Tôi × 1</td>
+<td class="admin-table__num">89.000đ</td>
+<td><span class="tag tag--done">Hoàn thành</span></td>
+<td><a class="admin-table__link" href="./admin-order-detail.html">Chi tiết</a></td>
+</tr>
+<tr>
+<td class="admin-table__strong">#SKB-1003</td>
+<td class="admin-table__muted">27/08/2026</td>
+<td>Tuổi Trẻ Đáng Giá Bao Nhiêu? × 2</td>
+<td class="admin-table__num">150.000đ</td>
+<td><span class="tag tag--done">Hoàn thành</span></td>
+<td><a class="admin-table__link" href="./admin-order-detail.html">Chi tiết</a></td>
+</tr>
+<tr>
+<td class="admin-table__strong">#SKB-0998</td>
+<td class="admin-table__muted">18/08/2026</td>
+<td>Nghĩ Giàu &amp; Làm Giàu × 1 · Đắc Nhân Tâm × 1</td>
+<td class="admin-table__num">185.000đ</td>
+<td><span class="tag tag--done">Hoàn thành</span></td>
+<td><a class="admin-table__link" href="./admin-order-detail.html">Chi tiết</a></td>
+</tr>
+<tr>
+<td class="admin-table__strong">#SKB-0991</td>
+<td class="admin-table__muted">08/08/2026</td>
+<td>Mắt Biếc × 1</td>
+<td class="admin-table__num">89.000đ</td>
+<td><span class="tag tag--cancel">Đã hủy</span></td>
+<td><a class="admin-table__link" href="./admin-order-detail.html">Chi tiết</a></td>
+</tr>
+<tr>
+<td class="admin-table__strong">#SKB-0985</td>
+<td class="admin-table__muted">01/08/2026</td>
+<td>Cho Tôi Xin Một Vé Đi Tuổi Thơ × 1 · Atomic Habits × 1</td>
+<td class="admin-table__num">229.200đ</td>
+<td><span class="tag tag--done">Hoàn thành</span></td>
+<td><a class="admin-table__link" href="./admin-order-detail.html">Chi tiết</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-note">Hiển thị 8 đơn gần nhất trong tổng số 14 đơn của Nguyễn Thu Hà · Tổng chi 3.482.000đ.</p>
+<nav aria-label="Phân trang lịch sử mua hàng" class="pagination">
+<p class="pagination__info">Hiển thị 1 – 8 trong 14 đơn hàng</p>
+<a aria-current="page" class="pagination__link" href="#lich-su-trang-1">1</a>
+<a class="pagination__link" href="#lich-su-trang-2">2</a>
+</nav>
+<!-- Khối xác nhận: hiện lên thành popup nhờ CSS :target (components.css) -->
+<div aria-label="Thay đổi trạng thái tài khoản?" class="confirm confirm--xac-nhan-doi-trang-thai" role="group">
+<p class="confirm__title">Thay đổi trạng thái tài khoản?</p>
+<p class="confirm__text">Khách bị <strong>khóa</strong> sẽ không đăng nhập và đặt đơn mới; mở khóa là làm ngược lại. 14 đơn cũ luôn được giữ nguyên.</p>
+<div class="confirm__actions">
+<a class="btn btn--danger btn--sm" href="#da-khoa-user">Khóa tài khoản</a>
+<a class="btn btn--primary btn--sm" href="#da-mo-user">Mở khóa tài khoản</a>
+<a class="btn btn--ghost btn--sm" href="#main">Huỷ</a>
+</div>
+</div>
+</div>
+<!-- Đăng xuất khỏi khu vực quản trị: xác nhận rồi về trang đăng nhập -->
+<div aria-label="Xác nhận đăng xuất" class="confirm confirm--xac-nhan-dang-xuat" role="group">
+<p class="confirm__title">Đăng xuất khỏi tài khoản?</p>
+<p class="confirm__text">Bạn sẽ được đưa về trang đăng nhập quản trị.</p>
+<div class="confirm__actions">
+<a class="btn btn--danger btn--sm" href="./login.html">Đăng xuất</a>
+<a class="btn btn--ghost btn--sm" href="#main">Ở lại</a>
+</div>
+</div>
+</main>
+<footer class="admin-footer">
+<p>© 2026 Nhà Sách Skibidus</p>
+</footer>
+</div>
+</div>
+</body>
+</html>

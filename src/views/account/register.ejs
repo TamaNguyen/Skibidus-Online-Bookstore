@@ -1,0 +1,235 @@
+﻿<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<title>Đăng ký - Nhà Sách Skibidus</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Đăng ký tài khoản người mua hàng tại Nhà Sách Skibidus để đặt sách, lưu địa chỉ giao hàng và theo dõi lịch sử mua." name="description"/>
+<!-- Favicon: dùng chính ảnh logo của thương hiệu -->
+<link href="/assets/images/general/logo.webp" rel="icon" type="image/webp"/>
+<!-- CSS: reset -> base -> components -> layout -> trang -> compat -->
+<link href="/assets/css/reset.css" rel="stylesheet"/>
+<link href="/assets/css/base.css" rel="stylesheet"/>
+<link href="/assets/css/components.css" rel="stylesheet"/>
+<link href="/assets/css/layout.css" rel="stylesheet"/>
+<link href="/assets/css/login.css" rel="stylesheet"/>
+<link href="/assets/css/animations.css" rel="stylesheet"/>
+<link href="/assets/css/compat.css" rel="stylesheet"/>
+<link href="/assets/css/qol.css" rel="stylesheet"/>
+<!-- Mạng xã hội: khi ai chia sẻ link, Facebook/Zalo lấy các thẻ này -->
+<meta content="website" property="og:type"/>
+<meta content="Nhà Sách Skibidus" property="og:site_name"/>
+<meta content="Đăng ký - Nhà Sách Skibidus" property="og:title"/>
+<meta content="Đăng ký tài khoản người mua hàng tại Nhà Sách Skibidus để đặt sách, lưu địa chỉ giao hàng và theo dõi lịch sử mua." property="og:description"/>
+<meta content="https://nhasachskibidus.vn/assets/images/general/logo.webp" property="og:image"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="#c8892b" name="theme-color"/>
+</head>
+<body>
+<!-- Cho phép người dùng bàn phím nhảy thẳng tới nội dung chính -->
+<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+<!-- ==================== HEADER ==================== -->
+<header class="site-header">
+<div class="container site-header__inner">
+<a class="logo" href="/">
+<span aria-hidden="true" class="logo__mark">
+<img alt="" decoding="async" height="96" src="/assets/images/general/logo.webp" width="96"/>
+</span>
+<span class="logo__text">Nhà Sách <strong>Skibidus</strong></span>
+</a>
+<input class="nav-toggle" id="nav-toggle" type="checkbox"/>
+<label class="nav-toggle__label" for="nav-toggle">
+<span class="visually-hidden">Mở / đóng menu</span>
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+</label>
+<nav aria-label="Điều hướng chính" class="main-nav">
+<ul class="main-nav__list">
+<li><a class="main-nav__link" href="/">Trang chủ</a></li>
+<li><a class="main-nav__link" href="/featured">Sách mới</a></li>
+<li><a class="main-nav__link" href="/categories">Thể loại</a></li>
+<li><a class="main-nav__link" href="/info/khuyen-mai">Khuyến mãi</a></li>
+<li><a class="main-nav__link" href="/info/danh-gia">Đánh giá</a></li>
+<li><a class="main-nav__link" href="/info/contact">Liên hệ</a></li>
+</ul>
+</nav>
+<div class="header-actions">
+<form action="/search" class="search" method="get" role="search">
+<label class="visually-hidden" for="site-search">Tìm kiếm sách</label>
+<button aria-label="Tìm kiếm" class="search__icon" type="submit"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+<input class="search__input" id="site-search" name="q" placeholder="Tên sách, tác giả..." type="search"/>
+</form>
+<a aria-label="Giỏ hàng — đăng nhập để mua sách" class="cart" href="#yeu-cau-dang-nhap">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2l2-8H6"></path><circle cx="9.5" cy="19" r="1.4"></circle><circle cx="16.5" cy="19" r="1.4"></circle></svg>
+<span aria-hidden="true" class="cart__count">4</span>
+</a>
+<a class="btn btn--outline btn--sm" href="./login.html">Đăng nhập</a>
+</div>
+</div>
+</header>
+<main id="main">
+<!-- Thông báo chung: hiện bằng CSS :target, không cần JavaScript -->
+<div class="container">
+<p class="notice" id="tim-kiem-xong" tabindex="-1">Chức năng tìm kiếm sẽ hiện kết quả tại đây. Bạn có thể thử tìm theo tên sách hoặc tác giả.</p>
+<p class="notice" id="chua-san-hang" tabindex="-1">Trang này đang được xây dựng.</p>
+</div>
+<!-- ==================== ĐĂNG KÝ ==================== -->
+<section aria-label="Đăng ký tài khoản người mua hàng" class="login-section login-section--register">
+<div class="container">
+<div class="login-card login-card--split login-card--register">
+<aside aria-hidden="true" class="login__promo">
+<img alt="" class="login__promo-img" decoding="async" height="1350" src="/assets/images/hero/register-cover.webp" width="900" loading="lazy"/>
+<div class="login__promo-body">
+<p class="login__promo-kicker">Thành viên Skibidus</p>
+<p class="login__promo-quote">“Mở một tài khoản, giữ trọn mọi cuốn sách bạn yêu.”</p>
+<ul class="login__perks">
+<li>Giỏ hàng được lưu theo tài khoản, không lo mất khi đổi thiết bị.</li>
+<li>Theo dõi đơn hàng và xem lại lịch sử mua chỉ trong vài giây.</li>
+<li>Lưu địa chỉ giao hàng để thanh toán nhanh hơn ở lần sau.</li>
+<li>Nhận gợi ý sách và ưu đãi dành riêng cho thành viên.</li>
+</ul>
+</div>
+</aside>
+<div class="login__panel register__panel">
+<div class="login__brand">
+<a aria-label="Nhà Sách Skibidus" class="logo" href="/">
+<span aria-hidden="true" class="logo__mark">
+<img alt="" decoding="async" height="96" src="/assets/images/general/logo.webp" width="96"/>
+</span>
+</a>
+<span class="logo__text">Skibidus</span>
+</div>
+<p class="login__promo-kicker register__kicker">Tạo tài khoản miễn phí</p>
+<h1 class="login__title">Bắt đầu hành trình đọc sách</h1>
+<p class="login__subtitle">Chỉ mất chưa đến một phút. Tài khoản giúp bạn mua sách, lưu giỏ hàng và theo dõi đơn hàng thuận tiện hơn.</p>
+<form action="../clones/index-da-dang-nhap.html" autocomplete="on" class="login-form" id="register-form" method="get">
+<fieldset class="register-fieldset">
+<legend>Thông tin của bạn</legend>
+<div class="register-grid">
+<div class="login-form__field">
+<label class="login-form__label" for="reg-name">Họ và tên </label>
+<input autocomplete="name" class="login-form__input" id="reg-name" name="ho-ten" placeholder="Nguyễn Văn A" type="text"/>
+<p class="login-form__error">Vui lòng nhập họ và tên của bạn.</p>
+</div>
+<div class="login-form__field">
+<label class="login-form__label" for="reg-phone">Số điện thoại </label>
+<input autocomplete="tel" class="login-form__input" id="reg-phone" inputmode="tel" name="dien-thoai" pattern="[0-9+ .()-]{8,15}" placeholder="0901 234 567" type="tel"/>
+<p class="login-form__error">Số điện thoại cần từ 8 đến 15 chữ số.</p>
+</div>
+<div class="login-form__field login-form__field--full">
+<label class="login-form__label" for="reg-email">Email </label>
+<input autocomplete="email" class="login-form__input" id="reg-email" name="email" placeholder="email@cua-ban.com" type="email"/>
+<p class="login-form__error">Vui lòng nhập địa chỉ email hợp lệ.</p>
+</div>
+</div>
+</fieldset>
+<fieldset class="register-fieldset">
+<legend>Mật khẩu đăng nhập</legend>
+<div class="register-grid">
+<div class="login-form__field">
+<label class="login-form__label" for="reg-password">Mật khẩu </label>
+<input aria-describedby="reg-password-hint" autocomplete="new-password" class="login-form__input" id="reg-password" minlength="6" name="password" placeholder="Ít nhất 6 ký tự" type="password"/>
+<p class="login-form__error">Mật khẩu cần ít nhất 6 ký tự.</p>
+</div>
+<div class="login-form__field">
+<label class="login-form__label" for="reg-password2">Xác nhận mật khẩu </label>
+<input autocomplete="new-password" class="login-form__input" id="reg-password2" minlength="6" name="password2" placeholder="Nhập lại mật khẩu" type="password"/>
+<p class="login-form__error">Vui lòng nhập lại mật khẩu.</p>
+</div>
+</div>
+<div class="register-password-hint" id="reg-password-hint">
+<p><strong>Mẹo bảo mật:</strong> dùng ít nhất 6 ký tự, nên có chữ hoa, chữ thường và một con số.</p>
+<ul>
+<li>Không dùng ngày sinh hoặc số điện thoại làm mật khẩu.</li>
+<li>Không dùng chung mật khẩu với trang web khác.</li>
+</ul>
+</div>
+</fieldset>
+<div class="login-form__row register-terms">
+<label class="login-form__check"><input id="reg-terms" name="dong-y" type="checkbox" value="1"/> <span>Tôi đồng ý với <a class="login-form__link" href="/info/dieu-khoan-su-dung">điều khoản sử dụng</a> và <a class="login-form__link" href="/info/bao-mat-thong-tin">chính sách bảo mật</a>.</span></label>
+</div>
+<p class="login__notice login__notice--success" id="da-dang-ky-thanh-cong">Đăng ký thành công! Tài khoản của bạn đã được tạo. <a href="./login.html">Đăng nhập ngay</a> để bắt đầu mua sách.</p>
+<div class="login-form__cta">
+<button class="btn btn--primary btn--block" type="submit">Tạo tài khoản</button>
+<a class="btn btn--ghost btn--block" href="./login.html">Đã có tài khoản? Đăng nhập</a>
+</div>
+</form>
+<p class="login__hint">Bạn chỉ muốn xem sách trước? <a href="/">Tiếp tục mua sắm với tư cách khách</a> — giỏ hàng và đơn hàng sẽ không được lưu.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer" id="contact">
+<div class="container site-footer__inner">
+<div class="site-footer__col site-footer__col--brand">
+<a class="logo logo--footer" href="/">
+<span aria-hidden="true" class="logo__mark">
+<img alt="" decoding="async" height="96" src="/assets/images/general/logo.webp" width="96"/>
+</span>
+<span class="logo__text">Nhà Sách <strong>Skibidus</strong></span>
+</a>
+<p class="site-footer__about">Nhà Sách Skibidus — nơi hội tụ tri thức và những trào lưu đọc sách bất tận. Sứ mệnh của chúng tôi là mang đến sách chất lượng, khơi gợi niềm vui khám phá mỗi ngày cho thế hệ trẻ.</p>
+</div>
+<nav aria-label="Liên kết về chúng tôi" class="site-footer__col">
+<h2 class="site-footer__title">Về chúng tôi</h2>
+<ul class="site-footer__links">
+<li><a href="/info/gioi-thieu">Giới thiệu</a></li>
+<li><a href="/info/tuyen-dung">Tuyển dụng</a></li>
+<li><a href="/info/tin-tuc">Tin tức</a></li>
+<li><a href="/info/hop-tac">Hợp tác</a></li>
+</ul>
+</nav>
+<nav aria-label="Liên kết hỗ trợ" class="site-footer__col">
+<h2 class="site-footer__title">Hỗ trợ</h2>
+<ul class="site-footer__links">
+<li><a href="/info/chinh-sach-doi-tra">Chính sách đổi trả</a></li>
+<li><a href="/info/chinh-sach-van-chuyen">Chính sách vận chuyển</a></li>
+<li><a href="/info/contact#faq">Câu hỏi thường gặp</a></li>
+<li><a href="/info/bao-mat-thong-tin">Bảo mật thông tin</a></li>
+</ul>
+</nav>
+<div class="site-footer__col">
+<h2 class="site-footer__title">Liên hệ</h2>
+<address class="site-footer__contact">
+<span>123 Đường Sách, Phường Bến Thành, TP. Hồ Chí Minh</span>
+<a href="tel:+84901234567">0901 234 567</a>
+<a href="mailto:hotro@nhasachskibidus.vn">hotro@nhasachskibidus.vn</a>
+</address>
+<h3 class="site-footer__title site-footer__title--sm">Phương thức thanh toán</h3>
+<ul class="payments">
+<li class="payments__item">Visa</li>
+<li class="payments__item">Mastercard</li>
+<li class="payments__item">COD</li>
+</ul>
+</div>
+</div>
+<div class="site-footer__bottom">
+<div class="container site-footer__bottom-inner">
+<p class="site-footer__copy">© 2026 Nhà Sách Skibidus. Bảo lưu mọi quyền.</p>
+<ul class="legal">
+<li><a href="/info/dieu-khoan-su-dung">Điều khoản sử dụng</a></li>
+<li><a href="/info/bao-mat-thong-tin">Chính sách bảo mật</a></li>
+</ul>
+</div>
+</div>
+</footer>
+<!-- ==================== POP-UP YÊU CẦU ĐĂNG NHẬP ====================
+		     Khách chưa đăng nhập bấm giỏ hàng hoặc nút mua sách thì khối này
+		     hiện lên nhờ CSS :target — không cần JavaScript. -->
+<div aria-labelledby="login-required-title" aria-modal="true" class="login-required" id="yeu-cau-dang-nhap" role="dialog">
+<a aria-label="Đóng cửa sổ" class="login-required__scrim" href="#main"></a>
+<div class="login-required__card">
+<span aria-hidden="true" class="login-required__icon"><svg aria-hidden="true" fill="none" height="32" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" width="32"><rect height="9" rx="2" width="14" x="5" y="11"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
+<h2 class="login-required__title" id="login-required-title">Vui lòng đăng nhập</h2>
+<p class="login-required__text">Tính năng này dành cho thành viên. Đăng nhập hoặc tạo tài khoản miễn phí để mua sách, lưu giỏ hàng và theo dõi đơn hàng.</p>
+<div class="login-required__actions">
+<a class="btn btn--primary" href="/account/login">Đăng nhập</a>
+<a class="btn btn--outline" href="/account/register">Tạo tài khoản</a>
+<a class="btn btn--ghost" href="#main">Đóng</a>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,451 @@
+﻿<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+	<title>Sửa sách - Quản trị Nhà Sách Skibidus</title>
+	<meta charset="utf-8" />
+	<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+	<meta
+		content="Sửa thông tin sách Đắc Nhân Tâm: giá bán, tồn kho, giới thiệu nội dung, điểm nổi bật, thông số ấn phẩm và ảnh bìa."
+		name="description" />
+	<!-- Trang quản trị không cần cho máy tìm kiếm -->
+	<meta content="noindex" name="robots" />
+	<!-- Favicon: dùng chính ảnh logo của thương hiệu -->
+	<link href="/assets/images/general/logo.webp" rel="icon" type="image/webp" />
+	<!-- CSS: reset -> base -> components -> layout -> trang -> compat -->
+	<link href="/assets/css/reset.css" rel="stylesheet" />
+	<link href="/assets/css/base.css" rel="stylesheet" />
+	<link href="/assets/css/components.css" rel="stylesheet" />
+	<link href="/assets/css/layout.css" rel="stylesheet" />
+	<link href="/assets/css/admin.css" rel="stylesheet" />
+	<link href="/assets/css/admin-data.css" rel="stylesheet" />
+	<link href="/assets/css/animations.css" rel="stylesheet" />
+	<link href="/assets/css/compat.css" rel="stylesheet" />
+	<link href="/assets/css/qol.css" rel="stylesheet" />
+</head>
+
+<body class="admin-body">
+	<!-- Cho phép người dùng bàn phím nhảy thẳng tới nội dung chính -->
+	<a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+	<input aria-label="Mở / đóng menu quản trị" class="admin-toggle" id="admin-nav" type="checkbox" />
+	<!-- Mỏ neo :target để điều hướng cột bên vẫn hoạt động ở trang này -->
+	<span aria-hidden="true" class="admin-target" id="tong-quan"></span>
+	<span aria-hidden="true" class="admin-target" id="don-hang"></span>
+	<span aria-hidden="true" class="admin-target" id="kho-sach"></span>
+	<span aria-hidden="true" class="admin-target" id="khach-hang"></span>
+	<span aria-hidden="true" class="admin-target" id="cai-dat"></span>
+	<div class="admin">
+		<!-- Lớp phủ: bấm ra ngoài để đóng cột điều hướng -->
+		<label aria-hidden="true" class="admin-scrim" for="admin-nav"></label>
+		<!-- ==================== CỘT ĐIỀU HƯỚNG ==================== -->
+		<aside aria-label="Khu vực quản trị" class="admin-sidebar">
+			<div class="admin-sidebar__brand">
+				<a class="logo" href="./admin-dashboard.html">
+					<span aria-hidden="true" class="logo__mark">
+						<img alt="" decoding="async" height="96" src="/assets/images/general/logo.webp" width="96" />
+					</span>
+					<span class="logo__text">Skibidus</span>
+				</a>
+				<span class="tag tag--soft">Quản trị</span>
+			</div>
+			<p class="admin-sidebar__tagline">Không gian vận hành nhà sách</p>
+			<nav aria-label="Điều hướng quản trị" class="admin-nav">
+				<p class="admin-nav__title">Vận hành</p>
+				<ul class="admin-nav__list">
+					<li>
+						<a class="admin-nav__link" href="./admin-dashboard.html#tong-quan">
+							<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"
+								viewBox="0 0 24 24">
+								<rect height="7" rx="1.6" width="7" x="3.5" y="3.5"></rect>
+								<rect height="5" rx="1.6" width="7" x="13.5" y="3.5"></rect>
+								<rect height="9.5" rx="1.6" width="7" x="13.5" y="11"></rect>
+								<rect height="7.5" rx="1.6" width="7" x="3.5" y="13"></rect>
+							</svg>
+							Tổng quan
+						</a>
+					</li>
+					<li>
+						<a class="admin-nav__link" href="./admin-dashboard.html#don-hang">
+							<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"
+								viewBox="0 0 24 24">
+								<path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"></path>
+								<path d="M9.5 8.5h5M9.5 12.5h5"></path>
+							</svg>
+							Đơn hàng
+							<span class="admin-nav__count">12</span>
+						</a>
+					</li>
+					<li>
+						<!-- Trang này nằm trong mục Kho sách nên giữ trạng thái active -->
+						<a aria-current="page" class="admin-nav__link admin-nav__link--active"
+							href="./admin-dashboard.html#kho-sach">
+							<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"
+								viewBox="0 0 24 24">
+								<path d="M4 5.5A2 2 0 0 1 6 3.5h12v17H6a2 2 0 0 1-2-2z"></path>
+								<path d="M8 3.5v17"></path>
+							</svg>
+							Kho sách
+							<span class="admin-nav__count admin-nav__count--soft">32</span>
+						</a>
+					</li>
+					<li>
+						<a class="admin-nav__link" href="./admin-dashboard.html#khach-hang">
+							<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"
+								viewBox="0 0 24 24">
+								<circle cx="9" cy="8.5" r="3.5"></circle>
+								<path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5"></path>
+								<path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M17 14.8c2 .7 3.5 2.6 3.5 5.2"></path>
+							</svg>
+							Khách hàng
+							<span class="admin-nav__count admin-nav__count--soft">10k</span>
+						</a>
+					</li>
+				</ul>
+				<p class="admin-nav__title admin-nav__title--spaced">Hệ thống</p>
+				<ul class="admin-nav__list">
+					<li>
+						<a class="admin-nav__link" href="./admin-dashboard.html#cai-dat">
+							<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"
+								viewBox="0 0 24 24">
+								<circle cx="12" cy="12" r="3"></circle>
+								<path
+									d="M19.4 14.6a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-2.9-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H2.9a2 2 0 1 1 0-4h.2A1.7 1.7 0 0 0 4.2 8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3.8a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 2.9 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z">
+								</path>
+							</svg>
+							Cài đặt
+						</a>
+					</li>
+				</ul>
+			</nav>
+			<div class="admin-sidebar__foot">
+				<p class="admin-sidebar__status">
+					<span aria-hidden="true" class="admin-sidebar__status-dot"></span>
+					<span><strong>Hệ thống ổn định</strong>Cập nhật 09:30 · 21/09/2026</span>
+				</p>
+				<a class="btn btn--outline btn--sm btn--block" href="/">Xem cửa hàng</a>
+				<p class="admin-sidebar__note">© 2026 Skibidus</p>
+			</div>
+		</aside>
+		<div class="admin-main">
+			<!-- ==================== THANH TRÊN ==================== -->
+			<header class="admin-topbar">
+				<label class="admin-burger" for="admin-nav">
+					<span class="visually-hidden">Mở / đóng menu quản trị</span>
+					<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+						<path d="M4 7h16M4 12h16M4 17h16"></path>
+					</svg>
+				</label>
+				<form action="#tim-kiem-xong" class="search admin-topbar__search" method="get" role="search">
+					<label class="visually-hidden" for="admin-search">Tìm đơn hàng, sách hoặc khách hàng</label>
+					<button aria-label="Tìm kiếm" class="search__icon" type="submit"><svg aria-hidden="true" fill="none"
+							stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+							<circle cx="11" cy="11" r="7"></circle>
+							<path d="m20 20-3.5-3.5"></path>
+						</svg></button>
+					<input class="search__input" id="admin-search" name="q"
+						placeholder="Tìm đơn hàng, sách, khách hàng..." type="search" />
+				</form>
+				<div class="admin-topbar__actions">
+					<p class="admin-user">
+						<span aria-hidden="true" class="admin-user__avatar"><img alt="" height="38"
+								src="/assets/images/general/admin-avatar.png" width="38" decoding="async" /></span>
+						<span aria-hidden="true" class="admin-user__presence"></span>
+						<span class="admin-user__info">
+							<strong class="admin-user__name">Quản trị A</strong>
+							<span class="admin-user__role">Quản trị viên</span>
+						</span>
+					</p>
+					<a class="btn btn--ghost btn--sm" href="#xac-nhan-dang-xuat">Đăng xuất</a>
+				</div>
+			</header>
+			<main class="admin-content" id="main">
+				<h1 class="visually-hidden">Sửa sách Đắc Nhân Tâm</h1>
+				<!-- Đăng xuất không thể hoàn tác: bấm lần 1 mở khối xác nhận bên dưới,
+					     bấm “Đăng xuất” lần 2 mới thật sự rời trang. -->
+				<div aria-label="Xác nhận đăng xuất" class="confirm" id="xac-nhan-dang-xuat" role="group">
+					<p class="confirm__title">Đăng xuất khỏi tài khoản?</p>
+					<p class="confirm__text">Bạn sẽ được đưa về trang đăng nhập quản trị. Những thay đổi chưa lưu sẽ bị
+						bỏ.</p>
+					<div class="confirm__actions">
+						<a class="btn btn--danger btn--sm" href="./login.html">Đăng xuất</a>
+						<a class="btn btn--ghost btn--sm" href="#main">Ở lại</a>
+					</div>
+				</div>
+				<!-- ==================== THÊM SÁCH MỚI ==================== -->
+				<div class="admin-view admin-view--sua-sach">
+					<div class="admin-head admin-head--hero">
+						<div>
+							<p class="eyebrow">Kho sách · Đang chỉnh sửa</p>
+							<h2 class="admin-head__title">Sửa sách: Đắc Nhân Tâm</h2>
+							<p class="admin-head__desc">Cập nhật thông tin, giá bán và tồn kho. Thay đổi chỉ có hiệu lực
+								sau khi bạn bấm <strong>Lưu thay đổi</strong> và xác nhận.</p>
+							<ul class="admin-head__facts">
+								<li><span>Mã sách</span><strong>SACH-001</strong></li>
+								<li><span>Tồn kho</span><strong>42 cuốn</strong></li>
+								<li><span>Giá bán</span><strong>89.000đ</strong></li>
+								<li><span>Trạng thái</span><strong>Đang bán</strong></li>
+							</ul>
+						</div>
+						<div class="admin-head__actions">
+							<a class="btn btn--primary btn--sm" href="#xac-nhan-sua-sach">Lưu thay đổi</a>
+							<a class="btn btn--ghost btn--sm" href="./admin-dashboard.html#kho-sach">Quay lại kho
+								sách</a>
+						</div>
+					</div>
+					<!-- Gửi form tới chính id của thông báo: bấm "Lưu thay đổi" thì trình duyệt
+						     nhảy tới #da-sua-sach và khối thông báo cuối trang hiện ra.
+						     Hoạt động nhờ CSS :target, không cần JavaScript. -->
+					<form action="./admin-book-edit-success.html" method="get">
+						<div class="admin-grid">
+							<!-- ---------- Cột trái: thông tin sách + giá ---------- -->
+							<div>
+								<div class="panel">
+									<div class="panel__head">
+										<h3 class="panel__title">1. Thông tin sách</h3>
+										<p class="panel__hint">Tên sách và tác giả là bắt buộc</p>
+									</div>
+									<div class="field-grid">
+										<div class="field field--full">
+											<label class="field__label" for="sach-ten">Tên sách</label>
+											<input class="field__input" id="sach-ten" name="ten-sach" type="text"
+												value="Đắc Nhân Tâm" />
+										</div>
+										<div class="field">
+											<label class="field__label" for="sach-tac-gia">Tác giả</label>
+											<input class="field__input" id="sach-tac-gia" name="tac-gia" type="text"
+												value="Dale Carnegie" />
+										</div>
+										<div class="field">
+											<label class="field__label" for="sach-the-loai">Thể loại</label>
+											<select class="field__select" id="sach-the-loai" name="the-loai">
+												<option value="">Chọn thể loại</option>
+												<option selected="" value="ky-nang-song">Kỹ năng sống</option>
+												<option value="van-hoc-tre">Văn học trẻ</option>
+												<option value="tieu-thuyet-nuoc-ngoai">Tiểu thuyết nước ngoài</option>
+												<option value="van-hoc-viet-nam">Văn học Việt Nam</option>
+												<option value="lich-su">Lịch sử</option>
+												<option value="nang-suat">Năng suất</option>
+												<option value="kinh-te">Kinh tế</option>
+												<option value="cong-nghe">Công nghệ</option>
+												<option value="ngoai-ngu">Ngoại ngữ</option>
+												<option value="thieu-nhi">Thiếu nhi</option>
+											</select>
+										</div>
+										<div class="field">
+											<label class="field__label" for="sach-nxb">Nhà xuất bản</label>
+											<input class="field__input" id="sach-nxb" name="nha-xuat-ban" type="text"
+												value="NXB Tổng hợp TP. Hồ Chí Minh" />
+										</div>
+										<div class="field">
+											<label class="field__label" for="sach-nam">Năm xuất bản</label>
+											<input class="field__input" id="sach-nam" inputmode="numeric" max="2026"
+												min="1900" name="nam-xuat-ban" step="1" type="number" value="2023" />
+										</div>
+										<div class="field">
+											<label class="field__label" for="sach-trang">Số trang</label>
+											<input class="field__input" id="sach-trang" inputmode="numeric" min="1"
+												name="so-trang" step="1" type="number" value="320" />
+										</div>
+										<div class="field">
+											<label class="field__label" for="sach-isbn">Mã ISBN</label>
+											<input autocomplete="off" class="field__input" id="sach-isbn" name="isbn"
+												type="text" value="978-604-58-1405-9" />
+										</div>
+										<div class="field field--full">
+											<label class="field__label" for="sach-mo-ta">Mô tả ngắn</label>
+											<textarea class="field__textarea" id="sach-mo-ta" name="mo-ta"
+												rows="4">Nghệ thuật thu phục lòng người: lắng nghe, thấu hiểu và xây dựng mối quan hệ bền vững trong công việc lẫn cuộc sống.</textarea>
+										</div>
+									</div>
+								</div>
+								<div class="panel">
+									<div class="panel__head">
+										<h3 class="panel__title">3. Giới thiệu nội dung, điểm nổi bật &amp; thông số ấn
+											phẩm</h3>
+										<p class="panel__hint">Nội dung hiển thị ở trang chi tiết sách</p>
+									</div>
+									<div class="field-grid">
+										<div class="field field--full">
+											<label class="field__label" for="sach-gioi-thieu">Giới thiệu nội
+												dung</label>
+											<textarea class="field__textarea" id="sach-gioi-thieu"
+												name="gioi-thieu-noi-dung"
+												rows="5">Ra đời từ năm 1936, Đắc Nhân Tâm vẫn được xem là cuốn sách gối đầu giường về nghệ thuật giao tiếp. Tác phẩm đúc kết từ hàng nghìn buổi thuyết trình và những câu chuyện có thật về những người thành công trong việc xây dựng quan hệ. Sách không dạy mẹo đối nhân xử thế mà hướng tới một nguyên tắc bền vững: hãy thật lòng quan tâm tới người khác.</textarea>
+										</div>
+										<div class="field field--full">
+											<label class="field__label" for="sach-diem-noi-bat">Điểm nổi bật (mỗi điểm
+												một dòng)</label>
+											<textarea class="field__textarea" id="sach-diem-noi-bat" name="diem-noi-bat"
+												rows="4">Nguyên tắc ứng xử giúp bạn được yêu mến ở mọi nơi
+Cách góp ý mà không làm tổn thương đối phương
+Nghệ thuật lắng nghe và thuyết phục</textarea>
+											<p class="field__hint">Mỗi dòng sẽ thành một mục trong khối “Điểm nổi bật”
+												của trang sách.</p>
+										</div>
+										<div class="field">
+											<label class="field__label" for="sach-kich-thuoc">Kích thước</label>
+											<input class="field__input" id="sach-kich-thuoc" name="kich-thuoc"
+												type="text" value="14.5 x 20.5 cm" />
+										</div>
+										<div class="field">
+											<label class="field__label" for="sach-hinh-thuc">Hình thức bìa</label>
+											<select class="field__select" id="sach-hinh-thuc" name="hinh-thuc">
+												<option selected="" value="bia-mem">Bìa mềm, tay gấp</option>
+												<option value="bia-cung">Bìa cứng</option>
+												<option value="bia-be">Bìa bế góc</option>
+											</select>
+										</div>
+										<div class="field">
+											<label class="field__label" for="sach-ngon-ngu">Ngôn ngữ</label>
+											<select class="field__select" id="sach-ngon-ngu" name="ngon-ngu">
+												<option selected="" value="tieng-viet">Tiếng Việt</option>
+												<option value="tieng-anh">Tiếng Anh</option>
+												<option value="song-ngu">Song ngữ Việt - Anh</option>
+											</select>
+										</div>
+									</div>
+								</div>
+								
+								<!-- ---------- Panel 3: giới thiệu nội dung + thông số ấn phẩm ---------- -->
+								<div class="panel">
+									<div class="panel__head">
+										<h3 class="panel__title">4. Giá bán</h3>
+										<p class="panel__hint">Đặt giá bán thấp hơn giá bìa thì sách sẽ hiện là đang
+											giảm giá</p>
+									</div>
+									<div class="field-grid">
+										<div class="field">
+											<label class="field__label" for="sach-gia-bia">Giá bìa (đ)</label>
+											<input autocomplete="off" class="field__input field__input--money"
+												id="sach-gia-bia" inputmode="numeric" name="gia-bia"
+												pattern="[0-9]{1,3}(\.[0-9]{3})*" placeholder="Ví dụ: 150.000"
+												title="Nhập số tiền có dấu chấm ngăn cách hàng nghìn, ví dụ: 1.000.000"
+												type="text" value="120.000" />
+											<p class="field__hint">Định dạng: 1.000.000 (dấu chấm ngăn cách hàng nghìn).
+											</p>
+										</div>
+										<div class="field">
+											<label class="field__label" for="sach-gia-ban">Giá bán (đ)</label>
+											<input autocomplete="off" class="field__input field__input--money"
+												id="sach-gia-ban" inputmode="numeric" name="gia-ban"
+												pattern="[0-9]{1,3}(\.[0-9]{3})*" placeholder="Ví dụ: 89.000"
+												title="Nhập số tiền có dấu chấm ngăn cách hàng nghìn, ví dụ: 1.000.000"
+												type="text" value="89.000" />
+											<p class="field__hint">Định dạng: 1.000.000 (dấu chấm ngăn cách hàng nghìn).
+											</p>
+										</div>
+										<div class="field">
+											<p class="field__label">Trạng thái</p>
+											<div class="field__options">
+												<label class="field__radio-label"><input checked="" class="field__radio"
+														name="trang-thai" type="radio" value="dang-ban" /> Đang
+													bán</label>
+												<label class="field__radio-label"><input class="field__radio"
+														name="trang-thai" type="radio" value="sap-het" /> Sắp
+													hết</label>
+												<label class="field__radio-label"><input class="field__radio"
+														name="trang-thai" type="radio" value="tam-het" /> Tạm hết
+													hàng</label>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<!-- ---------- Cột phải: ảnh bìa + xem trước ---------- -->
+							<div class="admin-editor__aside">
+								<div class="panel">
+									<div class="panel__head">
+										<h3 class="panel__title">2. Ảnh bìa</h3>
+										<p class="panel__hint">Chọn ảnh bìa từ máy của bạn</p>
+									</div>
+									<div class="cover-preview">
+										<img alt="Bìa hiện tại của Đắc Nhân Tâm" decoding="async" height="76"
+											src="/assets/images/books/optimized/book1.jpg.webp" width="54" />
+										<div>
+											<strong>book1.jpg</strong>
+											<span>Ảnh bìa đang dùng · 600 × 900 px</span>
+										</div>
+									</div>
+									<div class="field">
+										<label class="field__label" for="sach-anh">Tệp ảnh bìa</label>
+										<input accept="image/png,image/jpeg" class="field__input" id="sach-anh"
+											name="anh-bia" type="file" />
+										<p class="field__hint">Ảnh JPG hoặc PNG, nên có tỉ lệ 2:3 giống các bìa sách
+											khác trong kho.</p>
+									</div>
+									<div class="panel__foot">
+										<p>Chỉ chọn tệp mới nếu bạn muốn thay bìa. Ảnh cũ sẽ được giữ lại để khôi phục
+											khi cần.</p>
+									</div>
+								</div>
+								<div class="panel">
+									<div class="panel__head">
+										<h3 class="panel__title">5. Xem trước &amp; lưu</h3>
+										<p class="panel__hint">Số tiền viết sẵn theo giá ở ô bên trái</p>
+									</div>
+									<!-- Giá bìa 120.000đ, giá bán 89.000đ nên giảm 31.000đ -->
+									<dl class="order-sum">
+										<div class="order-sum__row">
+											<dt>Giá bìa</dt>
+											<dd>120.000đ</dd>
+										</div>
+										<div class="order-sum__row order-sum__row--minus">
+											<dt>Giảm giá</dt>
+											<dd>− 31.000đ</dd>
+										</div>
+										<div class="order-sum__row order-sum__row--total">
+											<dt>Giá bán</dt>
+											<dd>89.000đ</dd>
+										</div>
+									</dl>
+									<div class="field">
+										<p class="field__label">Hiển thị</p>
+										<div class="field__options">
+											<label class="field__radio-label"><input checked="" class="field__radio"
+													name="hien-gian-sach" type="checkbox" value="1" /> Hiện trên gian
+												sách</label>
+											<label class="field__radio-label"><input checked="" class="field__radio"
+													name="noi-bat" type="checkbox" value="1" /> Vào mục nổi bật</label>
+										</div>
+									</div>
+									<div class="field">
+										<label class="field__label" for="sach-ghi-chu">Ghi chú nội bộ</label>
+										<textarea class="field__textarea" id="sach-ghi-chu" name="ghi-chu"
+											rows="3">Giá cập nhật theo đợt giảm tháng 9; giữ 42 cuốn tồn, ưu tiên hiển thị nổi bật.</textarea>
+									</div>
+									<div class="panel__foot">
+										<p>Sách đang ở trạng thái <strong>Đang bán</strong>.</p>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="form-actions">
+							<a class="btn btn--primary" href="#xac-nhan-sua-sach">Lưu thay đổi</a>
+							<a class="btn btn--ghost" href="./admin-dashboard.html#kho-sach">Huỷ</a>
+						</div>
+						<!-- Bước 2 của “Sửa sách”: bấm lần 1 mở khối này, bấm lần 2 mới thật sự làm. -->
+						<div aria-label="Lưu thay đổi cho sách này?" class="confirm" id="xac-nhan-sua-sach"
+							role="group">
+							<p class="confirm__title">Lưu thay đổi cho sách này?</p>
+							<p class="confirm__text">Thông tin, giá bán, tồn kho, giới thiệu nội dung và thông số ấn
+								phẩm mới của Đắc Nhân Tâm sẽ được áp dụng ngay sau khi xác nhận.</p>
+							<div class="confirm__actions">
+								<button class="btn btn--primary btn--sm" type="submit">Xác nhận lưu</button>
+								<a class="btn btn--ghost btn--sm" href="#main">Huỷ</a>
+							</div>
+						</div>
+					</form>
+					<p class="admin-notice" id="tim-kiem-xong" tabindex="-1">Chức năng tìm kiếm sẽ hiện kết quả tại đây.
+						Bạn có thể tìm theo mã đơn, tên sách hoặc tên khách hàng.</p>
+				</div>
+			</main>
+			<footer class="admin-footer">
+				<p>© 2026 Nhà Sách Skibidus</p>
+			</footer>
+		</div>
+	</div>
+	<script defer="" src="/assets/js/format-number.js"></script>
+</body>
+
+</html>
